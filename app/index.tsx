@@ -15,11 +15,11 @@ const OnboardA = () =>
 {
       const navigation = useRouter();
       const dispatch = useDispatch();
-      const isLoggedIn = useSelector((data: { appState: { isLoggedIn: boolean } }) => data.appState.isLoggedIn)
+      const isLoggedIn =  useSelector((data: { appState: { isLoggedIn: boolean } }) => data.appState.isLoggedIn)
       dispatch(setUserSelectCountry(false)); // Reset user select country state
       dispatch(setUserSelectCurrency(false)); // Reset user select currency state
         useEffect(() => {
-    if (isLoggedIn) {
+    if(isLoggedIn) {
    dispatch(startAppX(true))
    dispatch(setAddToCartModalVisible(false));//initializing the state of the address modal to close
    dispatch(setAddToCartSuccessfullyModalVisible(false));//initializing the state of the address modal to close

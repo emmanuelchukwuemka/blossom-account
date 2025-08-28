@@ -1,18 +1,18 @@
 import React,{useRef} from 'react';
 import { View, Text, StyleSheet,RefreshControl } from 'react-native';
-import AddressBarDisplay from '@/Home/AddressBar/Modal/AddressBarDisplay';
-import AppTabHeader from '@/Home/Header/AppTabHeader';
-import Header from '@/Home/Header/Header';
-import Category from '@/Home/Category/Category';
-import HomeScrollHeader from '@/Home/Header/HomeScrollableHeader';
-import AllDeal from '@/Home/Deals/All';
+import AddressBarDisplay from '../../Home/AddressBar/Modal/AddressBarDisplay';
+import AppTabHeader from '../../Home/Header/AppTabHeader';
+import Header from '../../Home/Header/Header';
+import Category from '../../Home/Category/Category';
+import HomeScrollHeader from '../../Home/Header/HomeScrollableHeader';
+import AllDeal from '../../Home/Deals/All';
 import { ScrollView } from 'react-native-virtualized-view';
-import MoreLikeModal from '@/Home/Products/MoreLikeModal';
-import Explore from '@/Home/Explore/Explore';
+import MoreLikeModal from '../../Home/Products/MoreLikeModal';
+import Explore from '../../Home/Explore/Explore';
 import { useDispatch } from 'react-redux';
 import { setAppScrollState,setRefreshHome} from "../../Redux/Stores/appSettings";
-import AddToCartModal from '@/Home/Products/addToCartModal';
-import AddressModal from '@/components/Address/AddressModal';
+import AddToCartModal from '../../Home/Products/addToCartModal';
+import AddressModal from '../../components/Address/AddressModal';
 
 const Home = () => {
     const dispatch = useDispatch();

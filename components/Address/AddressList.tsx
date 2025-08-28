@@ -3,7 +3,7 @@ import { Text, View ,FlatList,StyleSheet,TouchableOpacity,Platform,Dimensions} f
 import { useNavigation } from "@react-navigation/native";
 import Card from './AddressListCard';
 import ManageAddressBook from './ManageAddress';
-import ProductSkeleton from '@/Home/Products/Skeleton/Product.Skeleton';
+import ProductSkeleton from '../../Home/Products/Skeleton/Product.Skeleton';
 import { useSelector,useDispatch } from 'react-redux';
 import API from '../../constants/BackendAPI';
 const windowWidth = Dimensions.get('window').width;

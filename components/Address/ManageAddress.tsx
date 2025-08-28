@@ -3,7 +3,7 @@ import React from "react";
 import {View ,Text,StyleSheet,TouchableOpacity ,Platform,Dimensions} from "react-native"
 import { useDispatch } from "react-redux";
 import { setModalVisible } from "../../Redux/Stores/appSettings";
-import { iOSFont,AndroidFont } from "@/assets/fonts/Fonts";
+import { iOSFont,AndroidFont } from "../../assets/fonts/Fonts";
 const windowWidth = Dimensions.get('window').width;
 import { useRouter } from "expo-router";
 

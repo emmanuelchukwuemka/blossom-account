@@ -4,7 +4,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from '@expo/vector-icons';
 import { useSelector,useDispatch } from "react-redux";
 import API from "../../../constants/BackendAPI";
-import ProductSkeleton from '@/Home/Products/Skeleton/Product.Skeleton';
+import ProductSkeleton from '../../../Home/Products/Skeleton/Product.Skeleton';
 import Header from "../../../components/Address/Header";
 import LoginRedirect from '../../../components/LoginRedirect';
 import Button from '../../../components/Address/Button';
