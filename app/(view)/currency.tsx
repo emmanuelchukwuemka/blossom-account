@@ -1,20 +1,38 @@
-import React,{useState} from "react";
-import {Text,View ,FlatList,StyleSheet,TouchableOpacity,TextInput} from "react-native"
-import { currency } from "../../constants/currencyData";
+import React,{useState,useEffect} from "react";
+import {Text,View ,FlatList,StyleSheet,TouchableOpacity,TextInput, Alert, ActivityIndicator} from "react-native"
 import Card from "./currencyCard";
 import { W,H,M } from "../../components/Styles/style";
 import { EvilIcons } from '@expo/vector-icons';
 import { useSelector } from "react-redux";
 import { useRouter } from "expo-router";
+import { CurrencyService } from "services/currency/currency";
 
 
 const SelectCurrency =()=>{
 
-    const [data,setData] = useState(currency)
+      const [data,setData] = useState<any[]>([])
+      const [loading, setLoading] = useState(true);
+    
+      const fetchCurrency = async () => {
+          try {
+            setLoading(true);
+            const data = await CurrencyService.getCurrency();
+            setData(data);
+    
+          } catch (error) {
+            Alert.alert("Error fetching countries:", error.message);
+          } finally {
+            setLoading(false);
+          }
+        };
+         useEffect(() => {
+            fetchCurrency();
+          }, []);
+        
     const navigate = useRouter();
     const userSelectCurrency = useSelector((data:any)=>data.appState.userSelectCurrency)
     const updateSearch = (text:string)=>{
-         const search = currency.filter((data)=>{if(data.isoCode.startsWith(text)||data.name.startsWith(text)||data.currencyName.startsWith(text)){ return data}})
+         const search = data.filter((data)=>{if(data.isoCode.startsWith(text)||data.name.startsWith(text)||data.currencyName.startsWith(text)){ return data}})
          setData(search)
     }   
 
@@ -40,15 +58,21 @@ const SelectCurrency =()=>{
         placeholderTextColor={"grey"}
       />
        </View>  
-      <FlatList 
+           <View style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center" }}>
+              {
+               loading ? <ActivityIndicator size="large" color="#F67F00" /> :   <FlatList 
         data={data}
         renderItem = {({item}) =>(
-          <Card countryName={item.name} currencyName={item.currencyName} isoCode={item.isoCode} symbol={item.symbol} />
+          <Card countryName={item.name} currencyName={item.name} isoCode={item.code} symbol={item.symbol} />
         )}
         keyExtractor={(item,index) => index.toString()}
         numColumns={1}
   
       />
+      
+             }
+       </View> 
+    
       {userSelectCurrency===true?
         <TouchableOpacity
           onPress={() => navigate.replace("/GetStarted")}

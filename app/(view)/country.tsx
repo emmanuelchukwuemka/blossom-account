@@ -1,15 +1,31 @@
-import React,{useState} from "react";
+import React,{useState,useEffect} from "react";
+import { ActivityIndicator, Alert } from "react-native";
 import {Text,View ,FlatList,StyleSheet,TouchableOpacity,TextInput} from "react-native"
-import { countries } from "../../constants/CountryData";
 import Card from "./countryCard";
 import { W,H,M } from "../../components/Styles/style";
 import { EvilIcons } from '@expo/vector-icons';
 import { useSelector } from "react-redux";
 import { useRouter } from "expo-router";
+import { CountryService } from "services/countries/countries";
 
 const SelectCountry =()=>{
 
-    const [data,setData] = useState(countries)
+  const [data,setData] = useState<any[]>([])
+  const [countries, setCountries] = useState<any[]>([])
+  const [loading, setLoading] = useState(true);
+
+  const fetchCountries = async () => {
+      try {
+        setLoading(true);
+        const data = await CountryService.getCountries();
+        setData(data);
+        setCountries(data);
+      } catch (error) {
+        Alert.alert("Error fetching countries:", error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
     const navigate = useRouter();
     const userSelectCountry = useSelector((data : any)=>data.appState.userSelectCountry)
     const updateSearch = (text:string)=>{
@@ -17,6 +33,18 @@ const SelectCountry =()=>{
          const search = countries.filter((data:any)=>{if(data.name.startsWith(text)){ return data}})
          setData(search)
     }   
+
+  
+
+
+  useEffect(() => {
+    fetchCountries();
+  }, []);
+
+
+
+
+
 
     return(
       <View style={style.container}>   
@@ -41,16 +69,25 @@ const SelectCountry =()=>{
         placeholder = "Search in Countries"
         placeholderTextColor={"grey"}
       />
-       </View>  
-      <FlatList 
-        data={data}
-        renderItem = {({item}) =>(
-          <Card name={item.name} isoCode = {item["alpha-2"]} region={item.region} data = {item} />
+       </View> 
+       <View style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center" }}>
+        {
+         loading ? <ActivityIndicator size="large" color="#F67F00" /> :  <FlatList 
+         data={data}
+         renderItem = {({item}) =>(
+          <Card name={item.name} isoCode = {item.iso2} region={item.region} data = {item} />
         )}
         keyExtractor={(item, index) => index.toString()}
         numColumns={1}
   
       />
+
+       }
+       </View> 
+      
+     
+
+
       {userSelectCountry===true?
         <TouchableOpacity
        onPress={() => navigate.replace("/currency")}
