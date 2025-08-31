@@ -29,14 +29,14 @@ const { width } = Dimensions.get('window');
     const FetchBanner =  async () => {
       setLoading(true); 
       const requestOptions = {
-        method: 'POST',
-        Accept:'application/json',
+        method: 'GET',
+        Accept: 'application/json',
         headers: { 'Content-Type': 'application/json' },
  
          };
 
      try {
-      const response = await fetch(`${API.BASE_URL}/getAppBanner`,requestOptions)
+      const response = await fetch(`${API.BASE_URL}/api/banner`,requestOptions)
       const result = await response.json();
       setMainData(result)
        const newData = result.map((data: any) => data.image)

@@ -5,7 +5,6 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AndroidFont, iOSFont } from '../../assets/fonts/Fonts';
 import { useDispatch } from 'react-redux';
 import { setGroceries } from '../../Redux/Stores/appSettings';
-import { AntDesign } from '@expo/vector-icons';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
@@ -42,72 +41,6 @@ const windowHeight = Dimensions.get('window').height;
   Route:"realestate"
 },
 
-*/
-
-const data =[
-{
-  
-  title:"Elite       ",
-  title2:"",
-  iconName:"check-decagram",
-  iconColor:"lightgreen",
-  titleColor:"white",
-  bgColor:'rgba(0, 0, 255 ,0.9)',
-  Route:"Prime"
-},
- {
-  title:"Bloomzon",
-  title2:"Products",
-  iconName:"archive-outline",
-  iconColor:"white",
-  titleColor:"white",
-  bgColor:'#41CCC7',
-  Route:"BloomzonProduct"
-},{
-  title:"Groceries &",
-  title2:"Beverages",
-  iconName:"gift-outline",
-  iconColor:"white",
-  titleColor:"white",
-  bgColor:'rgba(230, 126, 34, 1)',
-  Route:"Groceries"
-},
-{
-  title:"Request",
-  title2:"items Quotes",
-  iconName:"bullseye-arrow",
-  iconColor:"white",
-  titleColor:"white",
-  bgColor:'rgba(210, 77, 87, 1)',
-  Route:"BloomzonProduct"
-},
-{
-  title:"Drop",
-  title2:"Shipping       ",
-  iconName:"cube-outline",
-  iconColor:"white",
-  titleColor:"white",
-  bgColor:'rgba(90, 34, 139, 1)',
-  Route:"BloomzonProduct"
-},
-{
-  title:"Logistics",
-  title2:"Services",
-  iconName:"truck-cargo-container",
-  iconColor:"white",
-  titleColor:"white",
-  bgColor:'rgba(13, 180, 185, 1)',
-  Route:"BloomzonProduct"
-},
-{
-  title:"Local ",
-  title2:"Products",
-  iconName:"home-outline",
-  iconColor:"white",
-  titleColor:"white",
-  bgColor:'rgba(210, 77, 87, 1)',
-  Route:"BloomzonProduct"
-},
 {
   title:"World Wide",
   title2:"Products",
@@ -117,8 +50,87 @@ const data =[
   bgColor:'rgba(44, 130, 201, 1)',
   Route:"BloomzonProduct"
 },
+
 {
-  title:"     ",
+  title:"Request",
+  title2:"items Quotes",
+  iconName:"bullseye-arrow",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'rgba(210, 77, 87, 1)',
+  Route:"BloomzonProduct"
+},
+
+{
+  title:"Logistics",
+  title2:"Services",
+  iconName:"truck-cargo-container",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'rgba(13, 180, 185, 1)',
+  Route:"BloomzonProduct"
+},
+
+{
+  title:"Drop",
+  title2:"Shipping       ",
+  iconName:"cube-outline",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'rgba(90, 34, 139, 1)',
+  Route:"BloomzonProduct"
+},
+
+*/
+
+const data =[
+{
+  title:"Bloomzon     ",
+  title2:"Real estate",
+  iconName:"home-group-plus",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'rgba(3, 138, 255, 1)',
+  Route:"realestate"
+},
+{
+  title:"Food &",
+  title2:"Restaurant",
+  iconName:"food-turkey",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'rgba(189, 155, 25, 1)',
+  Route:"food&resturant"
+},
+{
+  title:"Groceries &",
+  title2:"Beverages",
+  iconName:"gift-outline",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'rgba(230, 126, 34, 1)',
+  Route:"groceries&breverages"
+},{
+  title:"Bloomzon",
+  title2:"Products",
+  iconName:"archive-outline",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'#41CCC7',
+  Route:"bloomzonproducts"
+},
+{
+  title:"Used           ",
+  title2:"Items",
+  iconName:"home-outline",
+  iconColor:"white",
+  titleColor:"white",
+  bgColor:'rgba(210, 77, 87, 1)',
+  Route:"useditems"
+},
+
+{
+  title:" ",
   iconName:"",
   iconColor:"white",
   titleColor:"white",
@@ -126,7 +138,7 @@ const data =[
   Route:"BloomzonProduct"
 },
 {
-  title:"     ",
+  title:"  ",
   iconName:"",
   iconColor:"white",
   titleColor:"white",

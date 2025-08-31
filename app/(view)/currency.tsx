@@ -20,7 +20,7 @@ const SelectCurrency =()=>{
             setData(data);
     
           } catch (error) {
-            Alert.alert("Error fetching countries:", error.message);
+            Alert.alert("Error fetching currencies:", error.message);
           } finally {
             setLoading(false);
           }

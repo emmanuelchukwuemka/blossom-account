@@ -4,13 +4,13 @@ import { StyleSheet,Text, View,Platform, Dimensions,TouchableOpacity ,ActivityIn
 import { ScrollView } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
 import { useDispatch,useSelector} from 'react-redux';
-import {setAvatar,setUserType,setUserName,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetEmail} from '../../../Redux/Stores/appSettings'
+import {setAvatar,setLastName,setPhone,setCityID,setAccessToken,setRefreshToken,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetEmail} from '../../../Redux/Stores/appSettings'
 import SignInButton from '../../../components/GetStartedButton';
  import Input from '../../../components/TextInput';
-//import Button from '../../Components/ButtonIcon';
 import { useRouter } from 'expo-router';
-
-import API from "../../../constants/BackendAPI"
+import SignInService from 'services/login/login';
+import Validation from 'util/login/validation';
+import Space from 'components/Space';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
@@ -18,30 +18,35 @@ const windowHeight = Dimensions.get('window').height;
 
 const Login = () =>{
   
-    const isLoggedIn = useSelector((data : any)=>data.appState.isLoggedIn)
+      const [error,setError] = useState({
+            email: "",
+            password: "",
+     })
     const isLoggedOut = useSelector((data : any)=>data.appState.isLoggedOut)
-    const userEmail = useSelector((data : any)=>data.appState.userEmail)
     const dispatch = useDispatch()
-    const [email, setEmail] = useState('Email');
-    const [passcode, setPassCode] = useState('password');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
     const [wrongDetails, setwrongDetails] = useState(0);
 
 
     type UserType = {
       id?: string | number;
       email?: string;
-      name?: string;
-      address?: string;
-      balance?: number;
-      user_type?: string;
-      avatar?: string | null;
+      first_name?: string;
+      last_name?: string;
+      phone?: string;
+      picture?: number;
+      city_id?: string | null;
     };
-    
-    const [state,setState] = useState<{message: string; state: number; user: UserType; status: number}>({
+
+    const [state,setState] = useState<{data:{accessToken: string; refreshToken: string; userInfo: UserType;}, message: string; success: boolean}>({
       message: "",
-      state: 0,
-      user: {},
-      status: 0
+      data: {
+      accessToken: "",
+      refreshToken: "",
+      userInfo: {},
+    },
+      success: false
     })
     const [loading,setLoading] = useState(false)
     const [emailExisted,setEmailExisted] = useState(1)
@@ -61,104 +66,48 @@ const Login = () =>{
     }
 
 
-    const SubmitFormData = async () => { 
-     setLoading(true)
-    try{
-       const requestOptions = {
-       method: 'POST',
-       Accept:'application/json',
-       headers: { 'Content-Type': 'application/json' },
-       body: JSON.stringify({"userName":`${email}`,"passCode":`${passcode}`})
-   };
-     const response = await fetch(`${API.BASE_URL}/login`,requestOptions)
-     const data = await response.json();
-    setState(data); 
-  }catch (error)
-  {
-     console.log(error)
-  }
+    const SignIn = async () => { 
+       setError(Validation({email,password}));
+
+           if(error.email===""&&error.password==="")
+          {
+           const response = await SignInService.login({"email":`${email}`,"password":`${password}`});
+           setState(response);
+          }
+
  }
 
- const LogOutForm = async () => { 
-  setLoading(true)
- try{
-    const requestOptions = {
-    method: 'POST',
-    Accept:'application/json',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({"userName":`${userEmail}`,"passCode":`${passcode}`})
-};
-  const response = await fetch(`${API.BASE_URL}/logout`,requestOptions)
-  const data = await response.json();
- setState(data); 
-}catch (error)
-{
-  console.log(error)
-}
-}
 
-   const LogOut =()=>{
-   
-    LogOutForm();
-  }
-  const LogOUT=()=>{
-    setLoading(false);
-    return(
-       <View>
-       <SignInButton title={"Log Out"}  Onpress={()=>LogOut()} />
-       </View>
-    )
-  }
-   
+
+  
   useEffect(()=>
   {
+      console.log(state)
+   if(state.success===true){//Login successfully
 
-   if(state.status===202){//Login successfully
-    if(isLoggedOut===true)
-    {
-      const {id,email,name,address,balance,user_type,avatar} = state.user
+      const {id,email,first_name,last_name,phone,picture,city_id} = state.data.userInfo
      dispatch(setIsLoggedIn(true))
      dispatch(SetEmail(email))
-     dispatch(setFirstName(name))
-     dispatch(SetAddress(address))
+     dispatch(setFirstName(first_name))
+     dispatch(setLastName(last_name))
+     dispatch(setPhone(phone))
+     dispatch(setCityID(city_id))
      dispatch(setIsLoggedOut(false)) //Prevent double login
      dispatch(setID(id))
-     dispatch(setUserType(user_type))
-     dispatch(setWallet(balance))
-     dispatch(setAvatar(avatar))
+     dispatch(setAvatar(picture))
+     dispatch(setAccessToken(state.data.accessToken))
      navigation.replace("/home")
 
-    }
     
-    }else if(state.status===401){//Incorrect password
+    }else if(state.success===false){//Incorrect password
       setLoading(false)
-      setwrongDetails(1)
-      
-    }else if(state.status===403){//Incorrect password
-      setLoading(false)
-      setwrongDetails(1)
-      
-    }else if(state.status===404){//Invalid email 
-           setEmailExisted(0);
-           setLoading(false)
 
-    }else if(state.status===409){
-      dispatch(setIsLoggedIn(false))
-      dispatch(setIsLoggedOut(true))
-      dispatch(setUserName(""))
-      dispatch(SetEmail("Guess@bloomzon.com"))
-      dispatch(setUserType("guess"))
-      dispatch(setAvatar(null))
-      setwrongDetails(0)
-      setLoading(false);
+      
     }
    
   },[state])
 
-  useEffect(()=>{
- 
-   setwrongDetails(0)
- },[])
+
 return(
     <View style = {style.container}> 
         <View style = {style.backIcon}>
@@ -174,15 +123,15 @@ return(
      <ScrollView 
         scrollEnabled
      >
-     {isLoggedOut===true?<>
+
     <Input Text={"email"} iconName = "email" KBtype="email-address" lock={false} onChangeText={(data)=>setEmail(data)} bdColor={emailExisted===1?'grey':'red'}  />
-    <Text>{ emailExisted===0?<Text style={{color:"red",fontWeight:"bold",fontSize:15,textAlign:"center"}}>{state.message}</Text>:""}</Text>
-     <Input Text = {"passcode"} iconName = "lock" KBtype="default" onChangeText={(data)=>setPassCode(data)} lock = {lock} showRightIcon={true} rightIconName={rightIcon} rightIconAction={()=>setVisibility()} bdColor={wrongDetails===1?'red':'grey'} />
-     <Text>{ wrongDetails===1?<Text style={{color:"red",fontWeight:"bold",fontSize:15,textAlign:"center"}}>{state.message}</Text>:""}</Text>
-    { loading===false?<SignInButton title={"Login"}  Onpress={SubmitFormData} />:<ActivityIndicator animating={loading} size="small" color="#F67F00" />}
-     </>
-     :<LogOUT />
-      }
+    <Text>{error.email!==""?<Text style={style.errorText}>{error.email}</Text>:""}</Text>
+     <Input Text = {"password"} iconName = "lock" KBtype="default" onChangeText={(data)=>setPassword(data)} lock = {lock} showRightIcon={true} rightIconName={rightIcon} rightIconAction={()=>setVisibility()} bdColor={wrongDetails===1?'red':'grey'} />
+     {error.password!==""?<Text style={style.errorText}>{error.password}</Text>:""}
+     <Space height={20} bgColor={"transparent"} />
+    { loading===false?<SignInButton title={"Login"}  Onpress={SignIn} />:<ActivityIndicator animating={loading} size="small" color="#F67F00" />}
+     
+     
       <TouchableOpacity
             // onPress={()=>navigation.navigate("ForgetPassword")}
         >
@@ -226,33 +175,15 @@ const style = StyleSheet.create({
        marginTop:Platform.OS === 'ios'? windowWidth * 0.02:windowWidth * 0.02,
        marginBottom:Platform.OS === 'ios'? windowWidth * 0.02:windowWidth * 0.02,
     },
-    up:
-    {
-        fontSize:Platform.OS === 'ios'? windowWidth * 0.04:windowWidth * 0.04,  
-        fontWeight:'300',
-    },
-    upBtn:
-    {
-        marginTop:Platform.OS === 'ios'? windowHeight * 0.025:windowHeight * 0.025,
-        marginBottom:Platform.OS === 'ios'? windowHeight * 0.025:windowHeight * 0.025,  
-        marginLeft:Platform.OS === 'ios'? windowWidth * 0.60:windowWidth * 0.60,
-    }
+    errorText:{
+          color:"red",
+          textAlign:'center',
+          fontWeight:"bold",
+          fontSize:15
+        },
 
 })
 
 export default Login;
 
 
-/*
-
-<View style={{flexDirection: 'row', alignItems: 'center',marginBottom:20}}>
-              <View style={{flex: 1, height: 1, backgroundColor: 'black',}} />
-               <View>
-               <Text style={{width: windowWidth * 0.62, textAlign: 'center',fontWeight:"bold"}}>Login with Google or Facebook</Text>
-               </View>
-               <View style={{flex: 1, height: 1, backgroundColor: 'black'}} />
-              </View>
-      <Button title={"Continue with Apple"} iconName={"apple"} iconColor={"black"}/>
-      <Button title={"Continue with Facebook"} iconName={"facebook"} iconColor={"blue"}/>
-      <Button title={"Continue with Google"} iconName={"google"} iconColor={"red"}/>
-*/

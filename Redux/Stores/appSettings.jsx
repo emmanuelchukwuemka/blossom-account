@@ -1,6 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
+  accessToken: "",
+  refreshToken: "",
+  last_name:"",
+  phone:"",
+  picture:"",
+  city_id:"",
   userCurrency:"US",
   userCurrencyName:"Dollar",
   userCurrencyCountry:"United States",
@@ -76,6 +82,21 @@ setIsLoggedOut: (state,action) => {
 },
 setFirstName: (state,action) => {     
   state.first_name  = action.payload;
+},
+setLastName: (state,action) => {     
+  state.last_name  = action.payload;
+},
+setAccessToken: (state,action) => {     
+  state.accessToken  = action.payload;
+},
+setRefreshToken: (state,action) => {     
+  state.refreshToken  = action.payload;
+},
+setCityID: (state,action) => {     
+  state.city_id= action.payload;
+},
+setPhone: (state,action) => {     
+  state.phone= action.payload;
 },
 setWallet: (state,action) => {     
   state.wallet= action.payload;
@@ -184,6 +205,6 @@ setCurrencySymbol: (state,action) => {
 })
 
 // Action creators are generated for each case reducer function
-export const {setCurrencyName,setUserCurrencyCountry,setCurrencySymbol,resetAppSettingState,setProductDetailMenu,setProductInformationModalPIVisible,setShowMoreModalPIVisible,setAppScrollState,setRefreshHome,setAvatar,setUserType,setSelectedSizeID,setQuantityModalVisible,setSizeArray,updateMessage,updateMessageID,setModalVisible,setCountry,setCurrency,setUserName,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetSearchText,SetEmail,setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible,setUserRegion,setGroceries,setUserSelectCountry,setUserSelectCurrency,setCurrencyIndexer,setClick,addToClickCart,removeFromClickCart,startAppX} = appSettings.actions
+export const {setAccessToken,setRefreshToken,setLastName,setPhone,setPicture,setCityID,setCurrencyName,setUserCurrencyCountry,setCurrencySymbol,resetAppSettingState,setProductDetailMenu,setProductInformationModalPIVisible,setShowMoreModalPIVisible,setAppScrollState,setRefreshHome,setAvatar,setUserType,setSelectedSizeID,setQuantityModalVisible,setSizeArray,updateMessage,updateMessageID,setModalVisible,setCountry,setCurrency,setUserName,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetSearchText,SetEmail,setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible,setUserRegion,setGroceries,setUserSelectCountry,setUserSelectCurrency,setCurrencyIndexer,setClick,addToClickCart,removeFromClickCart,startAppX} = appSettings.actions
 
 export default appSettings.reducer
