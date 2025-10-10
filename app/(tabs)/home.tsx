@@ -71,7 +71,6 @@ const Home = () => {
       <HomeScrollHeader />
       <AddressBarDisplay />
       <Category />
-      <AllDeal />
       <Explore />
       <MoreLikeModal />
       <AddToCartModal />

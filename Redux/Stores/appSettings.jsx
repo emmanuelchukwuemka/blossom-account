@@ -48,7 +48,30 @@ const initialState = {
   appScrollState:"flex",
   showMoreModalPIVisible:false,
   productInformationModalPIVisible:false,
-  productDetailsMenu:"Photos"
+  productDetailsMenu:"Photos",
+  buy:false,
+  sell:false,
+  rent:false,
+  dialingCode:"US +1",
+  dialingCodeModalVisible:false,
+  areaSizeUnit:"Sq. Ft.",
+  areaSizeUnitModalVisible:false,
+  bedBathFilter:"",
+  bedRoomFilter:"",
+  bathRoomFilter:"",
+  bedBathModalVisible:false,
+  propertyTypeFilter:"",
+  propertyTypeModalVisible:false,
+  priceTypeFilter:"",
+  priceTypeModalVisible:false,
+  fromPrice:"",
+  toPrice:"",
+  searchType:"home",
+  sortTypeModalVisible:false,
+  sortTypeFilter:"",
+  favouriteModalVisible:false,
+  latitude:"",
+  longitude:"",
 }
 
 const  appSettings= createSlice({
@@ -201,10 +224,74 @@ setCurrencySymbol: (state,action) => {
 }, setCurrencyName: (state, action) => {
   state.userCurrencyName = action.payload
 },
+// Real Estate
+updateBuy: (state,action) => {    
+     state.buy =  action.payload;
+    }, 
+    updateSell: (state,action) => {    
+        state.sell =  action.payload;
+       },
+    updateRent: (state,action) => {    
+        state.rent =  action.payload;
+       },
+       setSearchType: (state,action) => {   
+           state.searchType =  action.payload;
+        },
+       setDialingCode: (state,action) => {    
+           state.dialingCode =  action.payload;
+          },
+          setDialingCodeModalVisible:(state,action)=>{
+            state.dialingCodeModalVisible =  action.payload;
+          },
+          setAreaSizeUnit: (state,action) => {    
+              state.areaSizeUnit =  action.payload;
+             },
+             setAreaSizeUnitModalVisible:(state,action)=>{
+               state.areaSizeUnitModalVisible =  action.payload;
+             },
+             setBathRoomFilter:(state,action)=>{
+                 state.bathRoomFilter =  action.payload;
+             },
+             setBedRoomFilter:(state,action)=>{
+                 state.bedRoomFilter =  action.payload;
+             },
+             setBedBath: (state,action) => {   
+                 state.bedBathFilter =  action.payload;
+                },
+           setBedBathModalVisible:(state,action)=>{
+            state.bedBathModalVisible =  action.payload;
+        },
+        setPropertyType: (state,action) => {   
+            state.propertyTypeFilter =  action.payload;
+           },
+      setPropertyTypeModalVisible:(state,action)=>{
+       state.propertyTypeModalVisible =  action.payload;
+   },setPriceType: (state,action) => {   
+    state.priceTypeFilter =  action.payload;
+   },
+    setPriceTypeModalVisible:(state,action)=>{
+    state.priceTypeModalVisible =  action.payload;
+  },setFromPrice:(state,action)=>{
+    state.fromPrice =  action.payload;
+    },setToPrice:(state,action)=>{
+      state.toPrice =  action.payload;
+    },
+    setSortTypeModalVisible:(state,action)=>{
+     state.sortTypeModalVisible =  action.payload;
+   },setSortType: (state,action) => {   
+    state.sortTypeFilter =  action.payload;
+   },setFavoriteModalVisible: (state,action) => {   
+    state.favouriteModalVisible =  action.payload;
+   },setLatitude: (state,action) => {   
+    state.latitude =  action.payload;
+   },setLongitude: (state,action) => {   
+    state.longitude =  action.payload;
+   },
+  
 },
 })
 
 // Action creators are generated for each case reducer function
-export const {setAccessToken,setRefreshToken,setLastName,setPhone,setPicture,setCityID,setCurrencyName,setUserCurrencyCountry,setCurrencySymbol,resetAppSettingState,setProductDetailMenu,setProductInformationModalPIVisible,setShowMoreModalPIVisible,setAppScrollState,setRefreshHome,setAvatar,setUserType,setSelectedSizeID,setQuantityModalVisible,setSizeArray,updateMessage,updateMessageID,setModalVisible,setCountry,setCurrency,setUserName,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetSearchText,SetEmail,setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible,setUserRegion,setGroceries,setUserSelectCountry,setUserSelectCurrency,setCurrencyIndexer,setClick,addToClickCart,removeFromClickCart,startAppX} = appSettings.actions
+export const {setAccessToken,setRefreshToken,setLastName,setPhone,setPicture,setCityID,setCurrencyName,setUserCurrencyCountry,setCurrencySymbol,resetAppSettingState,setProductDetailMenu,setProductInformationModalPIVisible,setShowMoreModalPIVisible,setAppScrollState,setRefreshHome,setAvatar,setUserType,setSelectedSizeID,setQuantityModalVisible,setSizeArray,updateMessage,updateMessageID,setModalVisible,setCountry,setCurrency,setUserName,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetSearchText,SetEmail,setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible,setUserRegion,setGroceries,setUserSelectCountry,setUserSelectCurrency,setCurrencyIndexer,setClick,addToClickCart,removeFromClickCart,startAppX,setLatitude,setLongitude,updateBuy,updateSell,updateRent,setDialingCode,setDialingCodeModalVisible,setAreaSizeUnit,setAreaSizeUnitModalVisible,setBedBath,setBedBathModalVisible,setBedRoomFilter,setBathRoomFilter,setPropertyType,setPropertyTypeModalVisible,setSearchType,setPriceTypeModalVisible,setPriceType,setFromPrice,setToPrice,setSortTypeModalVisible,setSortType,setFavoriteModalVisible} = appSettings.actions
 
 export default appSettings.reducer

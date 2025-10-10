@@ -1,40 +1,28 @@
 import React,{useState,useRef,useEffect} from "react";
 import {View,FlatList,StyleSheet,Platform,Dimensions} from "react-native"
 import ProductCard from "../Products/ProductCard";
-import { getOneImage } from "../../components/ImageProcessor";
-import { Loading } from "../../components/ActivityIndicator/Loading";
-import API from "../../constants/BackendAPI";
+import {Loading} from "../../components/ActivityIndicator/Loading"
+import ProductService from "../../services/products/productServices";
 import { useSelector } from "react-redux";
 const windowWidth = Dimensions.get('window').width;
 
 
-interface ListProps {
-  data: any[]; // Replace 'any' with a more specific type if possible
-}
-
-const List: React.FC<ListProps> = ({ data }) => {
-  const flatlistRef = useRef<FlatList<any>>(null);
+const List = ({data}) =>{
+  const flatlistRef = useRef();
   const [dataX, setDataX] = useState([...data]);
 
-  const refreshHome = useSelector((data:any)=>data.appState.refreshHome)
+  const refreshHome = useSelector((data)=>data.appState.refreshHome)
   const FetchProducts = async () => {
-    
-    const requestOptions = {
-      method: 'GET',
-      Accept:'application/json',
-      headers: { 'Content-Type': 'application/json' },
 
-       };
+      try {
 
-     try {
-    
-      const response = await fetch(`${API.BASE_URL}/exploreProducts`,requestOptions)
-      const products = await response.json();
-      setDataX([...dataX, ...products.data]);
+      const products =  await ProductService.getRetailerProducts();
+      setDataX(products.data); 
 
-    }
-    catch (error)
+    } 
+    catch(error) 
     {
+      alert(error.message);
       console.error(error);
     }
      finally 
@@ -56,9 +44,7 @@ const List: React.FC<ListProps> = ({ data }) => {
 
   
   const onPressFunction = () => {
-    if (flatlistRef.current) {
-      flatlistRef.current.scrollToIndex({ index: 0 });
-    }
+    flatlistRef.current.scrollToIndex({index: 0});
   };
    
   return(     
@@ -67,9 +53,9 @@ const List: React.FC<ListProps> = ({ data }) => {
     <FlatList 
       data={dataX}
       renderItem = {({item}) =>(
-        <ProductCard title={item.title} image={getOneImage(item.images)} price ={item.price} data = {item} />
+        <ProductCard title={item.title}  price ={item.price} data = {item} />
       )}
-      keyExtractor={(item,index) => index.toString()}
+      keyExtractor={(item,index) => index}
       numColumns={2}
       onEndReached={()=>FetchProducts()}
       ListFooterComponent= {Loading}

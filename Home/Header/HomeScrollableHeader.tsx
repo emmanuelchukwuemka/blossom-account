@@ -5,6 +5,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AndroidFont, iOSFont } from '../../assets/fonts/Fonts';
 import { useDispatch } from 'react-redux';
 import { setGroceries } from '../../Redux/Stores/appSettings';
+import { useRouter } from 'expo-router';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
@@ -91,7 +92,7 @@ const data =[
   iconColor:"white",
   titleColor:"white",
   bgColor:'rgba(3, 138, 255, 1)',
-  Route:"realestate"
+  Route:"(realestate)"
 },
 {
   title:"Food &",
@@ -158,10 +159,10 @@ type CardProps = {
   Route: string;
 };
 
-const Card: React.FC<CardProps> = ({title, title2, iconName, iconColor, titleColor, bgColor, Route}) =>
+const Card: React.FC<CardProps> = ({title, title2, iconName, iconColor, titleColor, bgColor, Route="/home"}) =>
 {
     const dispatch  = useDispatch()
-  const navigation = useNavigation<any>();
+    const navigation = useRouter()  
    return( 
        
     <TouchableOpacity
@@ -181,7 +182,8 @@ const Card: React.FC<CardProps> = ({title, title2, iconName, iconColor, titleCol
        marginTop:0,
        marginBottom:0
        }}   
-       onPress={() => { if(Route==="Groceries"){dispatch(setGroceries(true))}else{navigation.navigate(Route)}}}  
+      onPress={() => navigation.replace(`/${Route}` as any)}
+
      >
  
             <View style = {style.titleContainer}>  

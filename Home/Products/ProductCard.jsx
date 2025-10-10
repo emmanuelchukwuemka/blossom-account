@@ -12,22 +12,21 @@ import { AntDesign } from '@expo/vector-icons';
 import { resetproductSize ,resetproductColor} from "../../Redux/Stores/cartStore";
 import { M } from "../../components/Styles/style";
 import Svg, { Path  , Circle,G,Rect} from "react-native-svg"
-
+import ProductService from "../../services/products/productServices";
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 const fontScale = Dimensions.get('window').fontScale;
 
 
-const ProductCard = ({title, image, price, data}) => {
-
-      
+const ProductCard = ({data}) =>{
   
       const dispatch = useDispatch();
       let userCurrency = useSelector((data)=>data.appState.userCurrency)
       let userCurrencySymbol = useSelector((data)=>data.appState.userCurrencySymbol)
       const navigation = useNavigation();
+      const images  = ProductService.getProductMedia(data);
+  
 
-      
       return(
         <TouchableOpacity
          //onPress={() => {dispatch(resetproductSize());dispatch(resetproductColor());navigation.navigate("ProductDetails",{Product:data})}}
@@ -35,7 +34,7 @@ const ProductCard = ({title, image, price, data}) => {
       <View style = {styles.card}>
     <View style={{flexDirection:"column"}}>
     <Image
-     source={{uri:`${image}`}}
+     source={{uri:`${images[0]}`}}
      
       style = {{
         width:"70%", 
@@ -46,10 +45,10 @@ const ProductCard = ({title, image, price, data}) => {
      }}
     />
     <TouchableOpacity
-        onPress={()=>{dispatch(setModalProduct(data));dispatch(setMoreLikeModalVisible(true))}}
+        onPress={()=>{dispatch(setSubcategoryID(data.subcategory_id));dispatch(setMoreLikeModalVisible(true))}}
         style={{display:"flex",justifyContent:"center",alignItems:"center",backgroundColor:"white",height:M(0.08),marginBottom:M(0.02),width:M(0.08),marginTop:-M(0.04),marginLeft:M(0.008),padding:M(0.01),borderRadius:M(0.3)}}
     >
-      <Svg width="16.4" height="16.4" viewBox="0 0 16.4 16.4">
+      <Svg xmlns="http://www.w3.org/2000/svg" width="16.4" height="16.4" viewBox="0 0 16.4 16.4">
          <G id="Group_13772" data-name="Group 13772" transform="translate(-6667.8 23893.2)">
          <Path id="fullscreen" d="M1.5,1a.5.5,0,0,0-.5.5v4a.5.5,0,1,1-1,0v-4A1.5,1.5,0,0,1,1.5,0h4a.5.5,0,0,1,0,1ZM10,.5a.5.5,0,0,1,.5-.5h4A1.5,1.5,0,0,1,16,1.5v4a.5.5,0,0,1-1,0v-4a.5.5,0,0,0-.5-.5h-4A.5.5,0,0,1,10,.5M.5,10a.5.5,0,0,1,.5.5v4a.5.5,0,0,0,.5.5h4a.5.5,0,0,1,0,1h-4A1.5,1.5,0,0,1,0,14.5v-4A.5.5,0,0,1,.5,10m15,0a.5.5,0,0,1,.5.5v4A1.5,1.5,0,0,1,14.5,16h-4a.5.5,0,0,1,0-1h4a.5.5,0,0,0,.5-.5v-4a.5.5,0,0,1,.5-.5" transform="translate(6668 -23893)" fill="#0a0908" stroke="#0a0908" stroke-width="0.4"/>
          <G id="Ellipse_1220" data-name="Ellipse 1220" transform="translate(6672 -23889)" fill="none" stroke="#0a0908" stroke-width="1.4">
@@ -63,11 +62,11 @@ const ProductCard = ({title, image, price, data}) => {
  
     <View style = {{backgroundColor:"white"}}>
       <Space height={5} bgColor={"white"} />
-     <Text numberOfLines={1} style = {styles.title}>{title} </Text>
+     <Text numberOfLines={1} style = {styles.title}>{data.name} </Text>
      <Space height={8} bgColor={"white"} /> 
      <View style={{display:"flex",flexDirection:"row"}}>
      <RatingToStart rating={data.rating} PL={0} Likes = {data.likes} />
-
+   
      </View>
     
      <Space height={8} bgColor={"white"} /> 
@@ -83,8 +82,8 @@ const ProductCard = ({title, image, price, data}) => {
          <View style={{display:"flex",flexDirection:"row",width:M(0.29)}}>
         
 
-         <Text  style = {styles.price}>{userCurrencySymbol}{NumberFormatter(convertFromUSD(price,userCurrency))}</Text>     
-         <Text style = {styles.slashprice}>{userCurrencySymbol}{NumberFormatter(Number(convertFromUSD(price,userCurrency))+((Number(data.percentageOff)*Number(convertFromUSD(price,userCurrency)))/100))}</Text>  
+         <Text  style = {styles.price}>{userCurrencySymbol}{NumberFormatter(convertFromUSD(data.base_price,userCurrency))}</Text>     
+         <Text style = {styles.slashprice}>{userCurrencySymbol}{NumberFormatter(Number(convertFromUSD(data.base_price,userCurrency))+((Number(2)*Number(convertFromUSD(data.base_price,userCurrency)))/100))}</Text>  
 
 
          <Text style = {styles.soldCounter}>{data.soldCounter}+ sold</Text>  
@@ -93,7 +92,7 @@ const ProductCard = ({title, image, price, data}) => {
            onPress={()=>{dispatch(resetproductColor());dispatch(resetproductSize());dispatch(setModalProduct(data));dispatch(setAddToCartModalVisible(true))}}
          style = {styles.addToCartContainer}
          >
-    <Svg width="40" height="28" viewBox="0 0 40 28">
+    <Svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" viewBox="0 0 40 28">
   <G id="Group_14072" data-name="Group 14072" transform="translate(-161 -1017)">
     <G id="Rectangle_5567" data-name="Rectangle 5567" transform="translate(161 1017)" fill="#fff" stroke="#0a0908" stroke-width="1.3">
       <Rect width="40" height="28" rx="14" stroke="none"/>
@@ -163,7 +162,7 @@ const ProductCard = ({title, image, price, data}) => {
     price:{
       color:"black",
       fontWeight:"bold",
-      fontSize:Platform.OS === 'ios'?windowWidth * 0.034:windowWidth * 0.034,
+      fontSize:Platform.OS === 'ios'?windowWidth * 0.030:windowWidth * 0.030,
       fontFamily:Platform.OS === 'ios'?iOSFont:AndroidFont,
     },
     slashprice:{
@@ -228,6 +227,7 @@ const ProductCard = ({title, image, price, data}) => {
     },
     buttonText:
     {
+      fontWeight:'500',
       color:"black",
       fontWeight:"normal",
       fontSize:Platform.OS === 'ios'?windowWidth * 0.035:windowWidth * 0.034,

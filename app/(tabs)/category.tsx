@@ -15,7 +15,7 @@ export default function Category() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>New Todo:</Text>
+      <Text style={styles.label}>New TodoXXX:</Text>
       <TextInput
         value={todo}
         onChangeText={setTodo}

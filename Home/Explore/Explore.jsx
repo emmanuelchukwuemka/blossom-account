@@ -3,7 +3,7 @@ import { View} from 'react-native';
 import List from './List';
 import ProductSkeleton from '../Products/Skeleton/Product.Skeleton'
 import { useSelector } from 'react-redux';
-import API from '../../constants/BackendAPI'
+import ProductService from '../../services/products/productServices';
 import Header from './Header';
 
 
@@ -14,35 +14,25 @@ const  Explore = () => {
   
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
-  const refreshHome = useSelector((data:any)=>data.appState.refreshHome)
+  const refreshHome = useSelector((data)=>data.appState.refreshHome)
 
   
    const FetchProducts = async () => {
     
-    const requestOptions = {
-      method: 'GET',
-      Accept:'application/json',
-      headers: { 'Content-Type': 'application/json' },
-       };
-
      try {
     
-      const response = await fetch(`${API.BASE_URL}/exploreProducts`,requestOptions)
-      const data = await response.json();
-      setData(data.data);   
+      
+      const products = await ProductService.getRetailerProducts();
+      setData(products.data); 
       setLoading(false);
       
+
     } 
     catch(error) 
     {
-      if (error instanceof Error) {
-        alert(error.message);
-        console.error(error);
-      } else {
-        alert('An unknown error occurred.');
-        console.error(error);
-      }
+      alert(error.message);
       setLoading(false);
+      console.error(error);
     }
      finally 
      {
@@ -61,9 +51,12 @@ const  Explore = () => {
   return (
       <View style={{alignItems:'center'}}>  
           <Header  />         
-           {isLoading?<ProductSkeleton isLoading={isLoading} />:<List  data = {data} />}
+          {isLoading?<ProductSkeleton isLoading={isLoading} />:<List  data = {data} />}
       </View>
   );
 };
 
 export default  Explore;
+
+
+// 

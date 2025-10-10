@@ -39,7 +39,7 @@ const Card = ({countryName, currencyName, isoCode, symbol}: CardProps) =>{
         </TouchableOpacity>
        )   
      }
-``
+
    
    const styles =StyleSheet.create({
     card:
