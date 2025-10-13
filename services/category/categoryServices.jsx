@@ -1,4 +1,4 @@
-import API from "../../Constants/BackendAPI"
+import API from "../../constants/BackendAPI"
 
 const CategoryService = {
   getMainCategories: async () => {

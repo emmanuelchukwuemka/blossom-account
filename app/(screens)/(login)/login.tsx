@@ -3,15 +3,14 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet,Text, View,Platform, Dimensions,TouchableOpacity ,ActivityIndicator} from 'react-native';
 import { ScrollView } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
-import { useDispatch,useSelector} from 'react-redux';
+import { useDispatch} from 'react-redux';
 import {setAvatar,setLastName,setPhone,setCityID,setAccessToken,setRefreshToken,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetEmail} from '../../../Redux/Stores/appSettings'
 import SignInButton from '../../../components/GetStartedButton';
  import Input from '../../../components/TextInput';
 import { useRouter } from 'expo-router';
-import SignInService from 'services/login/login';
 import Validation from 'util/login/validation';
 import Space from 'components/Space';
-
+import LoginService from 'services/login/login';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
@@ -22,35 +21,16 @@ const Login = () =>{
             email: "",
             password: "",
      })
-    const isLoggedOut = useSelector((data : any)=>data.appState.isLoggedOut)
     const dispatch = useDispatch()
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [wrongDetails, setwrongDetails] = useState(0);
+    const [state,setState] = useState({data:{accessToken: "", refreshToken: "", data: {}}, message: "", success: false});
 
 
-    type UserType = {
-      id?: string | number;
-      email?: string;
-      first_name?: string;
-      last_name?: string;
-      phone?: string;
-      picture?: number;
-      city_id?: string | null;
-    };
-
-    const [state,setState] = useState<{data:{accessToken: string; refreshToken: string; userInfo: UserType;}, message: string; success: boolean}>({
-      message: "",
-      data: {
-      accessToken: "",
-      refreshToken: "",
-      userInfo: {},
-    },
-      success: false
-    })
     const [loading,setLoading] = useState(false)
     const [emailExisted,setEmailExisted] = useState(1)
-    const navigation = useRouter()    
+    const navigation = useRouter()
 
     const [lock,setLock] = useState(true)
     const [rightIcon,setRightIcon] = useState("eye-off")
@@ -69,9 +49,10 @@ const Login = () =>{
     const SignIn = async () => { 
        setError(Validation({email,password}));
 
-           if(error.email===""&&error.password==="")
+         if(error.email===""&&error.password==="")
           {
-           const response = await SignInService.login({"email":`${email}`,"password":`${password}`});
+            setLoading(true)
+           const response = await LoginService.login({"email":`${email}`,"password":`${password}`});
            setState(response);
           }
 
@@ -80,12 +61,19 @@ const Login = () =>{
 
 
   
-  useEffect(()=>
-  {
+  useEffect(()=>{
       console.log(state)
    if(state.success===true){//Login successfully
-
-      const {id,email,first_name,last_name,phone,picture,city_id} = state.data.userInfo
+    setLoading(false)
+    const {id, email, first_name, last_name, phone, picture, city_id} = state.data.data as {
+      id: string;
+      email: string;
+      first_name: string;
+      last_name: string;
+      phone: string;
+      picture: string;
+      city_id: string;
+    };
      dispatch(setIsLoggedIn(true))
      dispatch(SetEmail(email))
      dispatch(setFirstName(first_name))
@@ -96,8 +84,8 @@ const Login = () =>{
      dispatch(setID(id))
      dispatch(setAvatar(picture))
      dispatch(setAccessToken(state.data.accessToken))
-     navigation.replace("/home")
-
+     navigation.navigate("/home")
+    
     
     }else if(state.success===false){//Incorrect password
       setLoading(false)
@@ -114,7 +102,7 @@ return(
         <TouchableOpacity
               
               style={style.button}
-             onPress={()=>navigation.replace("/GetStarted")}
+             onPress={()=>navigation.navigate("/GetStarted")}
            >
              <AntDesign name="arrowleft" size={38} color="black" />
              </TouchableOpacity>
@@ -141,7 +129,7 @@ return(
       </TouchableOpacity>
       <View>
       <Text allowFontScaling={false} style={{ fontSize:16,marginLeft:Platform.OS === 'ios'? windowWidth * 0.20:windowWidth * 0.20,}}>Don't have an account <TouchableOpacity
-            onPress={() => navigation.replace("/signup")}
+            onPress={() => navigation.navigate("/signup")}
           ><Text allowFontScaling={false} style = {{fontSize:12,color:`rgba(255,140,0, 1.0)`, fontWeight:"bold",}}>Signup</Text></TouchableOpacity></Text>
       </View>
       <View style={{marginBottom:Platform.OS === 'ios'? windowHeight * 0.15:windowHeight * 0.15,}}></View>
@@ -185,5 +173,8 @@ const style = StyleSheet.create({
 })
 
 export default Login;
+
+
+
 
 

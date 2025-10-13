@@ -4,44 +4,25 @@ import { useDispatch,useSelector } from "react-redux"
 import {  setMoreLikeModalVisible } from "../../Redux/Stores/appSettings"
 import { Feather } from '@expo/vector-icons';
 import { iOSFont,AndroidFont } from "../../assets/fonts/Fonts";
-import { useNavigation } from "@react-navigation/native";
-import ProductSkeleton from "./Skeleton/Product.Skeleton";
-import ProductList from "./MoreLikeProductList";
-import API from "../../constants/BackendAPI";
-import { getOneImage } from "../../components/ImageProcessor";
-
+import ProductSkeleton from "../Products/Skeleton/Product.Skeleton";
+import ProductList from "../Products/MoreLike/ListProduct";
+import MoreLikeService from "../../services/morelikemodal/morelikemodal";
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
 //
-const MoreLikeModal =()=>{
-    const moreLikeModalVisible = useSelector((data:any)=>data.appState.moreLikeModalVisible)
-    const product  = useSelector((data:any)=>data.appState.modalProduct)
-    const categoryId = product[0].categoryId
+const MoreLikeModal = () =>{
+    const moreLikeModalVisible = useSelector((data)=>data.appState.moreLikeModalVisible)
+    const subcategory_id = useSelector((data)=>data.appState.subcategory_id)
     const dispatch = useDispatch();
-    const image = getOneImage(product[0].images)
-    console.log(image)
     const [isLoading, setLoading] = useState(true);
     const [data, setData] = useState([]);
-    const navigation = useNavigation();
-    let SQL = `SELECT * FROM products WHERE categoryId=\'${categoryId}\' LIMIT 100`
-    const LMT = 100; // Define LMT as the limit value
+
 
     const FetchProducts = async () => {
         try {
-         const requestOptions = {
-           method: 'POST',
-           Accept:'application/json',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify({"LMT":`${LMT}`,"sql":`${SQL}`})
-            };
-         const response = await fetch(`${API.BASE_URL}/products`,requestOptions)
-         const products = await response.json();
-         var dataS = products
-         dataS.sort((a: any, b: any) => b.percentageOff - a.percentageOff)
-         //const x = shuffle(dataS)
-         setData(dataS);
-
+          const products = await MoreLikeService.getMoreLikeProducts(subcategory_id);
+          setData(products);
        } catch (error) {
          //setError(true);
        } finally {
@@ -74,7 +55,7 @@ const MoreLikeModal =()=>{
          <View style={{display:"flex",flexDirection:"row"}}>
           <Image
                style={styles.image}
-               source={{ uri:image}}
+               //source={{ uri:image}}
              />
            <Text style={styles.MoreLikeText}>More Like This</Text>
           <Pressable
@@ -84,7 +65,7 @@ const MoreLikeModal =()=>{
           </Pressable>
           </View>
           <View style={{flex:1,marginTop:Platform.OS === 'ios'?windowWidth * 0.0:(windowHeight * 0.0),}}>
-              {isLoading?<ProductSkeleton isLoading={isLoading} />:<ProductList data={data} />}
+              {isLoading?<ProductSkeleton isLoading={isLoading} />:<ProductList data = {data}  subcategory_id={subcategory_id} />}
           </View>
           
          </View>
@@ -177,9 +158,9 @@ const styles = StyleSheet.create({
         fontSize:Platform.OS === 'ios'?windowWidth * 0.045:windowWidth * 0.045,
         fontFamily:Platform.OS === 'ios'?iOSFont:AndroidFont,
         marginLeft:Platform.OS === 'ios'?windowWidth * 0.014:windowWidth * 0.014,
-      },
-      sizeContainer:{
+      },sizeContainer:{
         backgroundColor:"#FFFFFF",
+        height:Platform.OS === 'ios'?windowHeight * 0.13:windowHeight * 0.13,
         height:Platform.OS === 'ios'?windowHeight * 0.13:windowHeight * 0.13,
         borderBottomWidth:1,
         borderBottomColor:"#E4E4E4",

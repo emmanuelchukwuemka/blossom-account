@@ -72,6 +72,7 @@ const initialState = {
   favouriteModalVisible:false,
   latitude:"",
   longitude:"",
+  subcategory_id:0,
 }
 
 const  appSettings= createSlice({
@@ -286,12 +287,12 @@ updateBuy: (state,action) => {
     state.latitude =  action.payload;
    },setLongitude: (state,action) => {   
     state.longitude =  action.payload;
-   },
-  
-},
-})
+   }, setSubcategoryID: (state,action) => {   
+    state.subcategory_id =  action.payload;
+  },
+}})
 
 // Action creators are generated for each case reducer function
-export const {setAccessToken,setRefreshToken,setLastName,setPhone,setPicture,setCityID,setCurrencyName,setUserCurrencyCountry,setCurrencySymbol,resetAppSettingState,setProductDetailMenu,setProductInformationModalPIVisible,setShowMoreModalPIVisible,setAppScrollState,setRefreshHome,setAvatar,setUserType,setSelectedSizeID,setQuantityModalVisible,setSizeArray,updateMessage,updateMessageID,setModalVisible,setCountry,setCurrency,setUserName,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetSearchText,SetEmail,setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible,setUserRegion,setGroceries,setUserSelectCountry,setUserSelectCurrency,setCurrencyIndexer,setClick,addToClickCart,removeFromClickCart,startAppX,setLatitude,setLongitude,updateBuy,updateSell,updateRent,setDialingCode,setDialingCodeModalVisible,setAreaSizeUnit,setAreaSizeUnitModalVisible,setBedBath,setBedBathModalVisible,setBedRoomFilter,setBathRoomFilter,setPropertyType,setPropertyTypeModalVisible,setSearchType,setPriceTypeModalVisible,setPriceType,setFromPrice,setToPrice,setSortTypeModalVisible,setSortType,setFavoriteModalVisible} = appSettings.actions
+export const {setSubcategoryID,setAccessToken,setRefreshToken,setLastName,setPhone,setPicture,setCityID,setCurrencyName,setUserCurrencyCountry,setCurrencySymbol,resetAppSettingState,setProductDetailMenu,setProductInformationModalPIVisible,setShowMoreModalPIVisible,setAppScrollState,setRefreshHome,setAvatar,setUserType,setSelectedSizeID,setQuantityModalVisible,setSizeArray,updateMessage,updateMessageID,setModalVisible,setCountry,setCurrency,setUserName,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetSearchText,SetEmail,setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible,setUserRegion,setGroceries,setUserSelectCountry,setUserSelectCurrency,setCurrencyIndexer,setClick,addToClickCart,removeFromClickCart,startAppX,setLatitude,setLongitude,updateBuy,updateSell,updateRent,setDialingCode,setDialingCodeModalVisible,setAreaSizeUnit,setAreaSizeUnitModalVisible,setBedBath,setBedBathModalVisible,setBedRoomFilter,setBathRoomFilter,setPropertyType,setPropertyTypeModalVisible,setSearchType,setPriceTypeModalVisible,setPriceType,setFromPrice,setToPrice,setSortTypeModalVisible,setSortType,setFavoriteModalVisible} = appSettings.actions
 
 export default appSettings.reducer

@@ -7,9 +7,8 @@ import { NumberFormatter } from "../../components/NumberFormerter";
 import Space from "../../components/Space";
 import RatingToStart from "../../components/ratingToStartConverter";
 import { AndroidFont, iOSFont } from "../../assets/fonts/Fonts";
-import { setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible } from "../../Redux/Stores/appSettings";
+import { setAddToCartModalVisible,setModalProduct,setMoreLikeModalVisible,setSubcategoryID } from "../../Redux/Stores/appSettings";
 import { AntDesign } from '@expo/vector-icons';
-import { resetproductSize ,resetproductColor} from "../../Redux/Stores/cartStore";
 import { M } from "../../components/Styles/style";
 import Svg, { Path  , Circle,G,Rect} from "react-native-svg"
 import ProductService from "../../services/products/productServices";
@@ -23,7 +22,6 @@ const ProductCard = ({data}) =>{
       const dispatch = useDispatch();
       let userCurrency = useSelector((data)=>data.appState.userCurrency)
       let userCurrencySymbol = useSelector((data)=>data.appState.userCurrencySymbol)
-      const navigation = useNavigation();
       const images  = ProductService.getProductMedia(data);
   
 
@@ -89,7 +87,7 @@ const ProductCard = ({data}) =>{
          <Text style = {styles.soldCounter}>{data.soldCounter}+ sold</Text>  
          </View>
          <TouchableOpacity 
-           onPress={()=>{dispatch(resetproductColor());dispatch(resetproductSize());dispatch(setModalProduct(data));dispatch(setAddToCartModalVisible(true))}}
+           onPress={()=>{dispatch(setAddToCartModalVisible(true))}}
          style = {styles.addToCartContainer}
          >
     <Svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" viewBox="0 0 40 28">
