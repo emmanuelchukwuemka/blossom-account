@@ -65,15 +65,8 @@ const Login = () =>{
       console.log(state)
    if(state.success===true){//Login successfully
     setLoading(false)
-    const {id, email, first_name, last_name, phone, picture, city_id} = state.data.data as {
-      id: string;
-      email: string;
-      first_name: string;
-      last_name: string;
-      phone: string;
-      picture: string;
-      city_id: string;
-    };
+    console.log(state.data)
+    const {id, email, first_name, last_name, phone, picture, city_id} = state.data as any
      dispatch(setIsLoggedIn(true))
      dispatch(SetEmail(email))
      dispatch(setFirstName(first_name))
