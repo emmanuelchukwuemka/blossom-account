@@ -7,13 +7,14 @@ import YourAccountHeader from '../../components/YourAccountHeader';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
-
+import { useSelector } from 'react-redux';
 
 
 
   const YourAccount = () =>
   {
 
+    const isLoggedIn = useSelector((state:any) => state.appState.isLoggedIn);
     const navigation = useRouter()   
 
       return(
@@ -24,7 +25,7 @@ const windowHeight = Dimensions.get('window').height;
            <Text style ={style.headText}> Account Settings </Text>
            
           <TouchableOpacity
-             onPress={()=>navigation.navigate("/login")}
+            onPress={()=>navigation.navigate("/login")}
            >
             <View style = {style.MenusContainer}>
                 <Text style={style.MenusText}>Login & Security</Text>

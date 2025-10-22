@@ -3,36 +3,50 @@ import {View,Text,StyleSheet,Image,Platform, Dimensions ,TouchableOpacity} from 
 import { Link } from "expo-router";
 import { StatusBar } from 'expo-status-bar';
 import { useSelector,useDispatch} from 'react-redux';
-import { setUserSelectCountry,setUserSelectCurrency,setAddToCartModalVisible,setMoreLikeModalVisible,setModalProduct,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible } from "../Redux/Stores/appSettings";
+import {setExchangeRates, setUserSelectCurrency,setAddToCartModalVisible,setMoreLikeModalVisible,setAddToCartSuccessfullyModalVisible,setSelectQtyModalVisible } from "../Redux/Stores/appSettings";
 import { startAppX } from "../Redux/Stores/productStore";
 import { W } from "../components/Styles/style";
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 const fontScale = Dimensions.get('window').fontScale;
 import { useRouter } from "expo-router";
+import { Loading } from "components/ActivityIndicator/Loading";
+import ExchangeRateService from "services/exchangeRates/exchageRates";
  
-const OnboardA = () =>
-{
+const OnboardA = () =>{
+
       const navigation = useRouter();
       const dispatch = useDispatch();
       const isLoggedIn =  useSelector((data: { appState: { isLoggedIn: boolean } }) => data.appState.isLoggedIn)
-      dispatch(setUserSelectCountry(false)); // Reset user select country state
       dispatch(setUserSelectCurrency(false)); // Reset user select currency state
-        useEffect(() => {
+      const [loading,setLoading] = React.useState(true);
+
+      const fetchExchangeRates = async () => {
+        try {
+          setLoading(true);
+          const data = await ExchangeRateService.getExchangeRates();
+          dispatch(setExchangeRates(data));
+        } catch (error) {
+          console.error("Error fetching exchange rate:", error);
+        } finally {
+          setLoading(false);
+        }
+      }
+     useEffect(() => {
+      fetchExchangeRates();
     if(isLoggedIn) {
    dispatch(startAppX(true))
    dispatch(setAddToCartModalVisible(false));//initializing the state of the address modal to close
    dispatch(setAddToCartSuccessfullyModalVisible(false));//initializing the state of the address modal to close
    dispatch(setMoreLikeModalVisible(false));//initializing the state of the address modal to close
    dispatch(setSelectQtyModalVisible(false));//initializing the state of the address modal to close
-   dispatch(setModalProduct({"active": 1, "categoryId": 73, "colors": "", "countryId": null, "deliveryDays": 7, "deliverytime": "7 days ", "description": "Suitable Type: Slim FitSeason: Autumn, WinterElasticity: InelasticPants Type: Straight-Leg PantsWaist Type: Mid WaistBottoms Category: Suit PantsOccasion: Leisure, Europe and America, CommutingSpecificationFabric: Polyester Fiber, CottonSize : S, M, L ,XL , XXL, 3XL, 4XL, 5XL", "disclaimer": null, "discount": 2, "flatRate": 1, "freeShipping": 0, "id": 1322, "images": "https://bloomzon.com/public/uploads/all/junwHHU283M1v7gb7VKqdEVpMYPFCH39UtNq7xNo.jpg,https://bloomzon.com/public/uploads/all/lEiunENZQYtSlI36YvFw7VnUkVoAzXDb72OAJ7x4.jpg,https://bloomzon.com/public/uploads/all/okz18o1W5GwrtnYBdxeJRKrSFI6sNRFv9cCpSHQv.jpg,https://bloomzon.com/public/uploads/all/xOxRCANAmnsoaVvKRyx6D5BqxDcf1xX8fXv6V0bx.jpg", "inStock": "YES", "likes": 6155, "moq": 1, "percentageOff": 2, "price": "43.00", "prime": "1", "purchasePrice": 50, "rating": 385, "returnpolicy": null, "sellerId": 9, "seoDescription": null, "seoTitle": null, "shippingDays": 7, "shippingcost": 10, "size": "S,M,L,XL,XXL,3XL,4XL,5XL", "sizeguide": 0, "slashPrice": 44, "soldCounter": 0, "state": "Delta", "stateId": null, "style": null, "tax": 10, "title": "Classy Retro Casual Printed Men's Suit Pant", "totalQuantity": 100, "unitPrice": 50, "video": null, "warranty": "NO"}));//initializing the state of the address modal to close
-      navigation.replace('/home');
+   navigation.replace('/home');
     }
-  }, [isLoggedIn]);
+  }, []);
     return (
       <View style={style.container}>
        <TouchableOpacity
-        onPress={() => navigation.replace("/country")}
+        onPress={() => navigation.replace("/currency")}
         style = {{flexDirection:"row"}}
         >  
           <Text allowFontScaling={false} style = {style.skipText}>Skip</Text>
@@ -47,14 +61,11 @@ const OnboardA = () =>
                 <View style = {style.group1}></View><View style = {style.group2}></View><View style = {style.group3}></View>     
             </View>
             <View>
-            <Link href="/screen2" asChild>
             <TouchableOpacity
-              //onPress={() => navigation.navigate("/")}
-      
+              onPress={() => navigation.navigate("/screen2")}
              >  
-               <Image style={style.loadaImage} source={require('../assets/loada.png')} />
-            </TouchableOpacity>    
-            </Link>       
+              {loading ? <Loading size="large" marginTop={40} marginBottom={10}/> : <Image style={style.loadaImage} source={require('../assets/loada.png')} />}
+            </TouchableOpacity>         
             </View>
          </View>
          <StatusBar style="auto" />
@@ -119,7 +130,7 @@ const style = StyleSheet.create({
      flexDirection:"row",
      height:Platform.OS === 'ios'?windowHeight * 0.01:windowHeight * 0.01,   
      margin:W(0.01),
-     marginTop:W(0.3)
+     marginTop:W(0.15)
     
      
   },
@@ -161,7 +172,7 @@ const style = StyleSheet.create({
     borderRadius:50,
   },
   loadaImage:{
-    marginTop:W(0.04),
+    marginTop:W(0.03),
     height:Platform.OS === 'ios'?windowHeight * 0.08:windowHeight * 0.08,
     width:Platform.OS === 'ios'?windowHeight * 0.08:windowHeight * 0.08,
     borderRadius:50,  

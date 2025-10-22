@@ -18,7 +18,7 @@ const OnboardC = () =>
     return (
       <View style={style.container}>
        <TouchableOpacity
-         onPress={() => router.replace("/country")}
+          onPress={() => router.replace("/currency")}
         style = {{flexDirection:"row"}}
         >  
           <Text allowFontScaling={false} style = {style.skipText}>Skip</Text>
@@ -33,7 +33,7 @@ const OnboardC = () =>
                 <View style = {style.group1}></View><View style = {style.group2}></View><View style = {style.group3}></View>     
             </View>
             <View>
-              <Link href="/country" asChild>
+              <Link href="/currency" asChild>
                 <TouchableOpacity  >  
                 <Image style={style.loadaImage} source={require('../assets/loadc.png')} />
                 </TouchableOpacity>    
@@ -103,7 +103,7 @@ const style = StyleSheet.create({
      flexDirection:"row",
      height:Platform.OS === 'ios'?windowHeight * 0.01:windowHeight * 0.01,   
      margin:W(0.01),
-     marginTop:W(0.3)
+     marginTop:W(0.15)
     
      
   },

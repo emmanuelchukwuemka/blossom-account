@@ -2,11 +2,8 @@ import React,{useState} from "react";
 import {  StyleSheet,TouchableOpacity, TextInput ,View,Platform,Dimensions} from "react-native";
 import { EvilIcons } from '@expo/vector-icons';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { SetSearchText } from "../Redux/Stores/appSettings";
-import { useDispatch } from "react-redux";
-import { useRouter} from "expo-router";
+import { useNavigation, useRouter } from "expo-router";
 import { Ionicons } from '@expo/vector-icons';
-
 const screenWidth  = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
@@ -14,9 +11,16 @@ const windowHeight = Dimensions.get('window').height;
 
 const YourAccountHeader = () =>{
 
-     const navigation = useRouter();
-
-
+        const router = useRouter();
+         const navigation = useNavigation();
+     
+         const handleGoBack = () => {
+       if (navigation.canGoBack()) {
+         navigation.goBack();
+       } else {
+         router.push("/home"); // fallback route or default page
+       }
+     };
    
         return ( 
         <View style = {styles.container}>
@@ -24,7 +28,7 @@ const YourAccountHeader = () =>{
             <TouchableOpacity
               
               style={styles.backButton}
-              onPress={()=>navigation.back()}
+              onPress={handleGoBack}
            >
               <Ionicons name="arrow-back-outline" size={30} color="black" />
           </TouchableOpacity>

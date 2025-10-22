@@ -3,16 +3,17 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet,Text, View,Platform, Dimensions,TouchableOpacity ,ActivityIndicator} from 'react-native';
 import { ScrollView } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
-import { useDispatch} from 'react-redux';
-import {setAvatar,setLastName,setPhone,setCityID,setAccessToken,setRefreshToken,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetEmail} from '../../../Redux/Stores/appSettings'
+import { useDispatch,useSelector} from 'react-redux';
+import {setAvatar,setLastName,setPhone,setCityID,setAccessToken,setIsLoggedIn,setIsLoggedOut,setFirstName,setWallet,setID,SetAddress,SetEmail} from '../../../Redux/Stores/appSettings'
 import SignInButton from '../../../components/GetStartedButton';
  import Input from '../../../components/TextInput';
-import { useRouter } from 'expo-router';
+import { useNavigation, useRouter } from "expo-router";
 import Validation from 'util/login/validation';
 import Space from 'components/Space';
 import LoginService from 'services/login/login';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
+
 
 
 const Login = () =>{
@@ -26,11 +27,20 @@ const Login = () =>{
     const [password, setPassword] = useState('');
     const [wrongDetails, setwrongDetails] = useState(0);
     const [state,setState] = useState({data:{accessToken: "", refreshToken: "", data: {}}, message: "", success: false});
-
+    const isLoggedIn = useSelector((state:any) => state.appState.isLoggedIn);
 
     const [loading,setLoading] = useState(false)
     const [emailExisted,setEmailExisted] = useState(1)
-    const navigation = useRouter()
+    const router = useRouter();
+    const navigation = useNavigation();
+
+    const handleGoBack = () => {
+  if (navigation.canGoBack()) {
+    navigation.goBack();
+  } else {
+    router.push("/home"); // fallback route or default page
+  }
+};
 
     const [lock,setLock] = useState(true)
     const [rightIcon,setRightIcon] = useState("eye-off")
@@ -58,11 +68,23 @@ const Login = () =>{
 
  }
 
+     const SignOut = async () => { 
+     setLoading(false)
+     dispatch(setIsLoggedIn(false))
+     dispatch(SetEmail(""))
+     dispatch(setFirstName(""))
+     dispatch(setLastName(""))
+     dispatch(setPhone(""))
+     dispatch(setCityID(""))
+     dispatch(setID(-1))
+     dispatch(setAvatar(""))
+     router.replace("/")
+
+ }
 
 
   
   useEffect(()=>{
-      console.log(state)
    if(state.success===true){//Login successfully
     setLoading(false)
     console.log(state.data)
@@ -77,7 +99,7 @@ const Login = () =>{
      dispatch(setID(id))
      dispatch(setAvatar(picture))
      dispatch(setAccessToken(state.data.accessToken))
-     navigation.navigate("/home")
+     router.navigate("/home")
     
     
     }else if(state.success===false){//Incorrect password
@@ -95,12 +117,15 @@ return(
         <TouchableOpacity
               
               style={style.button}
-             onPress={()=>navigation.navigate("/GetStarted")}
+             onPress={handleGoBack}
            >
              <AntDesign name="arrowleft" size={38} color="black" />
              </TouchableOpacity>
         </View>        
         <Text style = {style.headText}>Login to your account</Text>
+        {
+          isLoggedIn?
+          <SignInButton title={"Logout"}  Onpress={SignOut} />:
      <ScrollView 
         scrollEnabled
      >
@@ -122,11 +147,12 @@ return(
       </TouchableOpacity>
       <View>
       <Text allowFontScaling={false} style={{ fontSize:16,marginLeft:Platform.OS === 'ios'? windowWidth * 0.20:windowWidth * 0.20,}}>Don't have an account <TouchableOpacity
-            onPress={() => navigation.navigate("/signup")}
+            onPress={() => router.push("/signup")}
           ><Text allowFontScaling={false} style = {{fontSize:12,color:`rgba(255,140,0, 1.0)`, fontWeight:"bold",}}>Signup</Text></TouchableOpacity></Text>
       </View>
       <View style={{marginBottom:Platform.OS === 'ios'? windowHeight * 0.15:windowHeight * 0.15,}}></View>
     </ScrollView>
+    }
     <StatusBar style="dark" />
     </View>
 )

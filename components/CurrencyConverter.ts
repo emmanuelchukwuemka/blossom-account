@@ -1,38 +1,29 @@
 // Define exchange rates with USD as base
 
-import { exchangeRates } from './exchangeRates';
+import { useSelector, UseSelector } from 'react-redux';
 
 // Function to convert USD to selected currency
-export const convertFromUSD = (
-  amountUSD: number,
-  targetCurrency: keyof typeof exchangeRates[0]['rates']
-) => {
-  const rate = exchangeRates[0].rates;
+export const convertFromUSD = (amountUSD: number,targetCurrency: string) => {
 
-  if (!rate) {
+  const exchangeRates = useSelector((state:any) => state.appState.exchangeRates);
 
-    console.error(`Currency '${targetCurrency}' not supported.`);
-    return Number(amountUSD);
-  }
+    const rateObj = exchangeRates.find(
+      (r:any) => r.base.code === "USD" && r.target.code === targetCurrency
+    );
+    if (!rateObj) {
+      console.error(`Currency '${targetCurrency}' not supported.`);
+      return Number(amountUSD);
+    }
 
-  const convertedAmount = Number(amountUSD) * Number(rate[targetCurrency]);
+  const convertedAmount = rateObj.rate * amountUSD;
   return Number(convertedAmount.toFixed(2)); // Return as number with 2 decimal places
 }
 
 // Function to convert selected currency to USD
 export const convertToUSD = (
-  amount: number,
-  targetCurrency: keyof typeof exchangeRates[0]['rates']
-) => {
-  const rate = exchangeRates[0].rates;
-  console.log(rate[targetCurrency])
-  if (!rate) {
-    console.error(`Currency '${targetCurrency}' not supported.`);
-    return Number(amount);
-  }
-
-  const convertedAmount = Number(amount) / Number(rate[targetCurrency]);
-  return Number(convertedAmount.toFixed(2)); // Return as number with 2 decimal places
+  amount: number,targetCurrency:any) => {
+ 
+  return 100; // Return as number with 2 decimal places
 }
 
 

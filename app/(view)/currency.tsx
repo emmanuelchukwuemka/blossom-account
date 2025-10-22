@@ -31,10 +31,28 @@ const SelectCurrency =()=>{
         
     const navigate = useRouter();
     const userSelectCurrency = useSelector((data:any)=>data.appState.userSelectCurrency)
-    const updateSearch = (text:string)=>{
-         const search = data.filter((data)=>{if(data.isoCode.startsWith(text)||data.name.startsWith(text)||data.currencyName.startsWith(text)){ return data}})
-         setData(search)
-    }   
+   const updateSearch = (text: string) => {
+  if (!text.trim()) {
+    // if text is empty, refetch or reset the original data
+    fetchCurrency();
+    return;
+  }
+
+  const search = data.filter((item) => {
+    const iso = item?.isoCode?.toLowerCase() || "";
+    const name = item?.name?.toLowerCase() || "";
+    const currencyName = item?.currencyName?.toLowerCase() || "";
+
+    return (
+      iso.startsWith(text.toLowerCase()) ||
+      name.startsWith(text.toLowerCase()) ||
+      currencyName.startsWith(text.toLowerCase())
+    );
+  });
+
+  setData(search);
+};
+
 
     return(
       <View style={style.container}>   

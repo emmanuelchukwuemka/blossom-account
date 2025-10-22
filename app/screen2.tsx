@@ -16,7 +16,7 @@ const OnboardB = () =>
     return (
       <View style={style.container}>
       <TouchableOpacity
-         onPress={() => navigation.navigate("/country")}
+         onPress={() => navigation.replace("/currency")}
         style = {{flexDirection:"row"}}
         >  
           <Text allowFontScaling={false} style = {style.skipText}>Skip</Text>
@@ -101,7 +101,7 @@ const style = StyleSheet.create({
      flexDirection:"row",
      height:Platform.OS === 'ios'?windowHeight * 0.01:windowHeight * 0.01,   
      margin:W(0.01),
-     marginTop:W(0.3)
+     marginTop:W(0.15)
     
      
   },
