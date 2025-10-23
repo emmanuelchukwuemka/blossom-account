@@ -1,6 +1,6 @@
 // Define exchange rates with USD as base
 
-import { useSelector, UseSelector } from 'react-redux';
+import { useSelector} from 'react-redux';
 
 // Function to convert USD to selected currency
 export const convertFromUSD = (amountUSD: number,targetCurrency: string) => {
@@ -11,7 +11,7 @@ export const convertFromUSD = (amountUSD: number,targetCurrency: string) => {
       (r:any) => r.base.code === "USD" && r.target.code === targetCurrency
     );
     if (!rateObj) {
-      console.error(`Currency '${targetCurrency}' not supported.`);
+      alert(`Currency '${targetCurrency}' not supported.`);
       return Number(amountUSD);
     }
 

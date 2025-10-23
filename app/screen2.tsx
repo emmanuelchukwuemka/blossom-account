@@ -12,11 +12,11 @@ const fontScale = Dimensions.get('window').fontScale;
  
 const OnboardB = () =>
 {
-      const navigation = useRouter();
+      const router= useRouter();
     return (
       <View style={style.container}>
       <TouchableOpacity
-         onPress={() => navigation.replace("/currency")}
+         onPress={() => router.replace('/home')}
         style = {{flexDirection:"row"}}
         >  
           <Text allowFontScaling={false} style = {style.skipText}>Skip</Text>

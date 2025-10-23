@@ -1,6 +1,6 @@
 import React from "react";
 import {View,Text,StyleSheet,Image,Platform , Dimensions ,TouchableOpacity} from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import {useRouter} from "expo-router";
 import Button from "../../components/LoginButton";
 import SignUpButton from "../../components/SignUpButton";
 
@@ -9,14 +9,14 @@ const windowHeight = Dimensions.get('window').height;
 
 const Getstarted = () =>
 {
-    const navigation = useNavigation();
+    const router = useRouter();
     return (
       <View style={style.container}>
-            <TouchableOpacity
-        
+       <TouchableOpacity
+         onPress={() => router.replace("/home")}
         style = {{flexDirection:"row"}}
         >  
-          <Text style = {style.skipText}></Text>
+          <Text style = {style.skipText}>Skip</Text>
       </TouchableOpacity>
           <Image style={style.logo} source={require('../../assets/bloomzonlogo.png')} />
           <Text style={style.LYItext}>Get the best product in <Text style={style.BLOOMZON}>BLOOMZON</Text></Text>

@@ -15,7 +15,7 @@ import ExchangeRateService from "services/exchangeRates/exchageRates";
  
 const OnboardA = () =>{
 
-      const navigation = useRouter();
+      const router = useRouter();
       const dispatch = useDispatch();
       const isLoggedIn =  useSelector((data: { appState: { isLoggedIn: boolean } }) => data.appState.isLoggedIn)
       dispatch(setUserSelectCurrency(false)); // Reset user select currency state
@@ -40,13 +40,13 @@ const OnboardA = () =>{
    dispatch(setAddToCartSuccessfullyModalVisible(false));//initializing the state of the address modal to close
    dispatch(setMoreLikeModalVisible(false));//initializing the state of the address modal to close
    dispatch(setSelectQtyModalVisible(false));//initializing the state of the address modal to close
-   navigation.replace('/home');
+   router.replace('/home');
     }
   }, []);
     return (
       <View style={style.container}>
        <TouchableOpacity
-        onPress={() => navigation.replace("/currency")}
+        onPress={() => router.replace("/home")}
         style = {{flexDirection:"row"}}
         >  
           <Text allowFontScaling={false} style = {style.skipText}>Skip</Text>
@@ -62,7 +62,7 @@ const OnboardA = () =>{
             </View>
             <View>
             <TouchableOpacity
-              onPress={() => navigation.navigate("/screen2")}
+              onPress={() => router.navigate("/screen2")}
              >  
               {loading ? <Loading size="large" marginTop={40} marginBottom={10}/> : <Image style={style.loadaImage} source={require('../assets/loada.png')} />}
             </TouchableOpacity>         

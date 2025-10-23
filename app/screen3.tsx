@@ -18,7 +18,7 @@ const OnboardC = () =>
     return (
       <View style={style.container}>
        <TouchableOpacity
-          onPress={() => router.replace("/currency")}
+          onPress={() => router.replace('/home')}
         style = {{flexDirection:"row"}}
         >  
           <Text allowFontScaling={false} style = {style.skipText}>Skip</Text>

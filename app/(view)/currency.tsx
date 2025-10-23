@@ -4,7 +4,7 @@ import Card from "./currencyCard";
 import { W,H,M } from "../../components/Styles/style";
 import { EvilIcons } from '@expo/vector-icons';
 import { useSelector } from "react-redux";
-import { useRouter } from "expo-router";
+import { useNavigation, useRouter } from "expo-router";
 import { CurrencyService } from "services/currency/currency";
 
 
@@ -12,6 +12,16 @@ const SelectCurrency =()=>{
 
       const [data,setData] = useState<any[]>([])
       const [loading, setLoading] = useState(true);
+      const router = useRouter();
+      const navigation = useNavigation();
+      
+          const handleGoBack = () => {
+        if (navigation.canGoBack()) {
+          navigation.goBack();
+        } else {
+          router.push("/home"); // fallback route or default page
+        }
+      };
     
       const fetchCurrency = async () => {
           try {
@@ -29,7 +39,7 @@ const SelectCurrency =()=>{
             fetchCurrency();
           }, []);
         
-    const navigate = useRouter();
+    
     const userSelectCurrency = useSelector((data:any)=>data.appState.userSelectCurrency)
    const updateSearch = (text: string) => {
   if (!text.trim()) {
@@ -56,9 +66,9 @@ const SelectCurrency =()=>{
 
     return(
       <View style={style.container}>   
-        <View  style={{marginTop:M(0.15),marginLeft:-M(0.35),display:'flex',flexDirection:"row"}}>
+        <View  style={{marginTop:M(0.15),marginLeft:-M(0.25),display:'flex',flexDirection:"row"}}>
          <TouchableOpacity
-             onPress={()=>navigate.replace("/country")}
+             onPress={()=>handleGoBack()}
           >
             <EvilIcons name="chevron-left"  style={{marginLeft:M(0.005)}}size={54} color="black" />
          </TouchableOpacity>
@@ -93,7 +103,7 @@ const SelectCurrency =()=>{
     
       {userSelectCurrency===true?
         <TouchableOpacity
-          onPress={() => navigate.replace("/GetStarted")}
+          onPress={() => router.replace("/GetStarted")}
         style={{ 
           backgroundColor:`#F67F00`,
           borderRadius:M(0.01),

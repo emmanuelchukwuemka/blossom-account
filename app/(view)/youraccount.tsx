@@ -69,7 +69,7 @@ import { useSelector } from 'react-redux';
             */
             }
             <TouchableOpacity
-               onPress = {() => navigation.navigate("/coming-soon")}
+               onPress = {() => navigation.navigate("/(view)/currency")}
              >
             <View style = {style.MenusContainer}>
                 <Text style={style.MenusText}>Change Currency</Text>
