@@ -3,7 +3,7 @@ import {  StyleSheet,Modal,Text,View,Platform,Dimensions,Pressable,ScrollView,To
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from '@expo/vector-icons';
 import { useSelector,useDispatch } from "react-redux";
-import API from "../../../constants/BackendAPI";
+import AccountService from 'services/account/accountService';
 import ProductSkeleton from '../../../Home/Products/Skeleton/Product.Skeleton';
 import Header from "../../../components/Address/Header";
 import LoginRedirect from '../../../components/LoginRedirect';
@@ -14,17 +14,16 @@ import { SetAddress } from '../../../Redux/Stores/appSettings';
 const windowWidth  = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
-  const YourAddresses = ()=>
-  {
+  const YourAddresses = ()=>{
     const navigation = useNavigation();
     const dispatch = useDispatch();
     const isLoggedIn = useSelector((data:any)=>data.appState.isLoggedIn)
     const userID =  useSelector((data:any)=>data.appState.userID)
-    const [state, setState] = useState();
+    const [state, setState] = useState([]);
     const [isLoading, setLoading] = useState(true);
+    const [userState, setUserState] = useState("");
 
-    const deleteAddress = async (id:any) => 
-    {
+    const deleteAddress = async (id:any) =>  {
 
       setLoading(true);
       const requestOptions = {
@@ -35,9 +34,9 @@ const windowHeight = Dimensions.get('window').height;
          };
   
        try {
-        const response = await fetch(`${API.BASE_URL}/deleteaddress`,requestOptions)
-        const data = await response.json();
-        setState(data)
+        //const response = await fetch(`${API.BASE_URL}/deleteaddress`,requestOptions)
+        //const data = await response.json();
+        //setState([])
       } 
       catch (error) {
         console.error(error);
@@ -59,9 +58,9 @@ const windowHeight = Dimensions.get('window').height;
          };
   
        try {
-        const response = await fetch(`${API.BASE_URL}/setdefaultaddress`,requestOptions)
-        const data = await response.json();
-        setState(data)
+        //const response = await fetch(`${API.BASE_URL}/setdefaultaddress`,requestOptions)
+        //const data = await response.json();
+        //setState(data)
       } 
       catch (error) {
         console.error(error);
@@ -70,21 +69,15 @@ const windowHeight = Dimensions.get('window').height;
         setLoading(false);
       }
     }
-    const fetchUserData = async () => 
-    {
+    const getAddress = async () => {
       
       setLoading(true);
-      const requestOptions = {
-        method: 'POST',
-        Accept:'application/json',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({"id":`${userID}`})
-         };
-  
+      
        try {
-        const response = await fetch(`${API.BASE_URL}/youraddresses`,requestOptions)
-        const data = await response.json();
-        setState(data)
+        const response = await AccountService.getAddress(userID);
+        setState(response.data);
+        setUserState(response.state);
+       
       } 
       catch (error) {
         console.error(error);
@@ -95,20 +88,18 @@ const windowHeight = Dimensions.get('window').height;
     }
 
 
-    useEffect(() => 
-    {
-       fetchUserData();    
+    useEffect(() =>  {
+       getAddress();    
     
     }, []);
 
-    useEffect(() => 
-    {
-
-  
+      useEffect(() =>  {
+     
+    
     }, [state]);
 
-    const ShowData = (state:any) =>
-    {
+ 
+    const ShowData = () => {
 
       return(     
           <ScrollView>    
@@ -134,12 +125,13 @@ const windowHeight = Dimensions.get('window').height;
       </TouchableOpacity>
       <Text style = {style.PersonalAddressesText}>Personal Addresses</Text> 
 
-      {Array.isArray(state) && state.length !== 0 ? <>
+      {state.length!== 0 ? <>
       {state.map((state:any)=>
         <View key={state.id} style={style.card}>
-        <Text >{state.state}</Text> 
-        <Text style = {style.country}>{state.country}</Text> 
-        <Text style = {style.phone}>{state.phone}</Text> 
+        <Text numberOfLines={1} >Address:{state.address}</Text> 
+        <Text numberOfLines={1} style = {style.country}>City:{state.city}</Text> 
+        <Text numberOfLines={1} style = {style.country}>State:{userState}</Text> 
+        <Text numberOfLines={1} style = {style.phone}>{state.phone}</Text> 
   
         <View   style={style.buttonContainer}>
                <View style ={style.buttonCard}>
@@ -153,12 +145,12 @@ const windowHeight = Dimensions.get('window').height;
                     <Button title={"Set as Default"} iconName='user' iconColor='red' onPress={()=>{dispatch(SetAddress(state.address));setDefaultAddress(state.id)}}/>
               </View>
               <View style ={style.buttonCard}>
-                   {state.set_default===1?<Text style={{fontWeight:"700",color:"#4CAF50",marginTop:8,marginLeft:Platform.OS === 'ios'? windowWidth  * 0.14:   windowWidth  * 0.140,}}>Default</Text>:<Text></Text>} 
+                   {state.is_default?<Text style={{fontWeight:"500",color:"#35b239ff",marginTop:8,marginLeft:Platform.OS === 'ios'? windowWidth  * 0.13:   windowWidth  * 0.130,}}>Default</Text>:<Text></Text>} 
               </View>
         </View>
         </View>
         )}</>
-       :<EmptyComponent />}
+       :<Text style={{textAlign:"center",marginTop:20,}}>No address found</Text>}
       
       </ScrollView>
         )
@@ -168,7 +160,7 @@ const windowHeight = Dimensions.get('window').height;
     <View style={{height:"100%",}}>  
          <Header />  
          {
-         isLoggedIn?<>{isLoading?<ProductSkeleton isLoading={isLoading} />:<ShowData state = {state}  />}</>:<LoginRedirect />
+         isLoggedIn?<>{isLoading?<ProductSkeleton isLoading={isLoading} />:<ShowData  />}</>:<LoginRedirect />
          }
     </View>
 );

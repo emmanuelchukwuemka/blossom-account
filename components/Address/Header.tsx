@@ -4,7 +4,7 @@ import { EvilIcons } from '@expo/vector-icons';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { SetSearchText } from "../../Redux/Stores/appSettings";
 import { useDispatch } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
+import { useRouter,useNavigation } from "expo-router";
 import { Ionicons } from '@expo/vector-icons';
 
 const screenWidth  = Dimensions.get('window').width;
@@ -14,7 +14,16 @@ const windowHeight = Dimensions.get('window').height;
 
 const Header = () =>
 {
-     const navigation = useNavigation();
+        const router = useRouter();
+        const navigation = useNavigation();
+    
+        const handleGoBack = () => {
+      if (navigation.canGoBack()) {
+        navigation.goBack();
+      } else {
+        router.push("/home"); // fallback route or default page
+      }
+    };
      const dispatch = useDispatch();
      const [s,setS] = useState("");
 
@@ -32,7 +41,9 @@ const Header = () =>
             <TouchableOpacity
               
               style={styles.backButton}
-              // onPress={()=>navigation.pop()}
+              onPress={()=>router.back()
+
+              }
            >
              <Ionicons name="chevron-back" size={34} color="black" />
           </TouchableOpacity>

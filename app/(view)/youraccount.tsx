@@ -94,7 +94,7 @@ import { useSelector } from 'react-redux';
             </View>     
             </TouchableOpacity>
             <TouchableOpacity
-              onPress = {() => navigation.navigate("/coming-soon")}
+              onPress = {() => navigation.navigate("/(screens)/(Address)/YourAddresses")}
            >
             <View style = {style.MenusContainer}>
                 <Text style={style.MenusText}>My Address</Text>
