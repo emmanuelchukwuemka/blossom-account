@@ -10,19 +10,20 @@ type City = {
 
 export default function CityDropdown({ onCityChange }) {
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<number | null>(null);
-  const [items, setItems] = useState<{ label: string; value: number }[]>([]);
+  const [value, setValue] = useState<string | null>(null);
+  const [items, setItems] = useState<{ label: string; value: string }[]>([]);
   const [loading, setLoading] = useState(true);
+  const [name,setName] = useState<string>("");
 
   // Fetch city data from backend
   const fetchCities = async () => {
     try {
-      const response = await fetch(`${API.BASE_URL}/api/city/`);
-      const data = await response.json();
+
+      const data = await CityService.getCities();
       
-      const formatted = data.data.map((city: City) => ({
+      const formatted = data.map((city: City) => ({
         label: city.name,
-        value: city.id,
+        value: city.name,
       }));
 
       setItems(formatted);
@@ -76,7 +77,6 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   loader: {
-    flex: 1,
     justifyContent: "center",
     alignItems: "center",
   },

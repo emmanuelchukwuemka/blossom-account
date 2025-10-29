@@ -1,82 +1,33 @@
 import  React,{useState,useEffect} from 'react';
 import {  StyleSheet,Modal,Text,View,Platform,Dimensions,Pressable,ScrollView,TouchableOpacity,FlatList} from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useRouter } from "expo-router";
 import { Ionicons } from '@expo/vector-icons';
 import { useSelector,useDispatch } from "react-redux";
-import AccountService from 'services/account/accountService';
-import ProductSkeleton from '../../../Home/Products/Skeleton/Product.Skeleton';
+import { AddressService } from 'services/address/address';
+import { Loading } from 'components/ActivityIndicator/Loading';
 import Header from "../../../components/Address/Header";
 import LoginRedirect from '../../../components/LoginRedirect';
-import Button from '../../../components/Address/Button';
-import EmptyComponent from '../../../components/EmptyComponent';
-import { SetAddress } from '../../../Redux/Stores/appSettings';
-
+import Card from './card';
 const windowWidth  = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
   const YourAddresses = ()=>{
-    const navigation = useNavigation();
+    const router = useRouter();
     const dispatch = useDispatch();
     const isLoggedIn = useSelector((data:any)=>data.appState.isLoggedIn)
     const userID =  useSelector((data:any)=>data.appState.userID)
     const [state, setState] = useState([]);
     const [isLoading, setLoading] = useState(true);
-    const [userState, setUserState] = useState("");
 
-    const deleteAddress = async (id:any) =>  {
 
-      setLoading(true);
-      const requestOptions = {
-        method: 'POST',
-        Accept:'application/json',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({"id":`${id}`,"userID":`${userID}`})
-         };
-  
-       try {
-        //const response = await fetch(`${API.BASE_URL}/deleteaddress`,requestOptions)
-        //const data = await response.json();
-        //setState([])
-      } 
-      catch (error) {
-        console.error(error);
-  
-      }finally{
-        setLoading(false);
-      }
-    }
 
-    const setDefaultAddress = async (id:any) => 
-    {
-      
-      setLoading(true);
-      const requestOptions = {
-        method: 'POST',
-        Accept:'application/json',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({"id":`${id}`,"userID":`${userID}`})
-         };
-  
-       try {
-        //const response = await fetch(`${API.BASE_URL}/setdefaultaddress`,requestOptions)
-        //const data = await response.json();
-        //setState(data)
-      } 
-      catch (error) {
-        console.error(error);
-  
-      }finally{
-        setLoading(false);
-      }
-    }
     const getAddress = async () => {
       
       setLoading(true);
-      
-       try {
-        const response = await AccountService.getAddress(userID);
+      try {
+        const response = await AddressService.getAddress(userID);
+        console.log(userID);
         setState(response.data);
-        setUserState(response.state);
        
       } 
       catch (error) {
@@ -99,14 +50,42 @@ const windowHeight = Dimensions.get('window').height;
     }, [state]);
 
  
-    const ShowData = () => {
+    const DisplayAddress = () => {
 
       return(     
-          <ScrollView>    
-          <Text style = {style.YourAddressesText}>Your Adresses</Text> 
+      <View>    
+      {state.length!== 0 ? <>
+      <FlatList
+        data={state}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <Card 
+            id={item.id}
+            address={item.address}
+            city={item.city}
+            phone={item.phone}
+            is_default={item.is_default}
+             data={item}
+          />
+        )}
+        showsVerticalScrollIndicator={true}
+        ListFooterComponent={<View style={{ height: 500 }} />}
+      />
+      </>
+       :<Text style={{textAlign:"center",marginTop:20,}}>No address found</Text>}
+      
+      </View>
+        )
+    }
+    
+  return (
+    <View style={{height:"100%",}}>  
+         <Header />  
+         <View>
+                  <Text style = {style.YourAddressesText}>Your Adresses</Text> 
   
          <TouchableOpacity
-           //onPress={()=>navigation.navigate("createaddress")}
+           onPress={()=>router.navigate("/(screens)/(Address)/AddNewAddress")}
          >
   
        <View style={style.addNewAddressContainer}>
@@ -116,7 +95,7 @@ const windowHeight = Dimensions.get('window').height;
       </TouchableOpacity>
   
       <TouchableOpacity
-            // onPress={()=>navigation.navigate("createaddress")}
+           onPress={()=>router.navigate("/(screens)/(Address)/AddNewAddress")}
        >
       <View style={style.addNewAddressContainer}>
       <Text style = {style.AddNewAddressesText}>Add a new pickup location</Text> 
@@ -124,43 +103,9 @@ const windowHeight = Dimensions.get('window').height;
       </View>
       </TouchableOpacity>
       <Text style = {style.PersonalAddressesText}>Personal Addresses</Text> 
-
-      {state.length!== 0 ? <>
-      {state.map((state:any)=>
-        <View key={state.id} style={style.card}>
-        <Text numberOfLines={1} >Address:{state.address}</Text> 
-        <Text numberOfLines={1} style = {style.country}>City:{state.city}</Text> 
-        <Text numberOfLines={1} style = {style.country}>State:{userState}</Text> 
-        <Text numberOfLines={1} style = {style.phone}>{state.phone}</Text> 
-  
-        <View   style={style.buttonContainer}>
-               <View style ={style.buttonCard}>
-                   <Button title={"Edit"} iconName='user' iconColor='red' onPress={()=>alert("Hi")} />
-              </View>
-              <View style ={style.buttonCard}>
-                     
-                    <Button title={"Remove"} iconName='user' iconColor='red'  onPress={()=>deleteAddress(state.id)} />
-               </View>
-               <View style ={style.buttonCard}>
-                    <Button title={"Set as Default"} iconName='user' iconColor='red' onPress={()=>{dispatch(SetAddress(state.address));setDefaultAddress(state.id)}}/>
-              </View>
-              <View style ={style.buttonCard}>
-                   {state.is_default?<Text style={{fontWeight:"500",color:"#35b239ff",marginTop:8,marginLeft:Platform.OS === 'ios'? windowWidth  * 0.13:   windowWidth  * 0.130,}}>Default</Text>:<Text></Text>} 
-              </View>
-        </View>
-        </View>
-        )}</>
-       :<Text style={{textAlign:"center",marginTop:20,}}>No address found</Text>}
-      
-      </ScrollView>
-        )
-    }
-    
-  return (
-    <View style={{height:"100%",}}>  
-         <Header />  
+         </View>
          {
-         isLoggedIn?<>{isLoading?<ProductSkeleton isLoading={isLoading} />:<ShowData  />}</>:<LoginRedirect />
+         isLoggedIn?<>{isLoading?<Loading marginBottom={0} marginTop={200} size={"large"} />:<DisplayAddress  />}</>:<LoginRedirect />
          }
     </View>
 );
@@ -236,9 +181,10 @@ const style = StyleSheet.create({
     fontWeight:"400",
     marginLeft:Platform.OS === 'ios'? windowHeight  * 0.00:  windowHeight  * 0.000,
     margin:Platform.OS === 'ios'? windowHeight  * 0.015:  windowHeight  * 0.015,
-   }, phone:{
+   }, 
+   cardText:{
     color:"black",
-    fontSize:Platform.OS === 'ios'? windowHeight  * 0.015:  windowHeight  * 0.015,
+    fontSize:Platform.OS === 'ios'? windowHeight  * 0.0165:  windowHeight  * 0.015,
     fontWeight:"400",
     marginLeft:Platform.OS === 'ios'? windowHeight  * 0.00:  windowHeight  * 0.000,
     marginTop:3
@@ -255,12 +201,6 @@ const style = StyleSheet.create({
     fontWeight:"400",
     marginLeft:Platform.OS === 'ios'? windowHeight  * 0.00:  windowHeight  * 0.000,
     marginTop:3
-   },country:{
-    color:"black",
-    fontSize:Platform.OS === 'ios'? windowHeight  * 0.015:  windowHeight  * 0.015,
-    fontWeight:"400",
-    marginLeft:Platform.OS === 'ios'? windowHeight  * 0.00:  windowHeight  * 0.000,
-    marginTop:3
    },
    buttonContainer:{
     display:"flex",
@@ -269,6 +209,10 @@ const style = StyleSheet.create({
    },
    buttonCard:{
       margin:Platform.OS === 'ios'? windowWidth  * 0.01:  windowWidth   * 0.01,
+   },
+   cardTextContainer:{
+    flexDirection:"row",
+    alignItems:"center"
    }
   });
 

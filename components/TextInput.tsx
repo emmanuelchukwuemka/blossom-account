@@ -39,7 +39,7 @@ const Input: React.FC<InputProps> = ({
      <View style = {{height:Platform.OS === 'ios'?windowHeight * 0.055:windowHeight * 0.055,
      flexDirection:'row',
      alignItems:'center',
-     marginTop:Platform.OS === 'ios'?windowHeight * 0.02:windowHeight * 0.02,
+     marginTop:Platform.OS === 'ios'?windowHeight * 0.01:windowHeight * 0.01,
      padding:Platform.OS === 'ios'?windowWidth * 0.03:windowWidth * 0.03,
      borderRadius:5,
      borderColor:bdColor,
