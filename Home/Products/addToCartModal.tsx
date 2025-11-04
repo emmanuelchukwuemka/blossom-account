@@ -1,17 +1,29 @@
-import React,{useState} from "react"
-import {View,StyleSheet,Text, Modal,Pressable,Platform,ActivityIndicator ,TouchableOpacity } from "react-native"
-import { useDispatch,useSelector } from "react-redux"
-import { setAddToCartModalVisible,setSelectQtyModalVisible} from "../../Redux/Stores/appSettings"
-import { Feather } from '@expo/vector-icons';
+import React, { useState } from "react";
+import {
+  View,
+  StyleSheet,
+  Text,
+  Modal,
+  Pressable,
+  Platform,
+  ActivityIndicator,
+  TouchableOpacity,
+} from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  setAddToCartModalVisible,
+  setSelectQtyModalVisible,
+} from "../../Redux/Stores/appSettings";
+import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "expo-router";
 
-
-const AddToCartModal =()=>{
-
-    const modalVisible = useSelector((data:any)=>data.appState.addToCartmodalVisible)
-    const dispatch = useDispatch();
+const AddToCartModal = () => {
+  const modalVisible = useSelector(
+    (data: any) => data.appState.addToCartmodalVisible
+  );
+  const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
 
@@ -25,57 +37,57 @@ const AddToCartModal =()=>{
     }
   };
 
-    const [heartState,setHeartState] = useState(false)
+  const [heartState, setHeartState] = useState(false);
 
+  return (
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={modalVisible}
+      onRequestClose={() => {}}
+    >
+      <Pressable
+        style={{ height: "20%", backgroundColor: "rgba(52, 52, 52, 0.8)" }}
+        onPress={() => {
+          dispatch(setAddToCartModalVisible(false));
+          setHeartState(false);
+        }}
+      ></Pressable>
+      <View style={[styles.container, { paddingTop: insets.top }]}>
+        {/* Header */}
 
-      
-    
-     
-  
-    return(
-        <Modal
-        animationType="slide"
-        transparent={true}
-        visible=  {modalVisible}
-        onRequestClose={() => {
-      
-        }}>
-          <Pressable
-              style={{height:"20%",backgroundColor: 'rgba(52, 52, 52, 0.8)'}}
-              onPress={() => {dispatch(setAddToCartModalVisible(false));setHeartState(false)}}>
-             
-            </Pressable>  
-            <View style={[styles.container, { paddingTop: insets.top }]}>
-                  {/* Header */}
-          
-                  {/* Content */}
-                  <View style={styles.content}>
-                    <MaterialCommunityIcons
-                      name="cart"
-                      size={100}
-                      color="rgb(255,145,0)"
-                      style={styles.icon}
-                    />
-                    <Text style={styles.title}>Coming Soon</Text>
-                    <Text style={styles.subtitle}>
-                      This section is under construction. We’re preparing your manufacturer cart!
-                    </Text>
-                    <ActivityIndicator size="large" color="rgb(255,145,0)" style={{ marginTop: 20 }} />
-                  </View>
-                </View>
-      </Modal>
-    )
-}
+        {/* Content */}
+        <View style={styles.content}>
+          <MaterialCommunityIcons
+            name="cart"
+            size={100}
+            color="rgb(255,145,0)"
+            style={styles.icon}
+          />
+          <Text style={styles.title}>Coming Soon</Text>
+          <Text style={styles.subtitle}>
+            This section is under construction. We're preparing your
+            manufacturer cart
+          </Text>
+          <ActivityIndicator
+            size="large"
+            color="rgb(255,145,0)"
+            style={{ marginTop: 20 }}
+          />
+        </View>
+      </View>
+    </Modal>
+  );
+};
 
 const styles = StyleSheet.create({
-    centeredView: {
-      flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',   
-      backgroundColor:"grey",
-
-    },
-      container: {
+  centeredView: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "grey",
+  },
+  container: {
     flex: 1,
     backgroundColor: "#F7F9FC",
   },
@@ -118,18 +130,17 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 22,
   },
-    modalView: {
-      margin: 10,
-      backgroundColor: 'white',
-      borderRadius: 1,
-      width:"100%",
-      height:"100%",
-      borderTopRightRadius:10,
-      borderTopLeftRadius:10
-    },
-      
-  });
- 
+  modalView: {
+    margin: 10,
+    backgroundColor: "white",
+    borderRadius: 1,
+    width: "100%",
+    height: "100%",
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
+  },
+});
+
 export default AddToCartModal;
 
 //
