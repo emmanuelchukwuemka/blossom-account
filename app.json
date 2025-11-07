@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bloomzon",
     "slug": "Bloomzon",
-    "version": "3.5.4",
+    "version": "3.5.5",
     "orientation": "portrait",
     "icon": "./assets/bloomzonlogo.png",
     "scheme": "frontend",
@@ -16,7 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.badareokiemute.bloomzoneiouplc2023",
-      "buildNumber": "3.5.4",
+      "buildNumber": "3.5.5",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
     }
@@ -30,7 +30,7 @@
       },
       "edgeToEdgeEnabled": true,
       "package": "com.badareokiemute.bloomzoniouplc2023",
-      "versionCode": 354,
+      "versionCode": 355,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.RECORD_AUDIO"

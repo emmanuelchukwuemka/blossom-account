@@ -1,5 +1,5 @@
-import { useNavigation } from "@react-navigation/native";
-import React from "react";
+
+import React, { use } from "react";
 import {View ,Text,StyleSheet,Image,TouchableOpacity ,Platform,Dimensions} from "react-native"
 import { useSelector,useDispatch } from "react-redux";
 import { convertFromUSD } from "../../components/CurrencyConverter";
@@ -15,7 +15,7 @@ import ProductService from "../../services/products/productServices";
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 const fontScale = Dimensions.get('window').fontScale;
-
+import { useRouter , useNavigation} from "expo-router";
 
 const ProductCard = ({data}) =>{
   
@@ -23,12 +23,18 @@ const ProductCard = ({data}) =>{
       let userCurrency = useSelector((data)=>data.appState.userCurrency)
       let userCurrencySymbol = useSelector((data)=>data.appState.userCurrencySymbol)
       const images  = ProductService.getProductMedia(data);
-  
-
+      const router = useRouter();
+      const navigation = useNavigation();
       return(
         <TouchableOpacity
-         //onPress={() => {dispatch(resetproductSize());dispatch(resetproductColor());navigation.navigate("ProductDetails",{Product:data})}}
-        style={{ borderRadius:2}}>   
+          onPress={() => {
+    // Convert product object to string
+    const productData = encodeURIComponent(JSON.stringify(data));
+    router.push(`/(screens)/Product/ProductDetails/ProductDetails?data=${productData}`);
+      }}
+
+        style={{ borderRadius:2}} 
+        >
       <View style = {styles.card}>
     <View style={{flexDirection:"column"}}>
     <Image

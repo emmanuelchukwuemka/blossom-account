@@ -5,16 +5,15 @@ import Card from './Card';
 import ManageAddressBook from './manageAddressContainer';
 import ProductSkeleton from '../../Products/Skeleton/Product.Skeleton';
 import { useSelector,useDispatch } from 'react-redux';
-import API from '../../../constants/BackendAPI';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
+import { AddressService } from 'services/address/address';
 
 
-const AddressList = ( ) =>
- {
+const AddressList = ( ) =>{
   const isLoggedIn = useSelector((data:any)=>data.appState.isLoggedIn)
   const userID =  useSelector((data:any)=>data.appState.userID)
-  const [state, setState] = useState<any[]>([]);
+  const [state, setState] = useState([]);
   const [isLoading, setLoading] = useState(true);
 
   const navigation = useNavigation();
@@ -22,18 +21,10 @@ const AddressList = ( ) =>
   const data = useSelector((data:any)=>data.addressStore.address)
   const FetchUserData= async () =>{
       
-    const requestOptions = {
-      method: 'POST',
-      Accept:'application/json',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({"id":`${userID}`})
-       };
-
      try {
-      const response = await fetch(`${API.BASE_URL}/youraddresses`,requestOptions)
-      const data = await response.json();
-      setState(data)
-  
+      const response =  await AddressService.getAddress(userID);
+      setState(response.data)
+
     } 
     catch (error) {
       console.error(error);

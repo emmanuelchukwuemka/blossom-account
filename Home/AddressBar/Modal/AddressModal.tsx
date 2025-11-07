@@ -40,7 +40,7 @@ const AddressModal =()=>
             </Pressable>
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
-            <Text style={styles.modalText}>Choose your location</Text>
+            <Text style={styles.modalText}>Choose your locationX</Text>
             <Text style={styles.modalText2}>Delievery option and delivery speed may vary for different location</Text>
             <AddressList   />
             <View style ={styles.zipCodeContainer}><View style={styles.zipIconContainer} ><EvilIcons name="location" size={20} color="rgba(65, 131, 215, 1)"  /></View><Text style={styles.modalText3}>Enter a {userCountry} zip code</Text></View>

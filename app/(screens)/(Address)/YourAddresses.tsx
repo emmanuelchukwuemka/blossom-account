@@ -16,8 +16,9 @@ const windowHeight = Dimensions.get('window').height;
     const dispatch = useDispatch();
     const isLoggedIn = useSelector((data:any)=>data.appState.isLoggedIn)
     const userID =  useSelector((data:any)=>data.appState.userID)
-    const [state, setState] = useState([]);
-    const [isLoading, setLoading] = useState(true);
+   const [state, setState] = useState<any[]>([]);
+   const [isLoading, setLoading] = useState(true);
+   const [isLoading2, setLoading2] = useState(true);
 
 
 
@@ -26,7 +27,6 @@ const windowHeight = Dimensions.get('window').height;
       setLoading(true);
       try {
         const response = await AddressService.getAddress(userID);
-        console.log(userID);
         setState(response.data);
        
       } 

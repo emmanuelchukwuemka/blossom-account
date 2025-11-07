@@ -3,13 +3,13 @@ import { Text, View ,FlatList,StyleSheet,TouchableOpacity,Platform,Dimensions} f
 import { useNavigation } from "@react-navigation/native";
 import Card from './AddressListCard';
 import ManageAddressBook from './ManageAddress';
-import ProductSkeleton from '../../Home/Products/Skeleton/Product.Skeleton';
 import { useSelector,useDispatch } from 'react-redux';
 import API from '../../constants/BackendAPI';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 import LoginRedirect from '../LoginRedirect';
-
+import { AddressService } from 'services/address/address';
+import { Loading } from 'components/ActivityIndicator/Loading';
 const AddressList = ( ) =>{
   const isLoggedIn = useSelector((data:any)=>data.appState.isLoggedIn)
   const userID =  useSelector((data:any)=>data.appState.userID)
@@ -20,19 +20,11 @@ const AddressList = ( ) =>{
 
   const data = useSelector((data:any)=>data.addressStore.address)
   const FetchUserData= async () =>{
-      
-    const requestOptions = {
-      method: 'POST',
-      Accept:'application/json',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({"id":`${userID}`})
-       };
-
+    
      try {
-      const response = await fetch(`${API.BASE_URL}/youraddresses`,requestOptions)
-      const data = await response.json();
-      setState(data)
-  
+      const response = await AddressService.getAddress(userID);
+      setState(response.data);
+
     } 
     catch (error) {
       console.error(error);
@@ -58,7 +50,7 @@ const AddressList = ( ) =>{
       phone: string;
       state: string;
       country: string;
-      set_default: boolean;
+      is_default: boolean;
     }
 
     const List = ({ state }: { state: AddressItem[] }) => {
@@ -76,7 +68,7 @@ const AddressList = ( ) =>{
                 phone={item.phone}
                 state={item.state}
                 country={item.country}
-                set_default={Number(item.set_default)}
+                is_default={Number(item.is_default)}
                 onSelect={FetchUserData}
               />
             )}
@@ -90,7 +82,7 @@ const AddressList = ( ) =>{
     return ( 
       <View style={{display:"flex"}}>  
       {
-       isLoggedIn?<>{isLoading?<ProductSkeleton isLoading={isLoading} />:<List state = {state}  />}</>:<LoginRedirect />
+       isLoggedIn?<>{isLoading?<Loading size={"large"} marginTop={60} marginBottom={90} />:<List state = {state}  />}</>:<LoginRedirect />
       }
       </View>
        );

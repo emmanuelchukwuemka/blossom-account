@@ -5,7 +5,7 @@ import API from "../../constants/BackendAPI";
 import { useSelector,useDispatch } from "react-redux";
 const windowWidth = Dimensions.get('window').width;
 import { SetAddress } from "../../Redux/Stores/appSettings";
-
+import { AddressService } from "services/address/address";
 
 
 type CardProps = {
@@ -16,11 +16,11 @@ type CardProps = {
   country: string;
   phone: string;
   city: string;
-  set_default: number;
+  is_default: number;
   onSelect: () => void;
 };
 
-const Card = ({id, name, address, state, country, phone, city, set_default, onSelect}: CardProps) =>
+const Card = ({id, name, address, state, country, phone, city, is_default, onSelect}: CardProps) =>
 {
 
 
@@ -30,18 +30,10 @@ const Card = ({id, name, address, state, country, phone, city, set_default, onSe
   const [isLoading, setLoading] = useState(true);
   const dispatch = useDispatch();
    const updateAddress = async (id: string | number) =>{
-          console.log("Updating address with ID:", id);
-          const requestOptions = {
-            method: 'POST',
-            Accept:'application/json',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({"id":`${id}`,"userID":`${userID}`})
-             };
       
            try {
-            const response = await fetch(`${API.BASE_URL}/setdefaultaddress`,requestOptions)
-            const data = await response.json();
-            setStateX(data)
+            const response = await AddressService.setAsDefault({id,userID});
+            setStateX(response.data)
             onSelect(); // Call the onSelect function to refresh the address list
              dispatch(SetAddress(address))
           } 
@@ -64,7 +56,7 @@ const Card = ({id, name, address, state, country, phone, city, set_default, onSe
         marginRight:5,
         height:Platform.OS === 'ios'? windowWidth  * 0.35:  windowWidth  * 0.35,
         borderRadius:1,
-        borderColor:`${set_default===1?"#4CAF50":"#E4E4E4"}`,
+        borderColor:`${is_default===1?"#4CAF50":"#E4E4E4"}`,
         borderWidth:1.5,
         width:Platform.OS === 'ios'? windowWidth  * 0.38:  windowWidth  * 0.38,
   
@@ -78,7 +70,7 @@ const Card = ({id, name, address, state, country, phone, city, set_default, onSe
             <Text style = {styles.country}>{country}</Text>
             <Text style = {styles.phone}>{phone}</Text>
 
-            {set_default===1?<Text style={{fontWeight:"700",color:"#4CAF50",marginTop:Platform.OS === 'ios'? windowWidth  * 0.025:  windowWidth  * 0.025,marginLeft:Platform.OS === 'ios'? windowWidth  * 0.23:  windowWidth  * 0.22,}}>Default</Text>:<Text></Text>} 
+            {is_default===1?<Text style={{fontWeight:"700",color:"#4CAF50",marginTop:Platform.OS === 'ios'? windowWidth  * 0.025:  windowWidth  * 0.025,marginLeft:Platform.OS === 'ios'? windowWidth  * 0.23:  windowWidth  * 0.22,}}>Default</Text>:<Text></Text>} 
      
         </TouchableOpacity> 
    )
