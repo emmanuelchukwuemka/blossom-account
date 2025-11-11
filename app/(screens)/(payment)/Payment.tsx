@@ -1,0 +1,470 @@
+import {
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import React, { useState } from "react";
+import { useRouter } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useLoading } from "util/hooks/loader/Index";
+import { setLoading } from "Redux/slices/loader/loading.slice";
+import { useDispatch, useSelector } from "react-redux";
+import { selectCartTotalValue } from "util/selectors/cart";
+import axios from "axios";
+import {
+  formatCardNumber,
+  formatExpiryDate,
+} from "util/payment/formatCardInput";
+import PaymentService from "services/payment";
+
+const Payment = () => {
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const totalValue = useSelector(selectCartTotalValue("checkoutCart"));
+  const userID = useSelector((data: any) => data.appState.userID);
+  const userEmail = useSelector((state: any) => state.userEmail);
+  const [cardNumber, setCardNumber] = useState("");
+  const [name, setName] = useState("");
+  const [expiry, setExpiry] = useState("");
+  const [cvv, setCVV] = useState("");
+  const [pin, setPIN] = useState("");
+  const [otp, setOTP] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [stage, setStage] = React.useState(null);
+  //const [isDefaultCard, setIsDefaultCard] = React.useState(false);
+  const createPayment = useLoading("createTxn");
+  const [month, year] = expiry.split("/");
+  //const [txnRef, setTxnRef] = useState("");
+  const sanitizedCardNumber = cardNumber.replace(/\s+/g, "");
+
+  const handleCardNumberChange = (text: string) => {
+    const digitsOnly = text.replace(/\D/g, "").slice(0, 19);
+    setCardNumber(digitsOnly);
+  };
+
+  const CardComponent = () => {
+    const createTxnRef = async () => {
+      // alert(userEmail);
+      // // Validate fields in this specific order
+      // if (!userEmail) {
+      //   return Alert.alert("", "User email is required");
+      // }
+
+      alert(userEmail);
+      // Validate fields in this specific order
+      if (!userID) {
+        return Alert.alert("", "User id is required");
+      }
+
+      if (!totalValue || totalValue <= 0) {
+        return Alert.alert("", "Enter a valid amount to pay");
+      }
+
+      if (!sanitizedCardNumber || sanitizedCardNumber.length < 13) {
+        return Alert.alert("", "Enter a valid card number");
+      }
+
+      if (!name || name.trim().length < 2) {
+        return Alert.alert("", "Enter the cardholder's full name");
+      }
+
+      if (!month || parseInt(month) < 1 || parseInt(month) > 12) {
+        return Alert.alert("", "Enter a valid expiry month (1-12)");
+      }
+
+      if (!year || year.length !== 2) {
+        return Alert.alert("", "Enter a valid 2-digit expiry year");
+      }
+
+      if (!cvv || cvv.length < 3) {
+        return Alert.alert("", "Enter a valid CVV");
+      }
+
+      try {
+        const result = await PaymentService.initializePayment({
+          email: "tester@bloomzon.com",
+          amount: totalValue,
+          card_number: sanitizedCardNumber,
+          cardholder_name: name,
+          cvv: cvv,
+          expiry_month: month,
+          expiry_year: `20${year}`,
+          mode: "test",
+          metadata: {
+            order_id: 3,
+            order_ref: "ORD-MG8S17QV-CY7OF3GZ",
+            user_id: userID,
+            currency: "NGN",
+          },
+        });
+
+        //console.log("Payment Result:", result.data);
+        if (result.data) {
+          setStage(result.data);
+        }
+        return result;
+      } catch (error: any) {
+        console.error("Payment failed:", error.message);
+      }
+    };
+
+    return (
+      <ScrollView>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Card Number</Text>
+          <View style={styles.inputBox}>
+            <TextInput
+              style={styles.input}
+              placeholder="0000 0000 0000 0000 0000"
+              keyboardType="numeric"
+              value={formatCardNumber(cardNumber)}
+              editable={!createPayment}
+              onChangeText={handleCardNumberChange}
+              maxLength={23}
+            />
+          </View>
+        </View>
+
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Cardholder Name</Text>
+          <View style={styles.inputBox}>
+            <TextInput
+              style={styles.input}
+              placeholder="Name on the card"
+              keyboardType="default"
+              value={name}
+              editable={!createPayment}
+              onChangeText={setName}
+            />
+          </View>
+        </View>
+
+        {/* Expiry Date */}
+        <View style={[styles.sideBySide, styles.inputWrapper]}>
+          <View style={styles.sideBySideItem}>
+            <Text style={styles.label}>Expiry Date</Text>
+            <View style={styles.inputBox}>
+              <TextInput
+                style={styles.input}
+                placeholder="MM/YY"
+                keyboardType="numeric"
+                value={expiry}
+                editable={!createPayment}
+                onChangeText={(text) => setExpiry(formatExpiryDate(text))}
+                maxLength={5}
+              />
+            </View>
+          </View>
+
+          <View style={styles.sideBySideItem}>
+            <Text style={styles.label}>CVV</Text>
+            <View style={styles.inputBox}>
+              <TextInput
+                style={styles.input}
+                placeholder="***"
+                keyboardType="numeric"
+                value={cvv}
+                editable={!createPayment}
+                onChangeText={setCVV}
+                maxLength={3}
+              />
+              <Ionicons name={"card-outline"} size={20} color={"#adb5bd"} />
+            </View>
+          </View>
+        </View>
+
+        {/* <Checkbox
+          checked={isDefaultCard ? true : false}
+          onChange={handlePress}
+          color={COLORS.appColor}
+          disabled={createPayment}
+          label={"Set as default payment source"}
+          size={20}
+        /> */}
+
+        {createPayment ? (
+          <View style={styles.button}>
+            {/* <SimpleLoader size={30} color={"#fff"} /> */}
+          </View>
+        ) : (
+          <TouchableOpacity onPress={createTxnRef} style={styles.button}>
+            <Text style={styles.buttonText}>Continue</Text>
+          </TouchableOpacity>
+        )}
+      </ScrollView>
+    );
+  };
+
+  const PinComponent = () => {
+    const validatePaymentPin = async () => {
+      if (!stage?.reference || pin.length < 3) {
+        return Alert.alert("", "Please enter a valid payment info");
+      }
+      dispatch(setLoading(["createTxn", true]));
+      try {
+        // Submit PIN for validation
+        const result = await PaymentService.validatePin({
+          stage: "submit_pin",
+          reference: stage.reference,
+          pin: pin,
+          mode: "test",
+        });
+
+        if (result.data) {
+          setStage(result.data);
+        } else {
+          console.error("PIN validation failed:", result.message);
+        }
+        return result;
+      } catch (error: any) {
+        console.error("PIN validation error:", error.message || error);
+      } finally {
+        dispatch(setLoading(["createTxn", false]));
+      }
+    };
+
+    return (
+      <>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Enter PIN</Text>
+          <View style={styles.inputBox}>
+            <TextInput
+              style={styles.input}
+              placeholder="- - - -"
+              keyboardType="numeric"
+              value={pin}
+              editable={!createPayment}
+              onChangeText={setPIN}
+              maxLength={4}
+            />
+          </View>
+        </View>
+
+        <TouchableOpacity
+          onPress={validatePaymentPin}
+          style={[styles.button, { marginTop: 10 }]}
+        >
+          {createPayment ? (
+            <View style={[styles.button, { marginTop: 10 }]}>
+              {/* <SimpleLoader size={30} color={"#fff"} /> */}
+              <Text>Please wait...</Text>
+            </View>
+          ) : (
+            <Text style={styles.buttonText}>Verify PIN</Text>
+          )}
+        </TouchableOpacity>
+      </>
+    );
+  };
+
+  const OtpComponent = () => {
+    const validateOtp = async () => {
+      if (!stage?.reference || otp.length < 4) {
+        return Alert.alert("", "Please enter a valid payment info");
+      }
+      try {
+        const result = await PaymentService.validateOtp({
+          stage: "submit_otp",
+          reference: stage.reference,
+          otp: otp,
+          mode: "test",
+        });
+
+        console.log("OTP Validation Result:", result);
+        return result;
+      } catch (error: any) {
+        console.error("OTP validation failed:", error.message);
+      }
+    };
+
+    //dispatch(setLoading( ["createTxn", true] ));
+
+    return (
+      <>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Enter OTP</Text>
+          <View style={styles.inputBox}>
+            <TextInput
+              style={[styles.input, { fontSize: 20 }]}
+              placeholder="- - - - - -"
+              keyboardType="numeric"
+              value={otp}
+              editable={!createPayment}
+              onChangeText={setOTP}
+              maxLength={6}
+            />
+          </View>
+        </View>
+
+        {createPayment ? (
+          <View style={[styles.button, { marginTop: 10 }]}>
+            {/* <SimpleLoader size={30} color={"#fff"} /> */}
+          </View>
+        ) : (
+          <TouchableOpacity
+            onPress={validateOtp}
+            style={[styles.button, { marginTop: 10 }]}
+          >
+            <Text style={styles.buttonText}>
+              Confirm Payment ({totalValue})
+            </Text>
+          </TouchableOpacity>
+        )}
+      </>
+    );
+  };
+
+  const PhoneComponent = () => {
+    const payload = {
+      stage: "submit_phone",
+      reference: "eqzddo3smj0sa3u",
+      phone: "07033052336",
+      mode: "test",
+    };
+
+    //dispatch(setLoading( ["createTxn", true] ));
+    console.log("payload==>", payload);
+
+    return (
+      <>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Enter Phone Number</Text>
+          <View style={styles.inputBox}>
+            <TextInput
+              style={[styles.input, { fontSize: 20 }]}
+              placeholder=""
+              keyboardType="numeric"
+              value={phoneNumber}
+              editable={!createPayment}
+              onChangeText={setPhoneNumber}
+              maxLength={15}
+            />
+          </View>
+        </View>
+
+        {createPayment ? (
+          <View style={[styles.button, { marginTop: 10 }]}>
+            {/* <SimpleLoader size={30} color={"#fff"} /> */}
+          </View>
+        ) : (
+          <TouchableOpacity
+            //onPress={confirmPayment}
+            style={[styles.button, { marginTop: 10 }]}
+          >
+            <Text style={styles.buttonText}>
+              Confirm Payment ({totalValue})
+            </Text>
+          </TouchableOpacity>
+        )}
+      </>
+    );
+  };
+
+  return (
+    <SafeAreaView style={styles.container} edges={["top"]}>
+      <View style={styles.header}>
+        <TouchableOpacity
+          onPress={() => router.back()}
+          style={styles.backButton}
+        >
+          <Ionicons name="arrow-back" size={24} color="rgb(255,145,0)" />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Payment</Text>
+        <View style={{ width: 24 }} />
+      </View>
+
+      <View style={styles.cardBody}>
+        {stage === null && CardComponent()}
+        {stage && stage?.status === "send_pin" && PinComponent()}
+        {stage && stage?.status === "send_otp" && OtpComponent()}
+        {stage && stage?.status === "send_phone" && PhoneComponent()}
+        {/* {stage && stage?.status === "successful" && SuccessComponent()} */}
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default Payment;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E0E0E0",
+    backgroundColor: "#fff",
+  },
+  backButton: {
+    padding: 6,
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#222",
+  },
+  cardBody: {
+    backgroundColor: "#fff",
+    marginHorizontal: 10,
+    padding: 10,
+  },
+  amount: {
+    fontSize: 20,
+  },
+  inputBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderColor: "#ddd",
+    borderWidth: 1,
+    borderRadius: 4,
+    paddingHorizontal: 12,
+    height: 50,
+  },
+  inputWrapper: {
+    margin: 5,
+  },
+  label: {
+    fontSize: 14,
+    marginVertical: 4,
+  },
+  input: {
+    flex: 1,
+    height: 42,
+    fontSize: 16,
+  },
+  logo: {
+    width: 40,
+    height: 30,
+    marginLeft: 10,
+  },
+  sideBySide: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  sideBySideItem: {
+    width: "47%",
+  },
+  button: {
+    backgroundColor: "#ff9d5cff",
+    //width: '100%',
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 5,
+    height: 50,
+    marginVertical: 15,
+  },
+  buttonText: {
+    color: "#fff",
+  },
+});

@@ -1,3 +1,4 @@
+import axios from "axios";
 import API from "../../constants/BackendAPI";
 
 // Define types for Product Media
@@ -51,6 +52,19 @@ const ProductService = {
     return product.productMedia
       .filter((media) => media.type === "image" && !!media.url)
       .map((media) => media.url);
+  },
+
+  getRetailerProductById: async (id: number): Promise<Product[]> => {
+    const url = `${API.BASE_URL}/api/product/${id}?domain=retailer&includeMedia=true&includeOptions=true&includeVariants=true`;
+
+    const response = await axios.get(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    return response.data;
   },
 };
 
