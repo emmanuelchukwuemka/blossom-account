@@ -14,5 +14,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "app/(realestate)/components/NotFound/NotFound.jsx", "app/(realestate)/Screens/GetStarted/GetStarted.jsx", "Home/Explore/List.jsx", "Home/Explore/Explore.jsx"  ]
+, "app/(realestate)/components/NotFound/NotFound.jsx", "app/(realestate)/Screens/GetStarted/GetStarted.jsx", "Home/Explore/List.jsx", "Home/Explore/Explore.jsx", "app/(screens)/Product/browseHistory/List.jsx"  ]
 }

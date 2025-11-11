@@ -9,7 +9,7 @@ import { useSelector } from 'react-redux';
 const ProductInfo = ({product}) => {
          let userCurrency = useSelector((data:any)=>data.appState.userCurrency)
           let userCurrencySymbol = useSelector((data:any)=>data.appState.userCurrencySymbol)
-    console.log(product)
+ 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{product.name}</Text>

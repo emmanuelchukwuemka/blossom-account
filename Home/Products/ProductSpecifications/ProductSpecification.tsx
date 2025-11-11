@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: 16,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: '#f80',
     borderRadius: 5,
     paddingVertical: 12,
