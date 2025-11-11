@@ -337,15 +337,35 @@ const Payment = () => {
   };
 
   const PhoneComponent = () => {
-    const payload = {
-      stage: "submit_phone",
-      reference: "eqzddo3smj0sa3u",
-      phone: "07033052336",
-      mode: "test",
-    };
+    const validatePaymentPhone = async () => {
+      if (!stage.reference || phoneNumber.length < 10) {
+        return Alert.alert("", "Please enter a valid payment info");
+      }
 
-    //dispatch(setLoading( ["createTxn", true] ));
-    console.log("payload==>", payload);
+      dispatch(setLoading(["createTxn", true]));
+
+      try {
+        // Submit phone for validation
+        const result = await PaymentService.validatePhone({
+          stage: "submit_phone",
+          reference: stage.reference,
+          phone: phoneNumber,
+          mode: "test",
+        });
+
+        if (result.data) {
+          setStage(result.data);
+          console.log("Phone res=>:", result.data);
+        } else {
+          console.error("Phone validation failed:", result.message);
+        }
+        return result;
+      } catch (error: any) {
+        console.error("Phone validation error:", error.message || error);
+      } finally {
+        dispatch(setLoading(["createTxn", true]));
+      }
+    };
 
     return (
       <>
@@ -370,12 +390,10 @@ const Payment = () => {
           </View>
         ) : (
           <TouchableOpacity
-            //onPress={confirmPayment}
+            onPress={validatePaymentPhone}
             style={[styles.button, { marginTop: 10 }]}
           >
-            <Text style={styles.buttonText}>
-              Confirm Payment ({totalValue})
-            </Text>
+            <Text style={styles.buttonText}>Confirm Phone number</Text>
           </TouchableOpacity>
         )}
       </>

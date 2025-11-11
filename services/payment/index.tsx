@@ -73,7 +73,7 @@ export class PaymentService {
       const response = await axios.post(`${PAYMENT_BASE_URL}`, paymentPayload, {
         headers: {
           "Content-Type": "application/json",
-          timeout: 30000, // 30 seconds timeout
+          timeout: 30000,
         },
       });
 
@@ -199,6 +199,37 @@ export class PaymentService {
       throw {
         success: false,
         message: "Network error occurred while validating OTP",
+        error,
+      };
+    }
+  }
+
+  static async validatePhone(
+    payload: PaymentValidationPayload
+  ): Promise<PaymentResponse> {
+    try {
+      const response = await axios.post(`${PAYMENT_BASE_URL}`, payload, {
+        headers: {
+          "Content-Type": "application/json",
+          timeout: 30000,
+        },
+      });
+
+      return response.data;
+    } catch (error: any) {
+      console.error("Error validating phone:", error);
+
+      if (axios.isAxiosError(error)) {
+        throw {
+          success: false,
+          message: error.response?.data?.message || "Phone validation failed",
+          error: error.response?.data,
+        };
+      }
+
+      throw {
+        success: false,
+        message: "Network error occurred while validating phone",
         error,
       };
     }
