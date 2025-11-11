@@ -177,16 +177,12 @@ export class PaymentService {
     payload: PaymentValidationPayload
   ): Promise<PaymentResponse> {
     try {
-      const response = await axios.post(
-        `${PAYMENT_BASE_URL}/payment`,
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            timeout: 30000, // 30 seconds timeout
-          },
-        }
-      );
+      const response = await axios.post(`${PAYMENT_BASE_URL}`, payload, {
+        headers: {
+          "Content-Type": "application/json",
+          timeout: 30000, // 30 seconds timeout
+        },
+      });
 
       return response.data;
     } catch (error: any) {

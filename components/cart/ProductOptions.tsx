@@ -7,22 +7,24 @@ import {
   StyleSheet,
   ScrollView,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import { useProductVariants } from "../../util/hooks/useProductVariants";
 import { CartQuantity } from "./buttons/CartQuantity";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  selectCartItemByVariant,
-  selectCartItemQuantity,
-} from "util/selectors/cart";
+import { selectCartItemByVariant } from "util/selectors/cart";
 import { CartItem } from "types/cart/cart.types";
 import {
   addToCart,
+  clearCart,
+  moveToCart,
   removeFromCart,
   updateCartItem,
 } from "Redux/slices/cart/cart.slice";
 import { AppDispatch, RootState } from "Redux/store";
 import { addToMainCartWithSync } from "Redux/thunks/cart.thunks";
+import { useRouter } from "expo-router";
+import { setAddToCartModalVisible } from "Redux/Stores/appSettings";
 
 interface Props {
   product?: any;
@@ -36,6 +38,7 @@ export const ProductOptions: React.FC<Props> = ({
   if (!product || !product.options || !product.variants) {
     return null;
   }
+  const router = useRouter();
   const userID = useSelector((data: any) => data.appState.userID);
   const {
     selectedOptions,
@@ -47,6 +50,9 @@ export const ProductOptions: React.FC<Props> = ({
   } = useProductVariants(product);
 
   const dispatch = useDispatch<AppDispatch>();
+  const instantCart = useSelector(
+    (state: RootState) => state.cartV2.instantCart
+  );
   const cartLoading = useSelector(
     (state: RootState) => state.cartV2.cartLoading.add
   );
@@ -125,10 +131,21 @@ export const ProductOptions: React.FC<Props> = ({
   //   Buy Now handler
   const handleBuyNow = () => {
     if (currentCartItem) {
-      console.log("Buy Now clicked for:", currentCartItem);
-      //dispatch(moveToMainCart());
-      // Navigate to checkout screen
+      dispatch(setAddToCartModalVisible(false));
+      dispatch(clearCart("checkoutCart"));
+      dispatch(
+        moveToCart({
+          fromCart: "instantCart",
+          toCart: "checkoutCart",
+          items: "all",
+        })
+      );
+
+      router.push("/Checkout");
+      return;
     }
+
+    Alert.alert("", "Please pick an item/variant to purchase");
   };
 
   // Add to persistent cart
@@ -140,12 +157,13 @@ export const ProductOptions: React.FC<Props> = ({
         ).unwrap();
 
         // This only runs if successful
-        dispatch(
-          removeFromCart({
-            cartType: "instantCart",
-            cartItemId: currentCartItem.id,
-          })
-        );
+        // dispatch(
+        //   removeFromCart({
+        //     cartType: "instantCart",
+        //     cartItemId: currentCartItem.id,
+        //   })
+        // );
+        dispatch(setAddToCartModalVisible(false));
       } catch (error) {
         console.error("Failed to add to main cart:", error);
       }
@@ -416,14 +434,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  // Pick it button (instant cart)
-  pickItButton: {
-    backgroundColor: "#89d381",
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-    alignItems: "center",
-  },
   pickItText: {
     color: "#333",
     fontSize: 16,

@@ -5,29 +5,19 @@ import {
   Text,
   Modal,
   Pressable,
-  Platform,
   ActivityIndicator,
-  TouchableOpacity,
   FlatList,
   Image,
   DeviceEventEmitter,
 } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  setAddToCartModalVisible,
-  setSelectQtyModalVisible,
-} from "../../Redux/Stores/appSettings";
-import { Feather } from "@expo/vector-icons";
+import { setAddToCartModalVisible } from "../../Redux/Stores/appSettings";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
-import { useNavigation } from "expo-router";
-import { CartService } from "services/cart/cartService";
 import ProductService from "services/products/productServices";
 import Cart from "components/cart/Cart";
 import { ProductOptions } from "components/cart/ProductOptions";
 
 const AddToCartModal = () => {
-  const router = useNavigation();
   const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
   const userID = useSelector((data: any) => data.appState.userID);
@@ -118,7 +108,7 @@ const AddToCartModal = () => {
         <View style={styles.content}>
           <Cart />
           {isBusy || !product ? (
-            <ActivityIndicator size="large" color="#0000ff" />
+            <ActivityIndicator size="large" color="#FF6B35" />
           ) : (
             <View>
               <ProductImages />

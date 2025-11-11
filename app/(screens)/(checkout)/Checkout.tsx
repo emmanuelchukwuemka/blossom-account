@@ -47,7 +47,7 @@ const Checkout = () => {
           onPress={() => router.back()}
           style={styles.backButton}
         >
-          <Ionicons name="arrow-back" size={24} color="rgb(255,145,0)" />
+          <Ionicons name="arrow-back" size={24} color="#f48c06" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Checkout</Text>
         <View style={{ width: 24 }} />
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   },
   placeOrderButton: {
     backgroundColor: "#f48c06",
-    height: 60,
+    height: 55,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 5,
@@ -196,7 +196,6 @@ const styles = StyleSheet.create({
   placeOrderText: {
     color: "#fff",
     letterSpacing: 0.5,
-    fontSize: 17,
     fontWeight: "500",
   },
   checkoutItem: {},

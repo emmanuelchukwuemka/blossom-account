@@ -1,4 +1,5 @@
 import {
+  ActivityIndicator,
   Alert,
   ScrollView,
   StyleSheet,
@@ -10,7 +11,7 @@ import {
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Feather, Ionicons } from "@expo/vector-icons";
 import { useLoading } from "util/hooks/loader/Index";
 import { setLoading } from "Redux/slices/loader/loading.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,10 +22,15 @@ import {
   formatExpiryDate,
 } from "util/payment/formatCardInput";
 import PaymentService from "services/payment";
+import { clearCart, removeFromCart } from "Redux/slices/cart/cart.slice";
+import { RootState } from "Redux/store";
 
 const Payment = () => {
   const router = useRouter();
   const dispatch = useDispatch();
+  const checkoutCart = useSelector(
+    (state: RootState) => state.cartV2.checkoutCart
+  );
   const totalValue = useSelector(selectCartTotalValue("checkoutCart"));
   const userID = useSelector((data: any) => data.appState.userID);
   const userEmail = useSelector((state: any) => state.userEmail);
@@ -55,8 +61,6 @@ const Payment = () => {
       //   return Alert.alert("", "User email is required");
       // }
 
-      alert(userEmail);
-      // Validate fields in this specific order
       if (!userID) {
         return Alert.alert("", "User id is required");
       }
@@ -85,6 +89,8 @@ const Payment = () => {
         return Alert.alert("", "Enter a valid CVV");
       }
 
+      dispatch(setLoading(["createTxn", true]));
+
       try {
         const result = await PaymentService.initializePayment({
           email: "tester@bloomzon.com",
@@ -93,7 +99,7 @@ const Payment = () => {
           cardholder_name: name,
           cvv: cvv,
           expiry_month: month,
-          expiry_year: `20${year}`,
+          expiry_year: year,
           mode: "test",
           metadata: {
             order_id: 3,
@@ -103,13 +109,17 @@ const Payment = () => {
           },
         });
 
-        //console.log("Payment Result:", result.data);
         if (result.data) {
           setStage(result.data);
+          console.log("Card res=>:", result.data);
+        } else {
+          console.error("Card validation failed:", result.message);
         }
         return result;
       } catch (error: any) {
         console.error("Payment failed:", error.message);
+      } finally {
+        dispatch(setLoading(["createTxn", false]));
       }
     };
 
@@ -189,7 +199,7 @@ const Payment = () => {
 
         {createPayment ? (
           <View style={styles.button}>
-            {/* <SimpleLoader size={30} color={"#fff"} /> */}
+            <ActivityIndicator color={"#fff"} />
           </View>
         ) : (
           <TouchableOpacity onPress={createTxnRef} style={styles.button}>
@@ -217,6 +227,7 @@ const Payment = () => {
 
         if (result.data) {
           setStage(result.data);
+          console.log("PIN res=>:", result.data);
         } else {
           console.error("PIN validation failed:", result.message);
         }
@@ -245,19 +256,18 @@ const Payment = () => {
           </View>
         </View>
 
-        <TouchableOpacity
-          onPress={validatePaymentPin}
-          style={[styles.button, { marginTop: 10 }]}
-        >
-          {createPayment ? (
-            <View style={[styles.button, { marginTop: 10 }]}>
-              {/* <SimpleLoader size={30} color={"#fff"} /> */}
-              <Text>Please wait...</Text>
-            </View>
-          ) : (
+        {createPayment ? (
+          <View style={[styles.button, { marginTop: 10 }]}>
+            <ActivityIndicator color={"#fff"} />
+          </View>
+        ) : (
+          <TouchableOpacity
+            onPress={validatePaymentPin}
+            style={[styles.button, { marginTop: 10 }]}
+          >
             <Text style={styles.buttonText}>Verify PIN</Text>
-          )}
-        </TouchableOpacity>
+          </TouchableOpacity>
+        )}
       </>
     );
   };
@@ -267,6 +277,8 @@ const Payment = () => {
       if (!stage?.reference || otp.length < 4) {
         return Alert.alert("", "Please enter a valid payment info");
       }
+
+      dispatch(setLoading(["createTxn", true]));
       try {
         const result = await PaymentService.validateOtp({
           stage: "submit_otp",
@@ -275,14 +287,19 @@ const Payment = () => {
           mode: "test",
         });
 
-        console.log("OTP Validation Result:", result);
+        if (result.data) {
+          setStage(result.data);
+          console.log("OTP res=>:", result.data);
+        } else {
+          console.error("OTP validation failed:", result.message);
+        }
         return result;
       } catch (error: any) {
         console.error("OTP validation failed:", error.message);
+      } finally {
+        dispatch(setLoading(["createTxn", false]));
       }
     };
-
-    //dispatch(setLoading( ["createTxn", true] ));
 
     return (
       <>
@@ -303,7 +320,7 @@ const Payment = () => {
 
         {createPayment ? (
           <View style={[styles.button, { marginTop: 10 }]}>
-            {/* <SimpleLoader size={30} color={"#fff"} /> */}
+            <ActivityIndicator color={"#fff"} />
           </View>
         ) : (
           <TouchableOpacity
@@ -349,7 +366,7 @@ const Payment = () => {
 
         {createPayment ? (
           <View style={[styles.button, { marginTop: 10 }]}>
-            {/* <SimpleLoader size={30} color={"#fff"} /> */}
+            <ActivityIndicator color={"#fff"} />
           </View>
         ) : (
           <TouchableOpacity
@@ -365,6 +382,49 @@ const Payment = () => {
     );
   };
 
+  const SuccessComponent = () => {
+    return (
+      <>
+        <View style={[styles.inputWrapper, { alignSelf: "center" }]}>
+          <View style={{ marginVertical: 10, alignItems: "center" }}>
+            <Feather name={"check-circle"} size={50} color={"#adb5bd"} />
+          </View>
+          <Text style={{ fontSize: 20, color: "teal" }}>
+            Payment successful
+          </Text>
+          <Text style={{ fontSize: 12, marginVertical: 6 }}>
+            Your order has been received
+          </Text>
+        </View>
+
+        <TouchableOpacity
+          onPress={() => router.dismissTo("/home")}
+          style={styles.button}
+        >
+          <Text style={styles.buttonText}>Done</Text>
+        </TouchableOpacity>
+      </>
+    );
+  };
+
+  React.useEffect(() => {
+    if (stage?.status === "success") {
+      // Remove purchased items from mainCart
+      checkoutCart.forEach((item) => {
+        dispatch(
+          removeFromCart({
+            cartType: "mainCart",
+            cartItemId: item.id,
+          })
+        );
+      });
+
+      // Clear temporary carts
+      dispatch(clearCart("checkoutCart"));
+      dispatch(clearCart("instantCart"));
+    }
+  }, [stage?.status]);
+
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
       <View style={styles.header}>
@@ -372,7 +432,7 @@ const Payment = () => {
           onPress={() => router.back()}
           style={styles.backButton}
         >
-          <Ionicons name="arrow-back" size={24} color="rgb(255,145,0)" />
+          <Ionicons name="arrow-back" size={24} color="#f48c06" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Payment</Text>
         <View style={{ width: 24 }} />
@@ -383,7 +443,7 @@ const Payment = () => {
         {stage && stage?.status === "send_pin" && PinComponent()}
         {stage && stage?.status === "send_otp" && OtpComponent()}
         {stage && stage?.status === "send_phone" && PhoneComponent()}
-        {/* {stage && stage?.status === "successful" && SuccessComponent()} */}
+        {stage && stage?.status === "success" && SuccessComponent()}
       </View>
     </SafeAreaView>
   );
@@ -456,15 +516,17 @@ const styles = StyleSheet.create({
     width: "47%",
   },
   button: {
-    backgroundColor: "#ff9d5cff",
+    backgroundColor: "#f48c06",
     //width: '100%',
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 5,
-    height: 50,
+    height: 55,
     marginVertical: 15,
   },
   buttonText: {
     color: "#fff",
+    letterSpacing: 0.5,
+    fontWeight: "500",
   },
 });

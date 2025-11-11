@@ -85,21 +85,21 @@ const styles = StyleSheet.create({
     //borderColor: "#ddd",
   },
   button: {
-    backgroundColor: "#89d381ff",
+    backgroundColor: "#dee2e6",
     justifyContent: "center",
     alignItems: "center",
   },
   leftButton: {
     borderRightWidth: 1,
     borderRightColor: "#ddd",
-    borderTopLeftRadius: 8,
-    borderBottomLeftRadius: 8,
+    borderTopLeftRadius: 5,
+    borderBottomLeftRadius: 5,
   },
   rightButton: {
     borderLeftWidth: 1,
     borderLeftColor: "#ddddddff",
-    borderTopRightRadius: 8,
-    borderBottomRightRadius: 8,
+    borderTopRightRadius: 5,
+    borderBottomRightRadius: 5,
   },
   buttonDisabled: {
     backgroundColor: "#f0f0f0",
