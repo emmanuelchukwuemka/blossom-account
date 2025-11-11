@@ -65,6 +65,10 @@ export default function TabLayout() {
         options={{
           title: "Cart",
           tabBarBadge: totalItems > 0 ? totalItems : undefined,
+          tabBarBadgeStyle: {
+            backgroundColor: "rgb(255,145,0)",
+            color: "#fff",
+          },
           tabBarIcon: ({ color, size, focused }) => (
             <AntDesign name="shoppingcart" size={iconSize} color={color} />
           ),

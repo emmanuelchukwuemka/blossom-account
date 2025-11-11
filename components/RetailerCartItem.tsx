@@ -20,65 +20,75 @@ import { updateCartItemQuantity } from "Redux/thunks/cart.thunks";
 const RetailerCartItem = ({ item, isSelected, onToggleSelection }) => {
   const dispatch = useDispatch<AppDispatch>();
   const userID = useSelector((state: RootState) => state.appState.userID);
+  const [isUpdating, setIsUpdating] = React.useState(false);
 
-  const cartLoading = useSelector(
-    (state: RootState) => state.cartV2.cartLoading
-  );
-
-  const handlePress = (event: any) => {
-    //event.persist(); // ⬅️ ADD THIS LINE
+  const handlePress = () => {
     onToggleSelection(item.id);
   };
 
-  React.useEffect(() => {
-    console.log("isSelected==>:", isSelected);
-  }, [isSelected]);
-
-  // Then use conditional logic:
-  const isUpdating =
-    typeof cartLoading === "boolean"
-      ? cartLoading
-      : cartLoading?.update || false;
-
-  const handleIncrease = () => {
-    const newQuantity = item.quantity + 1;
-    if (newQuantity <= item.variant.stock) {
-      console.log("🔼 Dispatching increase...");
-      dispatch(
-        updateCartItemQuantity({
-          user_id: userID,
-          cart_item_id: item.id,
-          quantity: newQuantity,
-        })
-      );
+  const handleIncrease = async () => {
+    try {
+      const newQuantity = item.quantity + 1;
+      if (newQuantity <= item.variant.stock) {
+        setIsUpdating(true);
+        await dispatch(
+          updateCartItemQuantity({
+            user_id: userID,
+            cart_item_id: item.id,
+            quantity: newQuantity,
+          })
+        ).unwrap();
+      }
+    } finally {
+      setIsUpdating(false);
     }
   };
 
-  const handleDecrease = () => {
-    const newQuantity = item.quantity - 1;
-    if (newQuantity >= 0) {
-      dispatch(
-        updateCartItemQuantity({
-          user_id: userID,
-          cart_item_id: item.id,
-          quantity: newQuantity,
-        })
-      );
+  const handleDecrease = async () => {
+    try {
+      const newQuantity = item.quantity - 1;
+      if (newQuantity >= 0) {
+        setIsUpdating(true);
+        await dispatch(
+          updateCartItemQuantity({
+            user_id: userID,
+            cart_item_id: item.id,
+            quantity: newQuantity,
+          })
+        ).unwrap();
+      }
+    } finally {
+      setIsUpdating(false);
     }
   };
 
-  const handleDelete = () => {
-    const newQuantity = 0;
-    if (newQuantity <= 0) {
-      dispatch(
-        updateCartItemQuantity({
-          user_id: userID,
-          cart_item_id: item.id,
-          quantity: newQuantity,
-        })
-      );
+  const handleDelete = async () => {
+    try {
+      const newQuantity = 0;
+      if (newQuantity <= 0) {
+        setIsUpdating(true);
+        await dispatch(
+          updateCartItemQuantity({
+            user_id: userID,
+            cart_item_id: item.id,
+            quantity: newQuantity,
+          })
+        );
+      }
+    } finally {
+      setIsUpdating(false);
     }
   };
+
+  // React.useEffect(() => {
+  //   const subscription = DeviceEventEmitter.addListener(
+  //     "productInfo",
+  //     (data) => {
+  //       setTempId(data.productId);
+  //     }
+  //   );
+  //   return () => subscription.remove();
+  // }, []);
 
   return (
     <Pressable>
@@ -158,7 +168,7 @@ const RetailerCartItem = ({ item, isSelected, onToggleSelection }) => {
                 <Text style={styles.itemLabelKey}>
                   {/* {formatMoney(item?.price * item.quantity)} */}
                   {item?.currency?.symbol}
-                  {item?.price * item.quantity?.toFixed(2)}
+                  {((item?.price || 0) * (item?.quantity || 0)).toFixed(2)}
                 </Text>
               </View>
             </View>

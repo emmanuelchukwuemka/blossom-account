@@ -170,16 +170,13 @@ export default function Cart() {
   if (mainCart.length === 0) {
     return (
       <View style={styles.centerContainer}>
-        <Text style={styles.emptyText}>Your cart is empty</Text>
-        <Text style={styles.emptySubtext}>Add some items to get started</Text>
-
-        {/* <MaterialCommunityIcons
+        <MaterialCommunityIcons
           name="cart"
           size={100}
           color="rgb(255,145,0)"
           style={styles.icon}
         />
-        <Text style={styles.title}>No itmes</Text> */}
+        <Text style={styles.title}>No itmes</Text>
       </View>
     );
   }
