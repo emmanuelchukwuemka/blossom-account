@@ -44,8 +44,8 @@ export default function Cart() {
   const navigation = useNavigation();
   const userID = useSelector((data: any) => data.appState.userID);
   const mainCart = useSelector((state: RootState) => state.cartV2.mainCart);
-  const totalItems = useSelector(selectCartTotalItems("mainCart"));
-  const totalValue = useSelector(selectCartTotalValue("mainCart"));
+  //const totalItems = useSelector(selectCartTotalItems("mainCart"));
+  //const totalValue = useSelector(selectCartTotalValue("mainCart"));
   const selectedItems = useSelector(selectSelectedItems);
   const selectedItemsTotalQty = useSelector(selectSelectedItemsTotalQuantity);
 

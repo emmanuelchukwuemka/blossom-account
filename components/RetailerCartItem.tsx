@@ -158,7 +158,7 @@ const RetailerCartItem = ({ item, isSelected, onToggleSelection }) => {
                 <Text style={styles.itemLabelKey}>
                   {/* {formatMoney(item?.price * item.quantity)} */}
                   {item?.currency?.symbol}
-                  {item?.price * item.quantity}
+                  {item?.price * item.quantity?.toFixed(2)}
                 </Text>
               </View>
             </View>

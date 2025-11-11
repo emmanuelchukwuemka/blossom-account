@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
+  ActivityIndicator,
 } from "react-native";
 import { useProductVariants } from "../../util/hooks/useProductVariants";
 import { CartQuantity } from "./buttons/CartQuantity";
@@ -20,11 +21,8 @@ import {
   removeFromCart,
   updateCartItem,
 } from "Redux/slices/cart/cart.slice";
-import { AppDispatch } from "Redux/store";
-import {
-  addToMainCartWithSync,
-  syncCartWithServer,
-} from "Redux/thunks/cart.thunks";
+import { AppDispatch, RootState } from "Redux/store";
+import { addToMainCartWithSync } from "Redux/thunks/cart.thunks";
 
 interface Props {
   product?: any;
@@ -49,7 +47,9 @@ export const ProductOptions: React.FC<Props> = ({
   } = useProductVariants(product);
 
   const dispatch = useDispatch<AppDispatch>();
-
+  const cartLoading = useSelector(
+    (state: RootState) => state.cartV2.cartLoading.add
+  );
   // Get current cart item and quantity
   const currentCartItem = useSelector(
     selectCartItemByVariant("instantCart", product.id, selectedVariant?.id || 0)
@@ -133,7 +133,7 @@ export const ProductOptions: React.FC<Props> = ({
 
   // Add to persistent cart
   const handleAddToMainCart = async () => {
-    if (currentCartItem && userID) {
+    if (!cartLoading && currentCartItem && userID) {
       try {
         await dispatch(
           addToMainCartWithSync({ userId: userID, item: currentCartItem })
@@ -153,88 +153,90 @@ export const ProductOptions: React.FC<Props> = ({
   };
 
   return (
-    <ScrollView style={styles.container}>
-      {/* Display Price */}
-      <Text style={styles.price}>
-        {product.currency?.symbol || "$"}
-        {displayPrice.toFixed(2)}
-      </Text>
-
-      {/* Stock Status */}
-      {selectedVariant && (
-        <Text
-          style={[
-            styles.stock,
-            selectedVariant.stock > 0 ? styles.inStock : styles.outOfStock,
-          ]}
-        >
-          {selectedVariant.stock > 0
-            ? `${selectedVariant.stock} in stock`
-            : "Out of stock"}
+    <View>
+      <ScrollView style={styles.container}>
+        {/* Display Price */}
+        <Text style={styles.price}>
+          {product.currency?.symbol || "$"}
+          {displayPrice.toFixed(2)}
         </Text>
-      )}
 
-      {/* Selection Summary */}
-      {Object.keys(selectedOptions).length > 0 && (
-        <View style={styles.selectionSummary}>
-          <Text style={styles.summaryText}>
-            Selected:{" "}
-            {Object.entries(selectedOptions)
-              .map(([key, value]) => `${value}`)
-              .join(" • ")}
-          </Text>
-          <TouchableOpacity
-            style={styles.clearButton}
-            onPress={clearAllSelections}
+        {/* Stock Status */}
+        {selectedVariant && (
+          <Text
+            style={[
+              styles.stock,
+              selectedVariant.stock > 0 ? styles.inStock : styles.outOfStock,
+            ]}
           >
-            <Text style={styles.clearButtonText}>Clear</Text>
-          </TouchableOpacity>
-        </View>
-      )}
-
-      {/* Dynamic Options */}
-      {product.options.map((option) => (
-        <View key={option.type} style={styles.optionSection}>
-          <Text style={styles.optionTitle}>
-            {option.display_name}
-            {selectedOptions[option.type] && (
-              <Text style={styles.selectedValue}>
-                : {selectedOptions[option.type]}
-              </Text>
-            )}
+            {selectedVariant.stock > 0
+              ? `${selectedVariant.stock} in stock`
+              : "Out of stock"}
           </Text>
+        )}
 
-          <View style={styles.optionValues}>
-            {option.values.map((value) => {
-              const isAvailable = isOptionAvailable(option.type, value.value);
-              const isSelected = selectedOptions[option.type] === value.value;
-
-              return (
-                <TouchableOpacity
-                  key={value.value}
-                  style={[
-                    styles.optionButton,
-                    isSelected && styles.optionButtonSelected,
-                    !isAvailable && styles.optionButtonDisabled,
-                  ]}
-                  onPress={() => selectOption(option.type, value.value)}
-                  disabled={!isAvailable}
-                >
-                  <Text
-                    style={[
-                      styles.optionText,
-                      isSelected && styles.optionTextSelected,
-                      !isAvailable && styles.optionTextDisabled,
-                    ]}
-                  >
-                    {value.value}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
+        {/* Selection Summary */}
+        {Object.keys(selectedOptions).length > 0 && (
+          <View style={styles.selectionSummary}>
+            <Text style={styles.summaryText}>
+              Selected:{" "}
+              {Object.entries(selectedOptions)
+                .map(([key, value]) => `${value}`)
+                .join(" • ")}
+            </Text>
+            <TouchableOpacity
+              style={styles.clearButton}
+              onPress={clearAllSelections}
+            >
+              <Text style={styles.clearButtonText}>Clear</Text>
+            </TouchableOpacity>
           </View>
-        </View>
-      ))}
+        )}
+
+        {/* Dynamic Options */}
+        {product.options.map((option) => (
+          <View key={option.type} style={styles.optionSection}>
+            <Text style={styles.optionTitle}>
+              {option.display_name}
+              {selectedOptions[option.type] && (
+                <Text style={styles.selectedValue}>
+                  : {selectedOptions[option.type]}
+                </Text>
+              )}
+            </Text>
+
+            <View style={styles.optionValues}>
+              {option.values.map((value) => {
+                const isAvailable = isOptionAvailable(option.type, value.value);
+                const isSelected = selectedOptions[option.type] === value.value;
+
+                return (
+                  <TouchableOpacity
+                    key={value.value}
+                    style={[
+                      styles.optionButton,
+                      isSelected && styles.optionButtonSelected,
+                      !isAvailable && styles.optionButtonDisabled,
+                    ]}
+                    onPress={() => selectOption(option.type, value.value)}
+                    disabled={!isAvailable}
+                  >
+                    <Text
+                      style={[
+                        styles.optionText,
+                        isSelected && styles.optionTextSelected,
+                        !isAvailable && styles.optionTextDisabled,
+                      ]}
+                    >
+                      {value.value}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+        ))}
+      </ScrollView>
 
       {/* Conditional Cart Controls */}
       {hasCompleteSelection && (
@@ -243,14 +245,16 @@ export const ProductOptions: React.FC<Props> = ({
             // Show quantity controls if item is in cart
 
             <>
-              <CartQuantity
-                quantity={cartQuantity}
-                onDecrement={handleDecrement}
-                onIncrement={handleIncrement}
-                min={1}
-                max={selectedVariant?.stock || 10}
-                size="large"
-              />
+              <View style={{ marginVertical: 10 }}>
+                <CartQuantity
+                  quantity={cartQuantity}
+                  onDecrement={handleDecrement}
+                  onIncrement={handleIncrement}
+                  min={1}
+                  max={selectedVariant?.stock || 10}
+                  size="large"
+                />
+              </View>
 
               <View style={styles.actionButtons}>
                 <TouchableOpacity
@@ -264,7 +268,11 @@ export const ProductOptions: React.FC<Props> = ({
                   style={[styles.actionButton, styles.addToMainCartButton]}
                   onPress={handleAddToMainCart}
                 >
-                  <Text style={styles.addToMainCartText}>Add to Cart</Text>
+                  {cartLoading ? (
+                    <ActivityIndicator />
+                  ) : (
+                    <Text style={styles.addToMainCartText}>Add to Cart</Text>
+                  )}
                 </TouchableOpacity>
               </View>
             </>
@@ -279,7 +287,7 @@ export const ProductOptions: React.FC<Props> = ({
           )}
         </View>
       )}
-    </ScrollView>
+    </View>
   );
 };
 
@@ -358,8 +366,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   optionButtonSelected: {
-    borderColor: "#007AFF",
-    backgroundColor: "#007AFF",
+    borderColor: "#FF6B35",
+    backgroundColor: "#FF6B35",
   },
   optionButtonDisabled: {
     opacity: 0.4,
@@ -380,7 +388,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   addToCartButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: "#FF6B35",
     paddingVertical: 16,
     paddingHorizontal: 24,
     borderRadius: 8,
@@ -397,6 +405,9 @@ const styles = StyleSheet.create({
   actionButtons: {
     flexDirection: "row",
     gap: 12,
+    borderTopWidth: 1,
+    paddingTop: 5,
+    borderColor: "#ced4da",
   },
   actionButton: {
     flex: 1,
@@ -407,7 +418,7 @@ const styles = StyleSheet.create({
 
   // Pick it button (instant cart)
   pickItButton: {
-    backgroundColor: "#89d381", // Green color from your CartQuantity
+    backgroundColor: "#89d381",
     paddingVertical: 16,
     paddingHorizontal: 24,
     borderRadius: 8,
@@ -421,7 +432,7 @@ const styles = StyleSheet.create({
 
   // Buy Now button
   buyNowButton: {
-    backgroundColor: "#FF6B35", // Orange/red for urgency
+    backgroundColor: "#FF6B35",
   },
   buyNowText: {
     color: "white",
@@ -431,10 +442,12 @@ const styles = StyleSheet.create({
 
   // Add to Main Cart button
   addToMainCartButton: {
-    backgroundColor: "#007AFF", // Blue for primary action
+    backgroundColor: "#fff",
+    borderWidth: 1,
+    borderColor: "#FF6B35",
   },
   addToMainCartText: {
-    color: "white",
+    color: "#FF6B35",
     fontSize: 16,
     fontWeight: "600",
   },

@@ -80,18 +80,7 @@ const Checkout = () => {
           <Text style={styles.summaryTitle}>Delivery Details</Text>
 
           <View style={styles.summaryRow}>
-            <Text>Items ({totalItems}):</Text>
-            <Text>₦{totalValue.toFixed(2)}</Text>
-          </View>
-
-          <View style={styles.summaryRow}>
-            <Text>Shipping:</Text>
-            <Text>₦0.00</Text>
-          </View>
-
-          <View style={[styles.summaryRow, styles.totalRow]}>
-            <Text style={styles.totalText}>Total:</Text>
-            <Text style={styles.totalText}>₦{totalValue.toFixed(2)}</Text>
+            <Text>User delivery address info here</Text>
           </View>
         </View>
 
