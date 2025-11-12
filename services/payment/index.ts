@@ -2,8 +2,7 @@
 import axios from "axios";
 import { PaymentResponse, PaymentValidationPayload } from "types/payment";
 
-//const PAYMENT_BASE_URL = "https://payment-service-en2c.onrender.com";
-const PAYMENT_BASE_URL = "http://localhost:3003";
+const PAYMENT_BASE_URL = "https://payment-service-en2c.onrender.com";
 
 export interface PaymentInitializePayload {
   stage: "initialize";
