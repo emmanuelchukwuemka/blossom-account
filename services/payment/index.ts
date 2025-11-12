@@ -35,6 +35,12 @@ export interface PaymentInitializeResponse {
   };
 }
 
+export interface SimpleVerifyPayload {
+  stage: "verify";
+  reference: string;
+  mode: "test" | "live";
+}
+
 export interface PaymentVerifyResponse {
   success: boolean;
   message: string;
@@ -187,10 +193,17 @@ export class PaymentService {
     }
   }
 
-  static async verifyPayment(
-    payload: PaymentValidationPayload
+  static async verifyPaymentByReference(
+    reference: string,
+    mode: "test" | "live" = "test"
   ): Promise<PaymentVerifyResponse> {
     try {
+      const payload: SimpleVerifyPayload = {
+        stage: "verify",
+        reference: reference,
+        mode: mode,
+      };
+
       const response = await axios.post(`${PAYMENT_BASE_URL}`, payload, {
         headers: {
           "Content-Type": "application/json",

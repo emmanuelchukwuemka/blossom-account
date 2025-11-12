@@ -125,7 +125,10 @@ const Payment = () => {
 
         try {
           const currentReference = stage?.reference;
-          const result = await PaymentService.verifyPayment(currentReference);
+          const result = await PaymentService.verifyPaymentByReference(
+            currentReference,
+            "test"
+          );
 
           // Only update if references match
           if (
