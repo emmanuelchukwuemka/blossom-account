@@ -76,9 +76,20 @@ export const selectIsItemSelected = (itemId: number) => (state: RootState) =>
   state.cartV2.selectedItems.includes(itemId);
 
 export const selectAreAllItemsSelected = (state: RootState) => {
-  const mainCart = state.cartV2.mainCart;
-  const selectedItems = state.cartV2.selectedItems;
-  return mainCart.length > 0 && selectedItems?.length === mainCart?.length;
+  const mainCart = state.cartV2.mainCart || [];
+  const selectedItems = state.cartV2.selectedItems || [];
+
+  const result =
+    mainCart.length > 0 && selectedItems.length === mainCart.length;
+
+  console.log("🔍 selectAreAllItemsSelected:", {
+    mainCartLength: mainCart.length,
+    selectedItemsLength: selectedItems.length,
+    selectedItems: selectedItems,
+    result: result,
+  });
+
+  return result;
 };
 
 export const selectSelectedItemsCount = (state: RootState) =>

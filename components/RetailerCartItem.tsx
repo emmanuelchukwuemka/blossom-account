@@ -24,6 +24,7 @@ const RetailerCartItem = ({ item, isSelected, onToggleSelection }) => {
 
   const handlePress = () => {
     onToggleSelection(item.id);
+    //console.log("item=>", JSON.stringify(item, null, 2));
   };
 
   const handleIncrease = async () => {

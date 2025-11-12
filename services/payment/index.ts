@@ -2,7 +2,8 @@
 import axios from "axios";
 import { PaymentResponse, PaymentValidationPayload } from "types/payment";
 
-const PAYMENT_BASE_URL = "https://payment-service-en2c.onrender.com";
+//const PAYMENT_BASE_URL = "https://payment-service-en2c.onrender.com";
+const PAYMENT_BASE_URL = "http://localhost:3003";
 
 export interface PaymentInitializePayload {
   stage: "initialize";
@@ -34,16 +35,11 @@ export interface PaymentInitializeResponse {
   };
 }
 
-export interface PaymentVerifyPayload {
-  stage: "verify";
-  transaction_ref: string;
-}
-
 export interface PaymentVerifyResponse {
   success: boolean;
   message: string;
   data?: {
-    transaction_ref: string;
+    reference: string;
     status: "success" | "failed" | "pending";
     amount: number;
     currency: string;
@@ -73,8 +69,8 @@ export class PaymentService {
       const response = await axios.post(`${PAYMENT_BASE_URL}`, paymentPayload, {
         headers: {
           "Content-Type": "application/json",
-          timeout: 30000,
         },
+        timeout: 30000,
       });
 
       return response.data;
@@ -98,50 +94,6 @@ export class PaymentService {
     }
   }
 
-  static validateCardDetails(cardDetails: {
-    card_number: string;
-    cvv: string;
-    expiry_month: string;
-    expiry_year: string;
-    cardholder_name: string;
-  }): { isValid: boolean; errors: string[] } {
-    const errors: string[] = [];
-
-    // Card number validation (basic)
-    const cleanedCardNumber = cardDetails.card_number.replace(/\s/g, "");
-    if (!/^\d{13,19}$/.test(cleanedCardNumber)) {
-      errors.push("Card number must be between 13 and 19 digits");
-    }
-
-    // CVV validation
-    if (!/^\d{3,4}$/.test(cardDetails.cvv)) {
-      errors.push("CVV must be 3 or 4 digits");
-    }
-
-    // Expiry month validation
-    const month = parseInt(cardDetails.expiry_month);
-    if (month < 1 || month > 12) {
-      errors.push("Expiry month must be between 01 and 12");
-    }
-
-    // Expiry year validation
-    const currentYear = new Date().getFullYear() % 100; // Get last 2 digits
-    const year = parseInt(cardDetails.expiry_year);
-    if (year < currentYear) {
-      errors.push("Card has expired");
-    }
-
-    // Cardholder name validation
-    if (!cardDetails.cardholder_name.trim()) {
-      errors.push("Cardholder name is required");
-    }
-
-    return {
-      isValid: errors.length === 0,
-      errors,
-    };
-  }
-
   static async validatePin(
     payload: PaymentValidationPayload
   ): Promise<PaymentResponse> {
@@ -149,8 +101,8 @@ export class PaymentService {
       const response = await axios.post(`${PAYMENT_BASE_URL}`, payload, {
         headers: {
           "Content-Type": "application/json",
-          timeout: 30000,
         },
+        timeout: 30000,
       });
 
       return response.data;
@@ -180,8 +132,8 @@ export class PaymentService {
       const response = await axios.post(`${PAYMENT_BASE_URL}`, payload, {
         headers: {
           "Content-Type": "application/json",
-          timeout: 30000, // 30 seconds timeout
         },
+        timeout: 30000,
       });
 
       return response.data;
@@ -211,8 +163,8 @@ export class PaymentService {
       const response = await axios.post(`${PAYMENT_BASE_URL}`, payload, {
         headers: {
           "Content-Type": "application/json",
-          timeout: 30000,
         },
+        timeout: 30000,
       });
 
       return response.data;
@@ -230,6 +182,38 @@ export class PaymentService {
       throw {
         success: false,
         message: "Network error occurred while validating phone",
+        error,
+      };
+    }
+  }
+
+  static async verifyPayment(
+    payload: PaymentValidationPayload
+  ): Promise<PaymentVerifyResponse> {
+    try {
+      const response = await axios.post(`${PAYMENT_BASE_URL}`, payload, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        timeout: 30000,
+      });
+
+      return response.data;
+    } catch (error: any) {
+      console.error("Error verifying payment:", error);
+
+      if (axios.isAxiosError(error)) {
+        throw {
+          success: false,
+          message:
+            error.response?.data?.message || "Payment verification failed",
+          error: error.response?.data,
+        };
+      }
+
+      throw {
+        success: false,
+        message: "Network error occurred while verifying payment",
         error,
       };
     }

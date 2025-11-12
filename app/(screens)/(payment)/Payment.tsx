@@ -1,6 +1,7 @@
 import {
   ActivityIndicator,
   Alert,
+  AppState,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,12 +12,12 @@ import {
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Feather, Ionicons } from "@expo/vector-icons";
+import { Feather, FontAwesome, Ionicons } from "@expo/vector-icons";
 import { useLoading } from "util/hooks/loader/Index";
 import { setLoading } from "Redux/slices/loader/loading.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { selectCartTotalValue } from "util/selectors/cart";
-import axios from "axios";
+import * as Linking from "expo-linking";
 import {
   formatCardNumber,
   formatExpiryDate,
@@ -24,16 +25,19 @@ import {
 import PaymentService from "services/payment";
 import { clearCart, removeFromCart } from "Redux/slices/cart/cart.slice";
 import { RootState } from "Redux/store";
+import { useLocalSearchParams } from "expo-router";
 
 const Payment = () => {
   const router = useRouter();
+  const params = useLocalSearchParams();
   const dispatch = useDispatch();
+
   const checkoutCart = useSelector(
     (state: RootState) => state.cartV2.checkoutCart
   );
   const totalValue = useSelector(selectCartTotalValue("checkoutCart"));
   const userID = useSelector((data: any) => data.appState.userID);
-  const userEmail = useSelector((state: any) => state.userEmail);
+  //const userEmail = useSelector((state: any) => state.userEmail);
   const [cardNumber, setCardNumber] = useState("");
   const [name, setName] = useState("");
   const [expiry, setExpiry] = useState("");
@@ -47,12 +51,107 @@ const Payment = () => {
   const [month, year] = expiry.split("/");
   //const [txnRef, setTxnRef] = useState("");
   const sanitizedCardNumber = cardNumber.replace(/\s+/g, "");
+  const orderData = params.orderData
+    ? JSON.parse(params.orderData as string)
+    : null;
+
+  console.log("Order data in payment:", orderData);
 
   const handleCardNumberChange = (text: string) => {
     const digitsOnly = text.replace(/\D/g, "").slice(0, 19);
     setCardNumber(digitsOnly);
   };
 
+  React.useEffect(() => {
+    if (stage?.status === "success") {
+      // Remove purchased items from mainCart
+      checkoutCart.forEach((item) => {
+        dispatch(
+          removeFromCart({
+            cartType: "mainCart",
+            cartItemId: item.id,
+          })
+        );
+      });
+
+      // Clear temporary carts
+      dispatch(clearCart("checkoutCart"));
+      dispatch(clearCart("instantCart"));
+    }
+  }, [stage?.status]);
+
+  React.useEffect(() => {
+    const handleReturnFromPayment = (event: { url: string }) => {
+      console.log("Deep link received:", event.url);
+
+      try {
+        if (event.url.startsWith("bloomzon://payment-callback")) {
+          const url = new URL(event.url);
+          const status = url.searchParams.get("status");
+          const reference = url.searchParams.get("reference");
+
+          if (status === "success") {
+            setStage({ status: "success", reference });
+          } else {
+            setStage({ status: "error", message: "Payment failed" });
+          }
+        }
+      } catch (error) {
+        console.error("Error parsing URL:", error);
+      }
+    };
+
+    const subscription = Linking.addEventListener(
+      "url",
+      handleReturnFromPayment
+    );
+
+    // Also check if app was opened with a deep link
+    Linking.getInitialURL().then((url) => {
+      if (url) {
+        handleReturnFromPayment({ url });
+      }
+    });
+
+    return () => {
+      subscription.remove();
+    };
+  }, []);
+
+  React.useEffect(() => {
+    const checkPaymentStatus = async () => {
+      if (stage?.reference && stage?.status !== "success") {
+        console.log("Checking payment status for:", stage?.reference);
+
+        try {
+          const currentReference = stage?.reference;
+          const result = await PaymentService.verifyPayment(currentReference);
+
+          // Only update if references match
+          if (
+            result.success &&
+            result.data?.status === "success" &&
+            result.data?.reference === currentReference
+          ) {
+            setStage({ status: "success", reference: currentReference });
+            console.log("Payment verified successfully");
+          }
+        } catch (error) {
+          console.error("Error checking payment:", error);
+        }
+      }
+    };
+
+    const subscription = AppState.addEventListener("change", (nextAppState) => {
+      if (nextAppState === "active") {
+        checkPaymentStatus();
+      }
+    });
+
+    return () => subscription.remove();
+  }, [stage?.status]);
+
+  // components
   const CardComponent = () => {
     const createTxnRef = async () => {
       // alert(userEmail);
@@ -102,10 +201,10 @@ const Payment = () => {
           expiry_year: year,
           mode: "test",
           metadata: {
-            order_id: 3,
-            order_ref: "ORD-MG8S17QV-CY7OF3GZ",
+            order_id: orderData?.order_number,
+            order_ref: orderData?.order_ref,
             user_id: userID,
-            currency: "NGN",
+            currency: orderData?.currency,
           },
         });
 
@@ -400,6 +499,71 @@ const Payment = () => {
     );
   };
 
+  const BankAuthComponent = () => {
+    const openPaymentGateway = async () => {
+      try {
+        // Update status to waiting first
+        setStage((prevStage) => ({
+          ...prevStage,
+          status: "waiting",
+        }));
+
+        console.log("Opening payment gateway:", stage?.url);
+        const canOpen = await Linking.canOpenURL(stage?.url);
+
+        if (!canOpen) {
+          throw new Error("Cannot open payment gateway URL");
+        }
+
+        await Linking.openURL(stage?.url);
+      } catch (error) {
+        console.error("Failed to open payment gateway:", error);
+        alert("Cannot open payment gateway. Please try again.");
+
+        // Reset status on error
+        setStage((prevStage) => ({
+          ...prevStage,
+          status: "pending",
+        }));
+      }
+    };
+
+    return (
+      <>
+        <View style={[styles.inputWrapper, { alignSelf: "center" }]}>
+          <View style={{ marginVertical: 10, alignItems: "center" }}>
+            <FontAwesome name={"bank"} size={50} color={"#adb5bd"} />
+          </View>
+          <Text style={{ fontSize: 20, color: "#fe6d73" }}>
+            Bank Authentication
+          </Text>
+          <Text style={{ fontSize: 13, marginVertical: 6 }}>
+            You will be redirected to your bank to complete payment
+          </Text>
+        </View>
+
+        <TouchableOpacity onPress={openPaymentGateway} style={styles.button}>
+          <Text style={styles.buttonText}>Proceed to Bank</Text>
+        </TouchableOpacity>
+      </>
+    );
+  };
+
+  const WaitAuthComponent = () => {
+    return (
+      <>
+        <View style={[styles.inputWrapper, { alignSelf: "center" }]}>
+          <View style={{ marginVertical: 10, alignItems: "center" }}>
+            <ActivityIndicator size={"large"} color={"teal"} />
+          </View>
+          <Text style={{ fontSize: 20, color: "#665252ff" }}>
+            Waiting for approval
+          </Text>
+        </View>
+      </>
+    );
+  };
+
   const SuccessComponent = () => {
     return (
       <>
@@ -425,24 +589,6 @@ const Payment = () => {
     );
   };
 
-  React.useEffect(() => {
-    if (stage?.status === "success") {
-      // Remove purchased items from mainCart
-      checkoutCart.forEach((item) => {
-        dispatch(
-          removeFromCart({
-            cartType: "mainCart",
-            cartItemId: item.id,
-          })
-        );
-      });
-
-      // Clear temporary carts
-      dispatch(clearCart("checkoutCart"));
-      dispatch(clearCart("instantCart"));
-    }
-  }, [stage?.status]);
-
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
       <View style={styles.header}>
@@ -461,6 +607,8 @@ const Payment = () => {
         {stage && stage?.status === "send_pin" && PinComponent()}
         {stage && stage?.status === "send_otp" && OtpComponent()}
         {stage && stage?.status === "send_phone" && PhoneComponent()}
+        {stage && stage?.status === "open_url" && BankAuthComponent()}
+        {stage && stage?.status === "waiting" && WaitAuthComponent()}
         {stage && stage?.status === "success" && SuccessComponent()}
       </View>
     </SafeAreaView>
@@ -510,6 +658,7 @@ const styles = StyleSheet.create({
   },
   inputWrapper: {
     margin: 5,
+    alignItems: "center",
   },
   label: {
     fontSize: 14,

@@ -85,6 +85,12 @@ const cartSlice = createSlice({
         if (item) {
           item.quantity = quantity;
         }
+
+        if (cartType === "mainCart") {
+          state.selectedItems = state.selectedItems.filter(
+            (id) => id !== cartItemId
+          );
+        }
       }
     },
 
@@ -100,6 +106,13 @@ const cartSlice = createSlice({
       state[cartType] = state[cartType].filter(
         (item) => item.id !== cartItemId
       );
+
+      // Clean up selectedItems if removing from mainCart
+      if (cartType === "mainCart") {
+        state.selectedItems = state.selectedItems.filter(
+          (id) => id !== cartItemId
+        );
+      }
     },
 
     // Clear entire cart
@@ -227,9 +240,12 @@ const cartSlice = createSlice({
       state.selectedItems = [];
     },
 
-    clearSelection: (state) => {
-      // Always set to new empty array
-      state.selectedItems = [];
+    cleanupSelectedItems: (state) => {
+      if (!state.selectedItems) state.selectedItems = [];
+      // Remove any selectedItems that don't exist in mainCart
+      state.selectedItems = state.selectedItems.filter((id) =>
+        state.mainCart.some((item) => item.id === id)
+      );
     },
   },
 
@@ -331,7 +347,6 @@ export const {
   toggleItemSelection,
   selectAllItems,
   unselectAllItems,
-  clearSelection,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

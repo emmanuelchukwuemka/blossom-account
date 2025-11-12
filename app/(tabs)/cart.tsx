@@ -129,9 +129,9 @@ export default function Cart() {
 
   const toggleSelectAll = () => {
     if (selectedItems.length === mainCart.length) {
-      dispatch(unselectAllItems()); // Unselect all
+      dispatch(unselectAllItems());
     } else {
-      dispatch(selectAllItems()); // Select all
+      dispatch(selectAllItems());
     }
   };
 
@@ -288,7 +288,13 @@ export default function Cart() {
           onPress={ProceedToChechout}
           disabled={selectedItemsTotalQty === 0}
         >
-          <Text style={[selectedItemsTotalQty === 0 && styles.disabledText]}>
+          <Text
+            style={[
+              selectedItemsTotalQty === 0
+                ? styles.disabledText
+                : styles.buttonText,
+            ]}
+          >
             Proceed to checkout ({selectedItemsTotalQty} item
             {selectedItemsTotalQty !== 1 ? "s" : ""})
           </Text>
@@ -348,6 +354,8 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginTop: 10,
     alignItems: "center",
+    height: 55,
+    justifyContent: "center",
   },
   disabledButton: {
     backgroundColor: "#ccc",
@@ -355,6 +363,11 @@ const styles = StyleSheet.create({
   },
   disabledText: {
     color: "#666",
+  },
+  buttonText: {
+    color: "#fff",
+    letterSpacing: 0.5,
+    fontWeight: "500",
   },
 
   // ///////////

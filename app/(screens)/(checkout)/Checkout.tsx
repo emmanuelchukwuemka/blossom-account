@@ -7,8 +7,10 @@ import {
   ScrollView,
   TouchableOpacity,
   Pressable,
+  ActivityIndicator,
+  Alert,
 } from "react-native";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   selectCartTotalValue,
   selectCartTotalItems,
@@ -22,21 +24,61 @@ import { RootState } from "Redux/store";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import OrderService from "services/order";
+import { setLoading } from "Redux/slices/loader/loading.slice";
+import { useLoading } from "util/hooks/loader/Index";
 
 const Checkout = () => {
   const router = useRouter();
+  const dispatch = useDispatch();
   const checkoutItems = useSelector(
     (state: RootState) => state.cartV2.checkoutCart
   );
+  const placeOrder = useLoading("placeOrder");
+  const userID = useSelector((state: RootState) => state.appState.userID);
   const totalItems = useSelector(selectCartTotalItems("checkoutCart"));
   const totalValue = useSelector(selectCartTotalValue("checkoutCart"));
 
   // Group by store/subdomain (using your existing splitter)
-  const cartSections = splitCartBySource(checkoutItems);
+  //const cartSections = splitCartBySource(checkoutItems);
 
-  const goToPayment = () => {
-    if (totalValue > 0) {
-      router.push("/Payment");
+  const placeOrderFromCart = async () => {
+    if (totalItems < 1 || !totalValue) {
+      return Alert.alert("", "Unknown order payload, please restart your app");
+    }
+
+    dispatch(setLoading(["placeOrder", true]));
+
+    try {
+      // Convert cart items to order items
+      const orderItems = checkoutItems.map((item) => ({
+        product_id: item.product.id,
+        variant_id: item.variant.id,
+        sku: item.variant?.sku,
+        quantity: item.quantity,
+      }));
+
+      const orderData = OrderService.prepareOrderData(userID, 19, orderItems);
+
+      const result = await OrderService.placeOrder(orderData);
+      if (result.success && result.data) {
+        console.log("Order res=>", result.data);
+
+        // Navigate to payment with order data
+        router.push({
+          pathname: "/Payment",
+          params: {
+            orderData: JSON.stringify(result.data),
+          },
+        });
+      }
+
+      return result;
+    } catch (error: any) {
+      console.error("Error placing order from cart:", error);
+      throw error;
+    } finally {
+      dispatch(setLoading(["placeOrder", false]));
     }
   };
 
@@ -53,9 +95,10 @@ const Checkout = () => {
         <View style={{ width: 24 }} />
       </View>
 
-      <ScrollView style={styles.container}>
-        {/* Checkout Items List */}
-        {/* <View style={styles.itemsSection}>
+      <View style={styles.container}>
+        <ScrollView>
+          {/* Checkout Items List */}
+          {/* <View style={styles.itemsSection}>
           <Text style={styles.sectionTitle}>Order Summary</Text>
 
           {Object.entries(cartSections).map(([subdomain, items]) => {
@@ -75,41 +118,71 @@ const Checkout = () => {
           })}
         </View> */}
 
-        {/* Order Summary */}
-        <View style={styles.summarySection}>
-          <Text style={styles.summaryTitle}>Delivery Details</Text>
+          {/* Order Summary */}
+          <View style={styles.summarySection}>
+            <Text style={styles.summaryTitle}>Delivery Details</Text>
 
-          <View style={styles.summaryRow}>
-            <Text>User delivery address info here</Text>
-          </View>
-        </View>
-
-        {/* Order Summary */}
-        <View style={styles.summarySection}>
-          <Text style={styles.summaryTitle}>Order Summary</Text>
-
-          <View style={styles.summaryRow}>
-            <Text>Items ({totalItems}):</Text>
-            <Text>₦{totalValue.toFixed(2)}</Text>
+            <View style={styles.summaryRow}>
+              <Text>User delivery address info here</Text>
+            </View>
           </View>
 
-          <View style={styles.summaryRow}>
-            <Text>Shipping:</Text>
-            <Text>₦0.00</Text>
-          </View>
+          {/* Order Summary */}
+          <View style={styles.summarySection}>
+            <Text style={styles.summaryTitle}>Order Summary</Text>
 
-          <View style={[styles.summaryRow, styles.totalRow]}>
-            <Text style={styles.totalText}>Total:</Text>
-            <Text style={styles.totalText}>₦{totalValue.toFixed(2)}</Text>
+            <View style={styles.summaryRow}>
+              <Text>Items ({totalItems}):</Text>
+              <Text>₦{totalValue.toFixed(2)}</Text>
+            </View>
+
+            <View style={styles.summaryRow}>
+              <Text>Shipping:</Text>
+              <Text>₦0.00</Text>
+            </View>
+
+            <View style={[styles.summaryRow, styles.totalRow]}>
+              <Text style={styles.totalText}>Total:</Text>
+              <Text style={styles.totalText}>₦{totalValue.toFixed(2)}</Text>
+            </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
       {/* Checkout Button */}
+
       <View style={styles.placeOrderButtonWrapper}>
-        <TouchableOpacity onPress={goToPayment} style={styles.placeOrderButton}>
+        {placeOrder ? (
+          <View style={styles.placeOrderButton}>
+            <ActivityIndicator color={"#fff"} />
+          </View>
+        ) : (
+          <TouchableOpacity
+            onPress={placeOrderFromCart}
+            style={styles.placeOrderButton}
+          >
+            <Text style={styles.placeOrderText}>Continue to Payment</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+
+      {/* <View style={styles.placeOrderButtonWrapper}>
+        <TouchableOpacity
+          onPress={placeOrderFromCart}
+          style={styles.placeOrderButton}
+        >
           <Text style={styles.placeOrderText}>Continue to Payment</Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
+
+      {/* {createPayment ? (
+        <View style={styles.button}>
+          <ActivityIndicator color={"#fff"} />
+        </View>
+      ) : (
+        <TouchableOpacity onPress={createTxnRef} style={styles.button}>
+          <Text style={styles.buttonText}>Continue</Text>
+        </TouchableOpacity>
+      )} */}
     </SafeAreaView>
   );
 };
@@ -182,9 +255,16 @@ const styles = StyleSheet.create({
   totalRow: {},
   totalText: {},
   placeOrderButtonWrapper: {
-    backgroundColor: "#fff",
-    padding: 15,
+    // backgroundColor: "#fff",
+    // padding: 15,
+    //
+
     bottom: "5%",
+
+    backgroundColor: "white",
+    padding: 16,
+    borderTopWidth: 1,
+    borderTopColor: "#e0e0e0",
   },
   placeOrderButton: {
     backgroundColor: "#f48c06",

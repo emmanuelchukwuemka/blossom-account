@@ -148,7 +148,6 @@ export const ProductOptions: React.FC<Props> = ({
     Alert.alert("", "Please pick an item/variant to purchase");
   };
 
-  // Add to persistent cart
   const handleAddToMainCart = async () => {
     if (!cartLoading && currentCartItem && userID) {
       try {
@@ -156,15 +155,19 @@ export const ProductOptions: React.FC<Props> = ({
           addToMainCartWithSync({ userId: userID, item: currentCartItem })
         ).unwrap();
 
-        // This only runs if successful
-        // dispatch(
-        //   removeFromCart({
-        //     cartType: "instantCart",
-        //     cartItemId: currentCartItem.id,
-        //   })
-        // );
+        // Success
+        Alert.alert("Success", "Item added to cart!");
+
+        dispatch(
+          removeFromCart({
+            cartType: "instantCart",
+            cartItemId: currentCartItem.id,
+          })
+        );
         dispatch(setAddToCartModalVisible(false));
       } catch (error) {
+        // Failure
+        Alert.alert("Error", "Failed to add item to cart");
         console.error("Failed to add to main cart:", error);
       }
     }
@@ -384,8 +387,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   optionButtonSelected: {
-    borderColor: "#FF6B35",
-    backgroundColor: "#FF6B35",
+    borderColor: "#f48c06",
+    backgroundColor: "#f48c06",
   },
   optionButtonDisabled: {
     opacity: 0.4,
@@ -406,7 +409,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   addToCartButton: {
-    backgroundColor: "#FF6B35",
+    backgroundColor: "#f48c06",
     paddingVertical: 16,
     paddingHorizontal: 24,
     borderRadius: 8,
@@ -436,29 +439,26 @@ const styles = StyleSheet.create({
 
   pickItText: {
     color: "#333",
-    fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "500",
   },
 
   // Buy Now button
   buyNowButton: {
-    backgroundColor: "#FF6B35",
+    backgroundColor: "#f48c06",
   },
   buyNowText: {
     color: "white",
-    fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "500",
   },
 
   // Add to Main Cart button
   addToMainCartButton: {
     backgroundColor: "#fff",
     borderWidth: 1,
-    borderColor: "#FF6B35",
+    borderColor: "#f48c06",
   },
   addToMainCartText: {
-    color: "#FF6B35",
-    fontSize: 16,
-    fontWeight: "600",
+    color: "#f48c06",
+    fontWeight: "500",
   },
 });
