@@ -1,83 +1,144 @@
-import React,{useState} from "react"
-import {View,StyleSheet,Text, Modal,Pressable,Platform,ActivityIndicator ,TouchableOpacity } from "react-native"
-import { useDispatch,useSelector } from "react-redux"
-import { setAddToCartModalVisible,setSelectQtyModalVisible} from "../../Redux/Stores/appSettings"
-import { Feather } from '@expo/vector-icons';
+import React, { useState } from "react";
+import {
+  View,
+  StyleSheet,
+  Text,
+  Modal,
+  Pressable,
+  ActivityIndicator,
+  FlatList,
+  Image,
+  DeviceEventEmitter,
+} from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import { setAddToCartModalVisible } from "../../Redux/Stores/appSettings";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
-import { useNavigation } from "expo-router";
+import ProductService from "services/products/productServices";
+import Cart from "components/cart/Cart";
+import { ProductOptions } from "components/cart/ProductOptions";
 
-
-const AddToCartModal =()=>{
-
-    const modalVisible = useSelector((data:any)=>data.appState.addToCartmodalVisible)
-    const dispatch = useDispatch();
+const AddToCartModal = () => {
+  const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
-  const navigation = useNavigation();
+  const userID = useSelector((data: any) => data.appState.userID);
+  const [product, setProduct] = useState<any>(null);
+  const [tempId, setTempId] = useState<number>();
+  const [isBusy, setIsBusy] = useState(false);
 
-  const handleGoBack = () => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      // fallback route if no history
-      // you can change this to your main route
-      navigation.navigate("index" as never);
+  const modalVisible = useSelector(
+    (data: any) => data.appState.addToCartmodalVisible
+  );
+
+  const fetchProductData = async (id: number) => {
+    setIsBusy(true);
+    try {
+      const getProduct = await ProductService.getRetailerProductById(id);
+      if (getProduct) {
+        setProduct((getProduct as any).data);
+      }
+    } catch (error) {
+      console.log("Oops", error?.response?.data);
+    } finally {
+      setIsBusy(false);
     }
   };
 
-    const [heartState,setHeartState] = useState(false)
+  React.useEffect(() => {
+    modalVisible && fetchProductData(tempId);
+  }, [modalVisible, tempId]);
 
+  React.useEffect(() => {
+    const subscription = DeviceEventEmitter.addListener(
+      "productInfo",
+      (data) => {
+        setTempId(data.productId);
+      }
+    );
+    return () => subscription.remove();
+  }, []);
 
-      
-    
-     
-  
-    return(
-        <Modal
-        animationType="slide"
-        transparent={true}
-        visible=  {modalVisible}
-        onRequestClose={() => {
-      
-        }}>
-          <Pressable
-              style={{height:"20%",backgroundColor: 'rgba(52, 52, 52, 0.8)'}}
-              onPress={() => {dispatch(setAddToCartModalVisible(false));setHeartState(false)}}>
-             
-            </Pressable>  
-            <View style={[styles.container, { paddingTop: insets.top }]}>
-                  {/* Header */}
-          
-                  {/* Content */}
-                  <View style={styles.content}>
-                    <MaterialCommunityIcons
-                      name="cart"
-                      size={100}
-                      color="rgb(255,145,0)"
-                      style={styles.icon}
-                    />
-                    <Text style={styles.title}>Coming Soon</Text>
-                    <Text style={styles.subtitle}>
-                      This section is under construction. We’re preparing your manufacturer cart!
-                    </Text>
-                    <ActivityIndicator size="large" color="rgb(255,145,0)" style={{ marginTop: 20 }} />
-                  </View>
-                </View>
-      </Modal>
-    )
-}
+  // Components
+  const ProductImages = () => (
+    <FlatList
+      data={product?.productMedia || []}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => (
+        <Pressable
+          style={styles.productImagesWrapper}
+          onPress={() => console.log(JSON.stringify(product, null, 2))}
+        >
+          <Image
+            source={{ uri: item.url }}
+            style={{ width: 100, height: 100, margin: 5 }}
+            resizeMode="cover"
+          />
+        </Pressable>
+      )}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      ItemSeparatorComponent={() => <View style={{ marginHorizontal: 3 }} />}
+    />
+  );
+
+  const ProductBasicInfo = () => (
+    <View style={{ marginVertical: 15 }}>
+      <Text style={{ fontSize: 16 }} numberOfLines={1}>
+        {product?.name}
+      </Text>
+    </View>
+  );
+
+  return (
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={modalVisible}
+      onRequestClose={() => dispatch(setAddToCartModalVisible(false))}
+    >
+      <Pressable
+        style={{ height: "100%", backgroundColor: "rgba(52, 52, 52, 0.8)" }}
+        onPress={() => {
+          dispatch(setAddToCartModalVisible(false));
+        }}
+      ></Pressable>
+      <View style={[styles.container, { paddingTop: insets.top }]}>
+        {/* Header */}
+
+        {/* Content */}
+        <View style={styles.content}>
+          <Cart />
+          {isBusy || !product ? (
+            <ActivityIndicator size="large" color="#FF6B35" />
+          ) : (
+            <View>
+              <ProductImages />
+              <ProductBasicInfo />
+              <ProductOptions product={product} />
+            </View>
+          )}
+        </View>
+      </View>
+    </Modal>
+  );
+};
 
 const styles = StyleSheet.create({
-    centeredView: {
-      flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',   
-      backgroundColor:"grey",
-
-    },
-      container: {
+  centeredView: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "grey",
+  },
+  container: {
     flex: 1,
     backgroundColor: "#F7F9FC",
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
+    //maxHeight: "20%",
+    position: "absolute",
+    zIndex: 1,
+    bottom: 0,
+    width: "100%",
   },
   header: {
     flexDirection: "row",
@@ -98,10 +159,8 @@ const styles = StyleSheet.create({
     color: "#222",
   },
   content: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
+    paddingBottom: "15%",
   },
   icon: {
     marginBottom: 20,
@@ -118,18 +177,36 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 22,
   },
-    modalView: {
-      margin: 10,
-      backgroundColor: 'white',
-      borderRadius: 1,
-      width:"100%",
-      height:"100%",
-      borderTopRightRadius:10,
-      borderTopLeftRadius:10
-    },
-      
-  });
- 
+  modalView: {
+    margin: 10,
+    backgroundColor: "white",
+    borderRadius: 1,
+    width: "100%",
+    height: "100%",
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
+  },
+  productImagesWrapper: {
+    backgroundColor: "#e9ecef",
+    borderRadius: 3,
+    padding: 2,
+    width: 150,
+    aspectRatio: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  unitTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginVertical: 10,
+  },
+  unitDescription: {
+    fontSize: 14,
+    color: "#555",
+    marginBottom: 5,
+  },
+});
+
 export default AddToCartModal;
 
 //
