@@ -37,7 +37,7 @@ const AddToCartModal = () => {
         setProduct((getProduct as any).data);
       }
     } catch (error) {
-      console.log("Oops", error?.response?.data);
+      console.log("Oops", error?.response?.data || error?.message);
     } finally {
       setIsBusy(false);
     }

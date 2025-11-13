@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-
-import React, { use } from "react";
-import {View ,Text,StyleSheet,Image,TouchableOpacity ,Platform,Dimensions} from "react-native"
-import { useSelector,useDispatch } from "react-redux";
-=======
-import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import {
   View,
@@ -17,7 +10,7 @@ import {
   DeviceEventEmitter,
 } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
->>>>>>> with-cart
+
 import { convertFromUSD } from "../../components/CurrencyConverter";
 import { NumberFormatter } from "../../components/NumberFormerter";
 import Space from "../../components/Space";
@@ -33,47 +26,11 @@ import { AntDesign } from "@expo/vector-icons";
 import { M } from "../../components/Styles/style";
 import Svg, { Path, Circle, G, Rect } from "react-native-svg";
 import ProductService from "../../services/products/productServices";
-<<<<<<< HEAD
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
-const fontScale = Dimensions.get('window').fontScale;
-import { useRouter , useNavigation} from "expo-router";
 
-const ProductCard = ({data}) =>{
-  
-      const dispatch = useDispatch();
-      let userCurrency = useSelector((data)=>data.appState.userCurrency)
-      let userCurrencySymbol = useSelector((data)=>data.appState.userCurrencySymbol)
-      const images  = ProductService.getProductMedia(data);
-      const router = useRouter();
-      const navigation = useNavigation();
-      return(
-        <TouchableOpacity
-          onPress={() => {
-    // Convert product object to string
-    const productData = encodeURIComponent(JSON.stringify(data));
-    router.push(`/(screens)/Product/ProductDetails/ProductDetails?data=${productData}`);
-      }}
-
-        style={{ borderRadius:2}} 
-        >
-      <View style = {styles.card}>
-    <View style={{flexDirection:"column"}}>
-    <Image
-     source={{uri:`${images[0]}`}}
-     
-      style = {{
-        width:"70%", 
-        height: Platform.OS === 'ios'?windowWidth * 0.32:windowWidth * 0.32,
-        marginLeft:Platform.OS === 'ios'?windowWidth * 0.075:windowWidth * 0.075,
-        marginTop:Platform.OS === 'ios'?windowWidth * 0.03:windowWidth * 0.03,
-        marginBottom:20
-     }}
-    />
-=======
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 const fontScale = Dimensions.get("window").fontScale;
+import { useRouter, useNavigation } from "expo-router";
 
 const ProductCard = ({ data }) => {
   const dispatch = useDispatch();
@@ -88,7 +45,6 @@ const ProductCard = ({ data }) => {
   };
 
   return (
->>>>>>> with-cart
     <TouchableOpacity
       onPress={() => console.log("Product Card pressed==>", images)}
       style={{ borderRadius: 2 }}

@@ -1,9 +1,14 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+} from "react-native";
 
-const ProductDescription = ({product}) => {
+const ProductDescription = ({ product }) => {
   const [showMore, setShowMore] = useState(false);
-
 
   const description = product.description || "No description available.";
 

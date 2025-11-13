@@ -128,15 +128,13 @@ const AccountMenu = () => {
         </View>
 
         <View style={style.container1}>
-<<<<<<< HEAD
-        <TouchableOpacity
-             style = {style.button}
-            onPress = {() => navigation.navigate("/(screens)/Product/browseHistory/BrowseHistory")}
-=======
           <TouchableOpacity
             style={style.button}
-            // onPress = {() => navigation.navigate("browsehistory")}
->>>>>>> with-cart
+            onPress={() =>
+              navigation.navigate(
+                "/(screens)/Product/browseHistory/BrowseHistory"
+              )
+            }
           >
             <MaterialCommunityIcons name="timetable" size={24} color="red" />
             <Text style={style.buttonText}>Browse History</Text>

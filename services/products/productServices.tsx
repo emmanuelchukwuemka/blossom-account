@@ -57,11 +57,14 @@ const ProductService = {
   getRetailerProductById: async (id: number): Promise<Product[]> => {
     const url = `${API.BASE_URL}/api/product/${id}?domain=retailer&includeMedia=true&includeOptions=true&includeVariants=true`;
 
+    console.log("id=>", id);
+
     const response = await axios.get(url, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
       },
+      timeout: 3000,
     });
 
     return response.data;
