@@ -1,71 +1,71 @@
-import { Animated, Dimensions, Pressable, TouchableOpacity } from "react-native";
+import { TouchableOpacity, Animated } from "react-native";
 import { memo, useMemo, useState } from "react";
-import { Box, useColorModeValue } from "native-base";
-import { useSelector } from "react-redux";
-import { height, width } from "../../../glob/style";
+import { Box } from "native-base";
 import RegistryList from "./RegistryList";
 import FriendsRegistryList from "./FriendsRegistryList";
 import { Colors } from "../../../constants/Colors";
-import TabView, { SceneMap } from "libs/TabView";
 
+const SwipableHomeHeadingTaps = () => {
+  const [index, setIndex] = useState(0);
 
-const initialLayout = {
-  width: width,
-  height:height
-};
-const renderScene = SceneMap({
-  list:RegistryList,
-  friendsList:FriendsRegistryList
+  const routes = useMemo(
+    () => [
+      { key: "list", title: "Your Lists" },
+      { key: "friendsList", title: "Your Friend's Lists" },
+    ],
+    []
+  );
 
-});
+  const renderTabBar = () => (
+    <Box
+      flexDirection="row"
+      style={{
+        borderBottomColor: Colors.lighterGray,
+        borderBottomWidth: 4,
+      }}
+    >
+      {routes.map((route, i) => {
+        const isActive = index === i;
+        const color = isActive ? Colors.color2 : Colors.gray;
+        const borderColor = isActive ? Colors.color2 : Colors.lighterGray;
 
-const  SwipableHomeHeadingTaps=()=> {
- 
-    const [index, setIndex] = useState(0);
-    const routes = useMemo(()=>([{
-      key: 'list',
-      title: `Your Lists`
-    }, {
-      key: 'friendsList',
-      title: "Your Friend's Lists"
-    }])
-  ,[index])
-  const renderTabBar = (props:any) => {
-    // console.log(props.navigationState.routes);
-    const inputRange = props.navigationState.routes.map((x:any, i:number) => i);
-    return <Box flexDirection="row" style={{borderBottomColor:Colors.lighterGray,borderBottomWidth:4}} key={Date.now().toString()}>
-        {props.navigationState.routes.map((route:any, i:number) => {
-        const opacity = props.position.interpolate({
-          inputRange,
-          outputRange: inputRange.map((inputIndex:any) => inputIndex === i ? 1 : 0.5)
-        });
-        const color = index === i ? Colors.color2 :Colors.gray;
-        const borderColor = index === i ? Colors.color2 :Colors.lighterGray;
-        return <Box  borderBottomWidth="3" borderColor={borderColor}  style={{
-            padding:10,
-            justifyContent:"flex-start",
-            transform:[{translateY:3}]
-        }} key={i}>
-              <TouchableOpacity onPress={() => {
-            setIndex(i);
-          }}>
-                <Animated.Text style={{
-              color,
-              fontWeight:i===index ? "bold":undefined,
-              textAlign:"right",
-            }}>{route.title}</Animated.Text>
-              </TouchableOpacity>
-            </Box>
+        return (
+          <Box
+            key={i}
+            borderBottomWidth="3"
+            borderColor={borderColor}
+            style={{
+              padding: 10,
+              justifyContent: "flex-start",
+              transform: [{ translateY: 3 }],
+            }}
+          >
+            <TouchableOpacity onPress={() => setIndex(i)}>
+              <Animated.Text
+                style={{
+                  color,
+                  fontWeight: isActive ? "bold" : undefined,
+                  textAlign: "right",
+                }}
+              >
+                {route.title}
+              </Animated.Text>
+            </TouchableOpacity>
+          </Box>
+        );
       })}
-      </Box>
-  };
+    </Box>
+  );
 
-  return <TabView navigationState={{
-    index,
-    routes
-  }} renderScene={renderScene} renderTabBar={renderTabBar} onIndexChange={setIndex} initialLayout={initialLayout} style={{
-    // marginTop: StatusBar.currentHeight
-  }} />
-}
+  return (
+    <Box>
+      {renderTabBar()}
 
-export default memo(SwipableHomeHeadingTaps)
+      {/* Render the content */}
+      {index === 0 && <RegistryList />}
+      {index === 1 && <FriendsRegistryList />}
+    </Box>
+  );
+};
+
+export default memo(SwipableHomeHeadingTaps);
