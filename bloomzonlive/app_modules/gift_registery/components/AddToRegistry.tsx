@@ -18,7 +18,7 @@ import { router } from 'expo-router';
 
 const AddToRegistry = () => {
     const {user}=useUser();
-  const {loading,data,error,fetchData}=useEndpointData(`/registry/?userId=${user?.id||null}`)
+  const {loading,data,error,fetchData}=useEndpointData(`/registry-app/registry/?userId=${user?.id||null}`)
   // console.log(data?.[0]);
 const dispatch=useDispatch();
 const [image,setImage]=useState<string>("");

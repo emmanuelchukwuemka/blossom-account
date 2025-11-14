@@ -54,7 +54,7 @@ const dispatch=useDispatch();
     message:data.message||""
           }
          }
-       const res=await api.put(`/update-registry/${currentRegistryData?.id}`,formData)
+       const res=await api.put(`/registry-app/update-registry/${currentRegistryData?.id}`,formData)
        if(res.status===200){
         Alert.alert(`Thank you message ${currentRegistryData?.thankYouMessage?.title? " updated":"Created"} successfully`)
       dispatch(setCurrentRegistryData(formData as registry));

@@ -149,7 +149,7 @@ finally{
 
     
 
-<View style={{height:swipableTapHeight||height}}>{shoppingUserType==="me" ?  <SwipableTaps/>:<SwipableTapsGuestUser/>}</View>
+<View style={{minHeight:height*2}}>{shoppingUserType==="me" ?  <SwipableTaps/>:<SwipableTapsGuestUser/>}</View>
 
 
 <BR height={100}/>

@@ -47,7 +47,7 @@ const getProducts=async ()=>{
         setError("")
                const myShoppingsRes=await api.get(`/registry/buyforme/${currentRegistryData?.id as string}`)
                if(myShoppingsRes?.data?.entry?.list){
-const res=await api.get(`/ProductsOfIds/?ids=${JSON.stringify(parse(myShoppingsRes?.data?.entry?.list)?.filter((E:any)=>E.type==="product"))}`)
+const res=await api.get(`/registry-app/ProductsOfIds/?ids=${JSON.stringify(parse(myShoppingsRes?.data?.entry?.list)?.filter((E:any)=>E.type==="product"))}`)
 // if(res.data.results)setProducts(res.data.results);
 setLoading(false)
                }

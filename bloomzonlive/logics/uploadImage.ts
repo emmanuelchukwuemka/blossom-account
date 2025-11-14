@@ -21,7 +21,7 @@ export const uploadImage = async (imageUri: string) => {
     formData.append("file", imageFile as any);
 
     // Perform fetch request
-    const uploadResponse = await fetch(`${serverAddress}/UploadImage`, {
+    const uploadResponse = await fetch(`https://blosom-tv-server.onrender.com/UploadImage`, {
       method: "POST",
       body: formData,
       headers: {

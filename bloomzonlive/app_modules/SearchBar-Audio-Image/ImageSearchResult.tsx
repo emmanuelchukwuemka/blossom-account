@@ -56,7 +56,7 @@ const imageFile= {
           const ids=(data as number[]).map((n:number)=>{
 return {id:n,type:"product"}
           });
-          const res=await api.get(`/ProductsOfIds/?ids=${JSON.stringify(ids)}`)
+          const res=await api.get(`/registry-app/ProductsOfIds/?ids=${JSON.stringify(ids)}`)
 if(res.data.results){
   setProducts(res.data.results);
   setProductsData(res.data.results);

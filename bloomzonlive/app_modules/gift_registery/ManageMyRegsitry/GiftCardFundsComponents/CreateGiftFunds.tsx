@@ -91,7 +91,7 @@ const CreateGiftFunds: React.FC = () => {
       setLoading(false);
       return Alert.alert("You most login to access this feature");
     }//even if edit its should create one for the user not edit the one that already exist for other people might have use it 
-const response=await api.post("/GiftCardFunds/create",{...data,image_url:res.url,userId:user?.user?.id||"",registryId:currentRegistryData?.id});
+const response=await api.post("/registry-app/GiftCardFunds/create",{...data,image_url:res.url,userId:user?.user?.id||"",registryId:currentRegistryData?.id});
  const newGiftListCreated={
   id:Number(response?.data?.insertedId||0).toString(),
   type:"giftCard" as 'giftCard',

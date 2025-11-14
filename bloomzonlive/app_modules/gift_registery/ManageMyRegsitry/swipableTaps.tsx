@@ -1,6 +1,6 @@
 import { ScrollView, Text, TouchableOpacity } from "react-native";
 import { memo, useEffect, useMemo, useState } from "react";
-import { Box } from "native-base";
+import { View } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
 import { height, width } from "../../../glob/style";
 import Home from "./swipableScreens/home";
@@ -15,6 +15,7 @@ import {
   setCurrentManageRegistryScreenIndex,
 } from "../../../redux/slices/giftRegistrySlice";
 import { Colors } from "../../../constants/Colors";
+import { BR } from "bloomzonlive/utils/height";
 
 const SwipableTaps = () => {
   const dispatch = useDispatch();
@@ -62,10 +63,10 @@ const SwipableTaps = () => {
   };
 
   return (
-    <Box flex={1}>
+    <View flex={1}>
       {/* ======= TAB BAR ======= */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <Box
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{height:60,maxHeight:60}}>
+        <View
           flexDirection="row"
           style={{
             gap: 4,
@@ -84,6 +85,7 @@ const SwipableTaps = () => {
                   paddingVertical: 10,
                   paddingHorizontal: 12,
                   borderBottomWidth: 2,
+                  maxHeight: 50,
                   borderBottomColor: isActive ? Colors.yellow : Colors.lightGray,
                 }}
                 onPress={() => {
@@ -91,8 +93,8 @@ const SwipableTaps = () => {
                   dispatch(setCurrentManageRegistryScreenIndex(i + 1));
                 }}
               >
-                <Box>
-                  <Box
+                <View>
+                  <View
                     style={{
                       
                     }}
@@ -103,17 +105,17 @@ const SwipableTaps = () => {
 fontWeight: isActive ? "bold" : "normal"
                   }}
                   >{route.title}</Text>
-                  </Box>
-                </Box>
+                  </View>
+                </View>
               </TouchableOpacity>
             );
           })}
-        </Box>
+        </View>
       </ScrollView>
 
       {/* ======= SCREEN ======= */}
-      <Box flex={1}>{renderScreen()}</Box>
-    </Box>
+      <View>{renderScreen()}</View>
+    </View>
   );
 };
 

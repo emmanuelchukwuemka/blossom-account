@@ -6,6 +6,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { height } from '../../glob/style';
 import { Brand, Filter } from '../../app_modules/gift_registery/ManageMyRegsitry/Brands/brands.interface';
 import { myShoppingList } from '../../app_modules/gift_registery/ManageMyRegsitry/EditRegistryItem';
+import { parse } from 'bloomzonlive/logics/date';
 
 
 export interface addressAutoCompleteDataProps{
@@ -152,7 +153,7 @@ setShoppingUserType:(state,action:PayloadAction<"me" | "guests">)=>{
 state.shoppingUserType=action.payload;
 },
 setMyShoppingList:(state,action:PayloadAction<myShoppingList[]>)=>{
-state.myShoppingList=action.payload;
+state.myShoppingList=parse(action.payload||"[]");
 },
 setMyShoppingSelection:(state,action:PayloadAction<myShoppingList[]>)=>{
   state.myShoppingSelection=action.payload;

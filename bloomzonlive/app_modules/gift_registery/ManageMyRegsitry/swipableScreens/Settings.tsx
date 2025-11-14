@@ -79,7 +79,7 @@ const data:registry={
 
 }
 // console.log("update data is ",data)
-const res=await api.put("/update-registry/"+newDataUpdate?.id,data);
+const res=await api.put("/registry-app/update-registry/"+newDataUpdate?.id,data);
 // console.log(res.data);
 Alert.alert("Operation Success",res.data.message);
 setSaved(true);
@@ -117,7 +117,7 @@ const [isDeleting,setIsDeleting]=useState<boolean>(false);
   };
 
   
-return <><View style={{padding:screenPadding}}>
+return <View style={{flex:1,minHeight:700}}><View style={{padding:screenPadding,flex:1}}>
     <Text style={{fontSize:25,fontWeight:"bold",padding:16}}>Settings </Text>
 <View>
     {currentRegistryData && <Step1 editabledata={newDataUpdate} onEditChange={setNewDataUpdate}/>}
@@ -159,7 +159,7 @@ return <><View style={{padding:screenPadding}}>
   </View>
 </View>
 </Modal>
-</>
+</View>
 }
 
 const styles = StyleSheet.create({

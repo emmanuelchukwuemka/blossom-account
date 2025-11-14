@@ -18,14 +18,15 @@ import { router, useFocusEffect } from 'expo-router'
 
 const GiftCardFunds:React.FC= () => {
   const {currentManageRegistryScreenIndex,currentRegistryData,shoppingUserType}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
-  const giftCardsData=useEndpointData(`/${shoppingUserType != 'me' ? 'GiftCardFunds/'+currentRegistryData?.id:'GiftCardFundsRandom'}/`)
+  const giftCardsData=useEndpointData(`/registry-app/${shoppingUserType != 'me' ? 'GiftCardFunds/'+currentRegistryData?.id:'GiftCardFundsRandom'}/`)
   const [listGiftFunds,setListGiftFunds]=useState<giftCardFundsProps[]>([])
   const getGiftCardFunds=async ()=>{
     try{
       console.log("fired get funds from sever")
-      const myShoppingsRes=await api.get(`/registry/buyforme/${currentRegistryData?.id as string}`)
+      const myShoppingsRes=await api.get(`/registry-app/registry/buyforme/${currentRegistryData?.id as string}`)
+
                    if(myShoppingsRes?.data?.entry?.list){
-    const res=await api.get(`/ProductsOfIds/?ids=${JSON.stringify(parse(myShoppingsRes?.data?.entry?.list).filter((E:any)=>E.type!=="product"))}`)
+    const res=await api.get(`/registry-app/ProductsOfIds/?ids=${JSON.stringify(parse(parse(myShoppingsRes?.data?.entry?.list)).filter((E:any)=>E.type!=="product"))}`)
     if(res.data.results)setListGiftFunds(res.data.results);
                    }
                   }
@@ -69,7 +70,7 @@ if(shoppingUserType!=="me"){
   </>
 }
 
-  return (
+  return (<>
     <View style={{padding:screenPadding}}>
 <Text style={{textAlign:"center",fontWeight:"bold",fontSize:18}}>Bloomzon Gift Card Funds</Text>
 <BR height={10}/>
@@ -114,8 +115,9 @@ Now your friends and family can contribute to a Bloomzon Gift Card Fund!
 {giftCardsData.data.map((data:any,i:number)=>{
 return <GiftCardFundsCard key={i} data={data}/>
 })}
-
     </View>
+<View style={{height:500}}/>
+    </>
   )
 }
 

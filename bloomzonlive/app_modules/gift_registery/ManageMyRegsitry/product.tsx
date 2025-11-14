@@ -20,7 +20,7 @@ const Product:React.FC<props> = ({product}) => {
   const {shoppingUserType,myShoppingList,myShoppingSelection,guestShoppingList,guestShoppingSelection}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
   const shopping=useMemo(()=>{
     if(shoppingUserType==="me"){
-return myShoppingList.filter((e)=>e?.id==product?.id?.toString());
+return (myShoppingList||[]).filter((e)=>e?.id==product?.id?.toString());
     }
     else{
 return guestShoppingList.filter((e)=>e?.id==product?.id?.toString());
@@ -38,7 +38,7 @@ return guestShoppingList.filter((e)=>e?.id==product?.id?.toString());
   // console.log(myShoppingList);
 
   const isMostWanted=useMemo(()=>{
-return myShoppingList.filter((e)=>e.id==product.id)?.[0]?.productOptions?.wanted
+return (myShoppingList||[]).filter((e)=>e.id==product.id)?.[0]?.productOptions?.wanted
   },[myShoppingList]);
 
 
@@ -92,7 +92,7 @@ return myShoppingList.filter((e)=>e.id==product.id)?.[0]?.productOptions?.wanted
         {(isAdded || selected) && <AddReduceNumInProducts defaultNum={Number(shopping?.[0]?.quantity||1)} max={1000} min={0}  onNumChange={(n:number)=>{
           if(shoppingUserType==="me"){
           if(n===0){
-            if(isAdded)dispatch(setMyShoppingList([...myShoppingList.filter((e)=>e?.id!=product?.id?.toString())]))
+            if(isAdded)dispatch(setMyShoppingList([...(myShoppingList||[]).filter((e)=>e?.id!=product?.id?.toString())]))
 const newSelection=[...myShoppingSelection.filter((e)=>e?.id!=product?.id?.toString())];
           if(selected)dispatch(setMyShoppingSelection(newSelection));
           return
@@ -135,7 +135,7 @@ if(selected) dispatch(setGuestShoppingSelection([...shoppings]));
 <TouchableHighlight underlayColor={Colors.lightGray} style={{backgroundColor:isAdded?Colors.gray:Colors.lighterGray,padding:10,borderRadius:10}} onPress={async ()=>{
   if(shoppingUserType==="me"){
 
-   if(!isAdded) dispatch(setMyShoppingList([...myShoppingList,{id:product?.id?.toString(),type:"product",quantity:1}]));
+   if(!isAdded) dispatch(setMyShoppingList([...(myShoppingList||[]),{id:product?.id?.toString(),type:"product",quantity:1}]));
    else {
     if(shopping[0]||selection[0]){
     await AsyncStorage.setItem("EditRegistryItemId",JSON.stringify(shopping[0]||selection[0]))

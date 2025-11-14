@@ -61,7 +61,7 @@ try{
        }
        const shoppingData=parse(data);
       setShoppingitem(shoppingData);
-       const res=await api.post("/SearchProduct",{productId:shoppingData?.id});
+       const res=await api.post("/source-by-region/SearchProduct",{productId:shoppingData?.id});
        const _=res.data.data[0]
        if(_)setProduct(_);
 }
@@ -133,7 +133,7 @@ try{
             }
             return e;
           });
-const res=await api.post("/registry/buyforme/",{
+const res=await api.post("/registry-app/registry/buyforme/",{
     registryId:currentRegistryData?.id, ownerId:user?.id, list:JSON.stringify(data_)
 })
 
@@ -161,7 +161,7 @@ finally{
 
 
   return (
-    <View style={{padding:screenPadding}}>
+    <View style={{padding:screenPadding,backgroundColor:"#fff",flex:1}}>
 {loading ? (
   <View style={[globStyle.flexItem, globStyle.flexBetween]}>
     <View

@@ -28,6 +28,7 @@ import MyButton from '../../../../utils/button';
 import { setBottomSheet } from '../../../../redux/slices/blozomSearchSlice';
 import { Spinner } from 'native-base';
 import { myShoppingList } from '../EditRegistryItem';
+import { getErrorText } from 'bloomzonlive/app_modules/blozomSearch/Hooks/useEndpointData';
 
 const ShowSelectedProducts = () => {
   const { myShoppingSelection,guestShoppingSelection, shoppingUserType,myShoppingList,guestShoppingList } = useSelector(
@@ -42,7 +43,8 @@ const ShowSelectedProducts = () => {
     if (myShoppingList.length === 0) return setLoading(false);
     try {
       setLoading(true);
-      const res = await api.get(`/ProductsOfIds/?ids=${JSON.stringify(myShoppingList)}`);
+      setError("")
+      const res = await api.get(`/registry-app/ProductsOfIds/?ids=${JSON.stringify(myShoppingList)}`);
       if (res.data.results) {
         setProducts(res.data.results);
         res.data.results.forEach((product: Product | WinnersProduct) => {
@@ -50,8 +52,8 @@ const ShowSelectedProducts = () => {
         });
       }
     } catch (err: any) {
-      const er = getErrorMessage(err);
-      if (err !== error) setError(er);
+       const er = getErrorMessage(err);
+      if (err !== error) setError(getErrorText(err)||er);
     } finally {
       setLoading(false);
     }

@@ -48,9 +48,9 @@ const getProducts=async (myShoppingList:myShoppingList[])=>{
     if((shoppingUserType=="me"? myShoppingList:guestShoppingList).length==0)return setLoading(false);
     try{
         setLoading(true)
-const res=await api.get(`/ProductsOfIds/?ids=${JSON.stringify((shoppingUserType=="me"? myShoppingList:guestShoppingList).filter((E)=>E.type==="product"))}`)
+const res=await api.get(`/registry-app/ProductsOfIds/?ids=${JSON.stringify((shoppingUserType=="me"? myShoppingList:guestShoppingList).filter((E)=>E.type==="product"))}`)
 const giftCardsListIds=(shoppingUserType=="me"? myShoppingList:guestShoppingList).filter((E)=>E.type==="giftCard")
-const giftcard_res=await api.get(`/ProductsOfIds/?ids=${JSON.stringify(giftCardsListIds)}`);
+const giftcard_res=await api.get(`/registry-app/ProductsOfIds/?ids=${JSON.stringify(giftCardsListIds)}`);
 
 // console.log(giftcard_res?.data);
 if(giftcard_res?.data?.results){

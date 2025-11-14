@@ -81,10 +81,10 @@ const ContributeToGiftCard = () => {
             try{
             console.log("request sent")
             setLoading(true)
-const res=await api.post("/GiftCardFunds/add-funds",{ giftCardId:giftcardfunds?.id, username, userId:user?.id||0, profilePic:"", amountFunded:amount, registryId:currentRegistryData?.id||"" });
+const res=await api.post("/registry-app/GiftCardFunds/add-funds",{ giftCardId:giftcardfunds?.id, username, userId:user?.id||0, profilePic:"", amountFunded:amount, registryId:currentRegistryData?.id||"" });
 //update funds of gift card to be - of the amount after deduction
 if(res.status<210){
-const res2=await api.put(`/GifCardFunds/update/${giftcardfunds?.id||""}`,{
+const res2=await api.put(`/registry-app/GifCardFunds/update/${giftcardfunds?.id||""}`,{
     ...giftcardfunds,
     amountContributed:(giftcardfunds?.amountContributed||0)+(amount||0)
 });

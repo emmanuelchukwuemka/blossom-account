@@ -61,7 +61,6 @@ console.log('product request body:',body);
         }
     });
     setProducts(response.data.data); // Assuming the API returns data inside `data`
-    console.log(response.data)
   } catch (err: any) {
     console.log(err.response)
     // console.error("Error fetching products:", err);
