@@ -145,6 +145,7 @@ const Step1:React.FC<props>= ({editabledata,onEditChange}) => {
         value: editabledata?.state||collectedData.state,
         type: "state-selector",
         onChange: (text: string) => {
+          console.log({text})
           collectedData.state = text;
           onEditChange?  onEditChange({...collectedData}):setCollectedData({ ...collectedData });
         },

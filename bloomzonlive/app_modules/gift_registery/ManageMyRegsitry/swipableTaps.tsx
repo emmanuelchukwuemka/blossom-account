@@ -1,122 +1,120 @@
-import { Animated, Dimensions, Platform, Pressable, ScrollView, TouchableOpacity } from "react-native";
+import { ScrollView, Text, TouchableOpacity } from "react-native";
 import { memo, useEffect, useMemo, useState } from "react";
-import { Box, useColorModeValue } from "native-base";
+import { Box } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
-import { current } from "@reduxjs/toolkit";
 import { height, width } from "../../../glob/style";
 import Home from "./swipableScreens/home";
 import AddGift from "./swipableScreens/addGifts";
 import GiftCardFunds from "./swipableScreens/giftCardFunds";
 import ThankYouMessage from "./swipableScreens/thankYouMessage";
-import { blozomRegistryState, setCurrentManageRegistryScreenIndex } from "../../../redux/slices/giftRegistrySlice";
-import { Colors } from "../../../constants/Colors";
 import AddedGifts from "./swipableScreens/addedGifts";
 import Settings from "./swipableScreens/Settings";
-import TabView, { SceneMap } from "libs/TabView";
 
+import {
+  blozomRegistryState,
+  setCurrentManageRegistryScreenIndex,
+} from "../../../redux/slices/giftRegistrySlice";
+import { Colors } from "../../../constants/Colors";
 
-const initialLayout = {
-  width: width,
-  height:height
-};
-const renderScene = SceneMap({
-  home:Home,
-  addGifts:AddGift,
-  giftCardFunds:GiftCardFunds,
-  thankYouMessage:ThankYouMessage,
-  added:AddedGifts,
-  settings:Settings
-});
-interface props{
-    // setCurrentProp:(prop:number)=>void
-}
-const  SwipableTaps:React.FC<props>=({})=> {
- 
-    const [index, setIndex] = useState(0);
-    const {currentManageRegistryScreenIndex,myShoppingList}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry) 
-   
+const SwipableTaps = () => {
+  const dispatch = useDispatch();
 
-    // home:Home,
-    // addGifts:AddGift,
-    // giftCardFunds:GiftCardFunds,
-    // thankYouMessage:ThankYouMessage
-    const routes = useMemo(()=>([{
-      key: 'home',
-      title: 'Home'
-    }, {
-      key: 'addGifts',
-      title: "Add Gifts"
-    },
-    {
-        key: 'giftCardFunds',
-        title: "Gift Cards Funds"
-      },
-      {
-        key: 'thankYouMessage',
-        title: "Thank You Message"
-      },
-      {
-        key: 'added',
-        title: `Added (${myShoppingList.length})`
-      },
-      {
-        key: 'settings',
-        title: `Settings`
-      }
-])
-  ,[index,myShoppingList])
+  const { currentManageRegistryScreenIndex, myShoppingList } = useSelector(
+    (root: { blozomRegistry: blozomRegistryState }) => root.blozomRegistry
+  );
 
+  const [index, setIndex] = useState(0);
 
-  const dispatch=useDispatch()
-  useEffect(()=>{
- setIndex(currentManageRegistryScreenIndex-1||0);
-  },[currentManageRegistryScreenIndex])
+  useEffect(() => {
+    setIndex(currentManageRegistryScreenIndex - 1 || 0);
+  }, [currentManageRegistryScreenIndex]);
 
+  const routes = useMemo(
+    () => [
+      { key: "home", title: "Home" },
+      { key: "addGifts", title: "Add Gifts" },
+      { key: "giftCardFunds", title: "Gift Cards Funds" },
+      { key: "thankYouMessage", title: "Thank You Message" },
+      { key: "added", title: `Added (${myShoppingList.length})` },
+      { key: "settings", title: "Settings" },
+    ],
+    [myShoppingList]
+  );
 
-  const renderTabBar = (props:any) => {
-    // console.log(props.navigationState.routes);
-    const inputRange = props.navigationState.routes.map((x:any, i:number) => i);
-    return <ScrollView horizontal style={{height:50,maxHeight:50}}><Box flexDirection="row" style={{gap:4,borderBottomColor:Colors.lightGray,borderBottomWidth:2,maxHeight:50}} justifyContent={"center"} key={Date.now().toString()}>
-        {props.navigationState.routes.map((route:any, i:number) => {
-        const opacity = props.position.interpolate({
-          inputRange,
-          outputRange: inputRange.map((inputIndex:any) => inputIndex === i ? 1 : 0.5)
-        });
-        const color = index === i ? Colors.yellow :Colors.lightGray;
-
-        return <TouchableOpacity key={i+""+Date.now()} style={{borderRadius:2,borderBottomWidth:2,borderBottomColor:color,padding:10,transform:[{translateY:2}]}} onPress={() => {
-        if(Platform.OS==="ios"){
-dispatch(setCurrentManageRegistryScreenIndex(i+1))
-
-        } 
-        else{
-          dispatch(setCurrentManageRegistryScreenIndex(i+1))
-        }
-
-          }}>
-                <Animated.Text style={{
-              color:index === i ? color:Colors.gray,
-              fontWeight:i===index ? "bold":undefined,
-              textAlign:"right",
-            }}>{route.title}</Animated.Text>
-              </TouchableOpacity>
-      })}
-      </Box>
-      </ScrollView>
+  // ✔ Render Screen By Index
+  const renderScreen = () => {
+    switch (routes[index].key) {
+      case "home":
+        return <Home />;
+      case "addGifts":
+        return <AddGift />;
+      case "giftCardFunds":
+        return <GiftCardFunds />;
+      case "thankYouMessage":
+        return <ThankYouMessage />;
+      case "added":
+        return <AddedGifts />;
+      case "settings":
+        return <Settings />;
+      default:
+        return null;
+    }
   };
-  return <TabView swipeEnabled={Platform.OS!=='ios'}  navigationState={{
-    index,
-    routes
-  }} renderScene={renderScene} renderTabBar={renderTabBar} onIndexChange={(index:number)=>{
-    if(Platform.OS==='ios'){
-      dispatch(setCurrentManageRegistryScreenIndex(index+1))
-   
-    }
-    else{
-    dispatch(setCurrentManageRegistryScreenIndex(index+1))
-    }
-  }} initialLayout={initialLayout} style={{
-  }} />
-}
 
-export default memo(SwipableTaps)
+  return (
+    <Box flex={1}>
+      {/* ======= TAB BAR ======= */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <Box
+          flexDirection="row"
+          style={{
+            gap: 4,
+            borderBottomColor: Colors.lightGray,
+            borderBottomWidth: 2,
+            height: 50,
+          }}
+        >
+          {routes.map((route, i) => {
+            const isActive = i === index;
+
+            return (
+              <TouchableOpacity
+                key={i}
+                style={{
+                  paddingVertical: 10,
+                  paddingHorizontal: 12,
+                  borderBottomWidth: 2,
+                  borderBottomColor: isActive ? Colors.yellow : Colors.lightGray,
+                }}
+                onPress={() => {
+                  setIndex(i);
+                  dispatch(setCurrentManageRegistryScreenIndex(i + 1));
+                }}
+              >
+                <Box>
+                  <Box
+                    style={{
+                      
+                    }}
+                  >
+                  <Text 
+                  style={{
+                      color: isActive ? Colors.yellow : Colors.gray,
+fontWeight: isActive ? "bold" : "normal"
+                  }}
+                  >{route.title}</Text>
+                  </Box>
+                </Box>
+              </TouchableOpacity>
+            );
+          })}
+        </Box>
+      </ScrollView>
+
+      {/* ======= SCREEN ======= */}
+      <Box flex={1}>{renderScreen()}</Box>
+    </Box>
+  );
+};
+
+export default memo(SwipableTaps);

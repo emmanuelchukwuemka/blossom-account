@@ -24,7 +24,7 @@ const RegistryMenu = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const animatedHeight = useRef(new Animated.Value(0)).current; // Initial height
   const animatedOpacity = useRef(new Animated.Value(0)).current; // Initial opacity
-  const {loading,data,error,fetchData}=useEndpointData(`/registry/?userId=${user?.id||null}`)
+  const {loading,data,error,fetchData}=useEndpointData(`/registry-app/registry/?userId=${user?.id||null}`)
   const menuItems = [
     "Wedding Registry",
     "Move Vantexin Gift",

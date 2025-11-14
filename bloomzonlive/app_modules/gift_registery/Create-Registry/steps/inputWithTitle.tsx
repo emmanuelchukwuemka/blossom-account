@@ -59,12 +59,13 @@ onTextChange(datePickerDefault);
   },[datePickerDefault])
 
   useEffect(()=>{
-    if(selectionType=='state'){
+        //  console.log({addressAutoCompleteData},selectionType)
+    if(selectionType=='state' && addressAutoCompleteData){
         // console.log("state changes:",addressAutoCompleteData.state);
         onTextChange(addressAutoCompleteData.state as string)
     }
     
-      },[addressAutoCompleteData]);
+      },[addressAutoCompleteData,selectionType]);
 
 
       useEffect(()=>{
@@ -83,9 +84,8 @@ if(!bottomSheet && selectionType=="state"){
     {type=='text' || type=='textarea' || type=="number" ?  <TextInput numberOfLines={type=='textarea'? 4:undefined} multiline={type=='textarea'} value={txt} keyboardType={type==="number"?'number-pad':undefined}  placeholder={placeholder} onChangeText={(text:string)=>{
         setTxt(text);
         fireAfterStop(()=>{
-
-onTextChange(text);
-        },3000)
+           onTextChange(text);
+        },1000)
     }} style={[globStyle.input,error?{
         borderColor:Colors.red,
     
@@ -108,12 +108,13 @@ onTextChange(text);
     </TouchableOpacity>: type=='state-selector'? 
 
 <TouchableOpacity onPress={()=>{
+        setSelectionType(()=>"state")
         
  dispatch(setBottomSheetComponent('auto-complete-address'))
     dispatch(setBottomSheet(true));
-    setTimeout(() => {
-        setSelectionType("state")
-    }, 0);
+ setTimeout(()=>{
+
+ },2000)
 
 
     }} style={[globStyle.input,globStyle.flexItem,globStyle.flexBetween,{

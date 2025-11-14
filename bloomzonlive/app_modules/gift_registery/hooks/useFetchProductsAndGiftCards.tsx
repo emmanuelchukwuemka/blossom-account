@@ -29,8 +29,8 @@ const useFetchProductsAndGiftCards = (myShoppingList: myShoppingList[]): UseFetc
         setLoading(true)
       const productIds = list.filter((item) => item.type === "product")
       const giftCardIds = list.filter((item) => item.type === "giftCard")
-      const products_res = await api.get(`/ProductsOfIds/?ids=${JSON.stringify(productIds)}`) 
-    const  giftcard_res = await api.get(`/ProductsOfIds/?ids=${JSON.stringify(giftCardIds)}`) 
+      const products_res = await api.get(`/registry/ProductsOfIds/?ids=${JSON.stringify(productIds)}`) 
+    const  giftcard_res = await api.get(`/registry/ProductsOfIds/?ids=${JSON.stringify(giftCardIds)}`) 
     
     const products=products_res.data.results
     const giftCards=giftcard_res.data.results

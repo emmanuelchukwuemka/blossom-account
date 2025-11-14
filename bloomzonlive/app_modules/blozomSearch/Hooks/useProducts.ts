@@ -55,13 +55,15 @@ const body={
   preferenceIndustry
 }
 console.log('product request body:',body);
-    const response = await api.post("/api/source-by-region/SearchProduct", body,{ 
+    const response = await api.post("/source-by-region/SearchProduct", body,{ 
         headers:{
         'x-access-token':await AsyncStorage.getItem('token')|| token
         }
     });
     setProducts(response.data.data); // Assuming the API returns data inside `data`
+    console.log(response.data)
   } catch (err: any) {
+    console.log(err.response)
     // console.error("Error fetching products:", err);
     setError("Failed to fetch products. Please try again.");
   } finally {

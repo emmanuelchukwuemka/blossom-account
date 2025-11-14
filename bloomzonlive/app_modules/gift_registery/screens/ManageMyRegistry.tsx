@@ -40,14 +40,14 @@ dispatch(setGuestShoppingList([...parse(guestShoppingListHistory||"[]")]))
 
             const registryId=await AsyncStorage.getItem("currentRegistryId");
             // console.log({registryId});
-       const res=await api.get("/registry/"+registryId)
+       const res=await api.get("/registry-app/registry/"+registryId)
        if(res?.data?.data?.[0]){
           dispatch(setCurrentRegistryData(parseJSONStringValues(res?.data?.data?.[0] as registry)));
        }
 
 
 // if(shoppingUserType=="me"){
-       const myShoppingsRes=await api.get(`/registry/buyforme/${registryId}`)
+       const myShoppingsRes=await api.get(`/registry-app/registry/buyforme/${registryId}`)
     //    console.log('parsing',myShoppingsRes.data.entry.list);
 const newGiftList= await AsyncStorage.getItem("CreatedGiftCardFunds")
        if(myShoppingsRes?.data?.entry?.list){
@@ -73,7 +73,8 @@ dispatch(setMyShoppingList([]))
 
         }
         catch(err:any){
-Alert.alert("Error:",err.message)
+// Alert.alert("Error:",err.message)
+// console.log(err.response);
         }
         finally{
             setLoading(false)
@@ -95,7 +96,7 @@ useFocusEffect(useCallback(()=>{
 },[]))
 
 
-if(loading && currentRegistryData)return <View style={[{flex:1},globStyle.flexItem,globStyle.flexCenter]}>
+if(loading && currentRegistryData)return <View style={[{flex:1,backgroundColor:Colors.white},globStyle.flexItem,globStyle.flexCenter]}>
 <Spinner size={40}/>
 </View>
   return (<>
@@ -148,8 +149,7 @@ finally{
 
     
 
-{Platform.OS!=="ios" ?<View style={{height:swipableTapHeight||height}}>{shoppingUserType==="me" ?  <SwipableTaps/>:<SwipableTapsGuestUser/>}</View>
-:shoppingUserType==="me" ?<SwipableTabsIos/>:<SwipableTabsGuestUserIos/>}
+<View style={{height:swipableTapHeight||height}}>{shoppingUserType==="me" ?  <SwipableTaps/>:<SwipableTapsGuestUser/>}</View>
 
 
 <BR height={100}/>

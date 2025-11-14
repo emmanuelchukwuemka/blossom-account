@@ -14,6 +14,9 @@ import { setAppScrollState,setRefreshHome} from "../../Redux/Stores/appSettings"
 import AddToCartModal from '../../Home/Products/addToCartModal';
 import AddressModal from '../../components/Address/AddressModal';
 import HomeBox from 'bloomzonlive/app_modules/bloomzontalent/homeBox';
+import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors';
+import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault';
+import useNavHeight from 'bloomzonlive/hooks/useNavHeight';
 
 const Home = () => {
     const dispatch = useDispatch();
@@ -51,11 +54,13 @@ const Home = () => {
 
      
 
-
+const h=useNavHeight();
 
   return (
     <View style={styles.container}>
-     <Header />
+    <View style={{ backgroundColor: GENERAL, padding: 10,paddingTop:h }}>
+         <SearchInputDefault />
+       </View>
     <ScrollView
       onScroll={handleScroll}
       scrollEventThrottle={16}

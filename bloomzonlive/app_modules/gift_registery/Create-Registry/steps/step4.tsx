@@ -26,12 +26,9 @@ const [loading,setLoading]=useState<boolean>(false);
 const {user,fetchUser}=useUser();
 
 
-useFocusEffect(useCallback(()=>{
-  console.log("call me",fetchUser)
-},[]))
 
   const submit=useCallback(async ()=>{
-     
+     console.log("creating registry...")
 if(loading)return console.log({loading})
 setLoading(true);
 try{
@@ -51,6 +48,7 @@ await AsyncStorage.setItem("currentRegistryId",response.data.id.toString());
 // navigation.navigate("ManageMyRegistry" as never);
 router.push("/registry-screens/manage-my-registry" as never)
 dispatch(setCurrentStepIndex(1))
+
 }
 catch(err:any){
   toast.show({
@@ -115,6 +113,7 @@ if(errors.filter((e)=>e!=="").length==0){
   submit();
 }
 else{
+  console.log(data);
 errors.forEach((e:string)=>{//show all errors in toast go
   toast.show({title:"Error",description:e})
 })
