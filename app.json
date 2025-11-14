@@ -9,31 +9,29 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-     "image": "./assets/bloomzonlogo.png",
+      "image": "./assets/bloomzonlogo.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.badareokiemute.bloomzoneiouplc2023",
       "buildNumber": "3.5.7",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-    }
-  },
+      }
+    },
     "android": {
       "icon": "./assets/bloomzonlogo.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/bloomzonlogo.png",
         "backgroundColor": "#ffffff"
-        
       },
       "edgeToEdgeEnabled": true,
       "package": "com.badareokiemute.bloomzoniouplc2023",
       "versionCode": 357,
       "permissions": [
         "android.permission.RECORD_AUDIO",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
     "web": {
@@ -42,21 +40,23 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-secure-store",
+      "react-native-video",
+      "expo-audio",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true
     },
-        "extra": {
-      "eas": {
-        "projectId": "e38f6a40-6c31-49d0-811c-b6a8dbd3c00c"
-      }
-    },
     "runtimeVersion": {
       "policy": "appVersion"
     },
-    "updates": {
-      "url": "https://u.expo.dev/e38f6a40-6c31-49d0-811c-b6a8dbd3c00c"
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5e1b39da-f7b8-45d1-bfbc-221ca2a867c9"
+      }
     }
   }
 }
