@@ -463,7 +463,7 @@ const Payment = () => {
       } catch (error: any) {
         console.error("Phone validation error:", error.message || error);
       } finally {
-        dispatch(setLoading(["createTxn", true]));
+        dispatch(setLoading(["createTxn", false]));
       }
     };
 
