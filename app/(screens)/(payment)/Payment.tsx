@@ -319,7 +319,6 @@ const Payment = () => {
       }
       dispatch(setLoading(["createTxn", true]));
       try {
-        // Submit PIN for validation
         const result = await PaymentService.validatePin({
           stage: "submit_pin",
           reference: stage.reference,
@@ -447,7 +446,6 @@ const Payment = () => {
       dispatch(setLoading(["createTxn", true]));
 
       try {
-        // Submit phone for validation
         const result = await PaymentService.validatePhone({
           stage: "submit_phone",
           reference: stage.reference,
@@ -511,7 +509,6 @@ const Payment = () => {
           status: "waiting",
         }));
 
-        console.log("Opening payment gateway:", stage?.url);
         const canOpen = await Linking.canOpenURL(stage?.url);
 
         if (!canOpen) {
@@ -533,7 +530,16 @@ const Payment = () => {
 
     return (
       <>
-        <View style={[styles.inputWrapper, { alignSelf: "center" }]}>
+        <View
+          style={[
+            styles.inputWrapper,
+            {
+              alignSelf: "center",
+              justifyContent: "center",
+              alignItems: "center",
+            },
+          ]}
+        >
           <View style={{ marginVertical: 10, alignItems: "center" }}>
             <FontAwesome name={"bank"} size={50} color={"#adb5bd"} />
           </View>
@@ -661,7 +667,7 @@ const styles = StyleSheet.create({
   },
   inputWrapper: {
     margin: 5,
-    alignItems: "center",
+    //alignItems: "center",
   },
   label: {
     fontSize: 14,
