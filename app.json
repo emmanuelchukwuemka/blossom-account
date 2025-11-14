@@ -18,7 +18,10 @@
       "buildNumber": "3.5.7",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "config": {
+        "googleMapsApiKey":  "AIzaSyAMK0gm6FqImxY1oLDQ72UcTuZzybFl7Lw"
+        }
     },
     "android": {
       "icon": "./assets/bloomzonlogo.png",
