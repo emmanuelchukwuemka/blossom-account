@@ -1,0 +1,59 @@
+import React from 'react';
+import { Stack, usePathname } from 'expo-router';
+import { View, StyleSheet, StatusBar } from 'react-native';
+import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault';
+import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors';
+import useNavHeight from 'bloomzonlive/hooks/useNavHeight';
+
+export default function RootLayout() {
+  const h = useNavHeight();
+  const pathname = usePathname(); // 👈 current route path
+
+  // 🧠 Define screens to exclude from layout
+  const excludedScreens = [
+    '/talent-catch-screens/snap-product',
+    '/talent-catch-screens/scan-bar-code',
+   
+  ];
+
+  if (excludedScreens.includes(pathname)) {
+    return (
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: '#ffffff' },
+        }}
+      />
+    );
+  }
+
+  // ✅ Default layout for all other screens
+  return (
+    <>
+      <View style={{ height: h }} />
+      <View style={{ backgroundColor: GENERAL, padding: 10 }}>
+        <SearchInputDefault />
+      </View>
+
+      <View style={styles.container}>
+        <StatusBar barStyle="dark-content" backgroundColor={GENERAL} />
+
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            headerStyle: { backgroundColor: '#1e1e1e' },
+            headerTintColor: '#fff',
+            contentStyle: { backgroundColor: '#121212' },
+          }}
+        />
+      </View>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#ffffffff',
+  },
+});

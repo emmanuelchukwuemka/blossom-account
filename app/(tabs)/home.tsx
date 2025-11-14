@@ -13,6 +13,7 @@ import { useDispatch } from 'react-redux';
 import { setAppScrollState,setRefreshHome} from "../../Redux/Stores/appSettings";
 import AddToCartModal from '../../Home/Products/addToCartModal';
 import AddressModal from '../../components/Address/AddressModal';
+import HomeBox from 'bloomzonlive/app_modules/bloomzontalent/homeBox';
 
 const Home = () => {
     const dispatch = useDispatch();
@@ -71,6 +72,7 @@ const Home = () => {
       <HomeScrollHeader />
       <AddressBarDisplay />
       <Category />
+      <HomeBox/>
       <Explore />
       <MoreLikeModal />
       <AddToCartModal />

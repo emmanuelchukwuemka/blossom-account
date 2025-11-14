@@ -2,7 +2,6 @@ import React from 'react'
 import  {Text,View,StyleSheet,Image,Dimensions,Platform,Pressable} from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { W,M } from '../../../../components/Styles/style';
-import { useNavigation } from "@react-navigation/native";
 import image from './GetStarted.png'
 import Button from '../../components/Button/Button'
 
@@ -11,7 +10,6 @@ const windowHeight = Dimensions.get('window').height;
 
 
 const GetStarted = () =>{
-    const navigation = useNavigation();
 
     return(
         <View style={styles.container}>

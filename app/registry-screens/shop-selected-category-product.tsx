@@ -1,0 +1,3 @@
+import ShopSelectedCategriesProduct from "bloomzonlive/app_modules/gift_registery/screens/ShopSelectedCategriesProduct";
+
+export default ShopSelectedCategriesProduct

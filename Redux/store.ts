@@ -10,7 +10,11 @@ import productStore from './Stores/productStore'
 
 import { combineReducers } from 'redux'
 import persistReducer from 'redux-persist/es/persistReducer'
+import BloomzonTVReducer from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice'
 
+import blozomSearchSlice from 'bloomzonlive/redux/slices/blozomSearchSlice'
+import blozomTalentSlice from 'bloomzonlive/redux/slices/bloomzonTalentSlice';
+import blozomRegistrySlice from "bloomzonlive/redux/slices/giftRegistrySlice";
 
 const persistConfig = {
   key:"root",
@@ -25,7 +29,10 @@ const rootReducer = combineReducers({
   addressStore:addressReducer,
   chatState:chatSettings,
   product:productStore,
-
+ bloomzontv: BloomzonTVReducer,
+  blozomSearch:blozomSearchSlice, // Add reducers here
+    bloomzonTalent:blozomTalentSlice, // Add reducers here
+    blozomRegistry:blozomRegistrySlice
 })
 
 const persistedReducer = persistReducer(persistConfig,rootReducer)

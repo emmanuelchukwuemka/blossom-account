@@ -1,0 +1,19 @@
+export interface VoiceCall{
+    id:number,
+    uid:string,
+    channelName:string,
+    token?:string,
+    callerName:string,
+    callerProfilePicture:string,
+    callerId:string,
+    receiverName:string,
+    receiverProfilePicture:string,
+    receiverId:string
+    createdAt:string,
+    updatedAt:string,
+    callStartedAt:string,
+    callFinishedAt:string,
+    callTotalTimeInSecs:number,
+    declined:boolean,
+    callDeclinedAt?:string,
+}

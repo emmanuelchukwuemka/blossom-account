@@ -142,14 +142,14 @@ const AccountMenu = () =>
         <TouchableOpacity
              style = {style.button}
              //onPress = {() => navigation.navigate("CurrencyDropDown")}
-             onPress = {() => navigation.navigate("/coming-soon")}
+             onPress = {() => navigation.navigate("/product-details/auto-buy")}
           >
              <FontAwesome5 name="laptop-house" size={24} color="red" />
              <Text style = {style.buttonText}>Auto-Buy List</Text>
           </TouchableOpacity>
           <TouchableOpacity
              style = {style.button}
-           onPress = {() => navigation.navigate("/coming-soon")}
+           onPress = {() => navigation.navigate("/talent-catch-screens")}
           >
             <MaterialIcons name="card-giftcard" size={24} color="orange" />
             <Text style = {style.buttonText}>Gift Setup</Text>

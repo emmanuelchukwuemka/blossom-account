@@ -3,7 +3,6 @@ import  {Text,View,StyleSheet,Dimensions,Platform,Pressable,TouchableOpacity} fr
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { M } from '../../../../components/Styles/style';
 import Button from '../../components/Button/Button';
-import { useNavigation } from "@react-navigation/native";
 import Svg, { Path,Ellipse,G} from "react-native-svg"
 import {useDispatch } from 'react-redux';
 import { updateBuy,updateRent,updateSell } from '../../../../Redux/Stores/appSettings';
@@ -13,7 +12,6 @@ const windowHeight = Dimensions.get('window').height;
 
 
 const Page1 =()=>{
-    const navigation = useNavigation();
     const [buy,setBuy] = useState(false)
     const [sell,setSell] = useState(false)
     const [rent,setRent] = useState(false)

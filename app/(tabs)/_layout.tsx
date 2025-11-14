@@ -32,6 +32,19 @@ export default function TabLayout() {
             ),
           }}
         />
+
+          <Tabs.Screen
+          name="trueview"
+          
+          options={{
+            title: 'TrueView', 
+            tabBarIcon: ({ color }) => (
+               <AntDesign name="eyeo" size={iconSize} color={color} />
+            ),
+          }}
+        />
+
+
           <Tabs.Screen
       name="messages"
     

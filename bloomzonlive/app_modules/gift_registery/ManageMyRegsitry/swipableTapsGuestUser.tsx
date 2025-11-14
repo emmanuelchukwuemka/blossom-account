@@ -1,0 +1,109 @@
+import { Animated, Dimensions, Platform, Pressable, ScrollView, TouchableOpacity } from "react-native";
+import { SceneMap, TabView } from "react-native-tab-view";
+import { memo, useEffect, useMemo, useState } from "react";
+import { Box, useColorModeValue } from "native-base";
+import { useDispatch, useSelector } from "react-redux";
+import { current } from "@reduxjs/toolkit";
+import { height, width } from "../../../glob/style";
+import Home from "./swipableScreens/home";
+import AddGift from "./swipableScreens/addGifts";
+import GiftCardFunds from "./swipableScreens/giftCardFunds";
+import ThankYouMessage from "./swipableScreens/thankYouMessage";
+import { blozomRegistryState, setCurrentManageRegistryScreenIndex } from "../../../redux/slices/giftRegistrySlice";
+import { Colors } from "../../../constants/Colors";
+import AddedGifts from "./swipableScreens/addedGifts";
+
+
+const initialLayout = {
+  width: width,
+  height:height
+};
+const renderScene = SceneMap({
+  home:Home,
+  addGifts:AddGift,
+  giftCardFunds:GiftCardFunds,
+  thankYouMessage:ThankYouMessage,
+  added:AddedGifts
+});
+interface props{
+    // setCurrentProp:(prop:number)=>void
+}
+const  SwipableTapsGuestUser:React.FC<props>=({})=> {
+ 
+    const [index, setIndex] = useState(0);
+    const {currentManageRegistryScreenIndex,myShoppingList}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry) 
+   
+
+    // home:Home,
+    // addGifts:AddGift,
+    // giftCardFunds:GiftCardFunds,
+    // thankYouMessage:ThankYouMessage
+    const routes = useMemo(()=>([
+        { key: "addGifts", title: "Gifts"  },
+        { key: "giftCardFunds", title: "Gift Card Funds" },
+        { key: "added", title: `Your Shoppings` }
+])
+  ,[index,myShoppingList])
+
+
+  const dispatch=useDispatch()
+  useEffect(()=>{
+ setIndex(currentManageRegistryScreenIndex-1||0);
+  },[currentManageRegistryScreenIndex])
+
+
+  const renderTabBar = (props:any) => {
+    // console.log(props.navigationState.routes);
+    const inputRange = props.navigationState.routes.map((x:any, i:number) => i);
+    return <ScrollView horizontal style={{height:50,maxHeight:50}}><Box flexDirection="row" style={{gap:4,borderBottomColor:Colors.lightGray,borderBottomWidth:2,maxHeight:50}} justifyContent={"center"} key={Date.now().toString()}>
+        {props.navigationState.routes.map((route:any, i:number) => {
+        const opacity = props.position.interpolate({
+          inputRange,
+          outputRange: inputRange.map((inputIndex:any) => inputIndex === i ? 1 : 0.5)
+        });
+        const color = index === i ? Colors.yellow :Colors.lightGray;
+        // const borderColor = index === i ? Colors.color2 :Colors.lighterGray;
+        // console.log(route)
+        return <TouchableOpacity key={i+""+Date.now()} style={{borderRadius:2,borderBottomWidth:2,borderBottomColor:color,padding:10,transform:[{translateY:2}]}} onPress={() => {
+          // console.log(i);
+        if(Platform.OS==="ios"){
+// setIndex(i);
+dispatch(setCurrentManageRegistryScreenIndex(i+1))
+
+        } 
+        else{
+          // setIndex(i);
+          dispatch(setCurrentManageRegistryScreenIndex(i+1))
+        }
+
+          }}>
+                <Animated.Text style={{
+              color:index === i ? color:Colors.gray,
+              fontWeight:i===index ? "bold":undefined,
+              textAlign:"right",
+            }}>{route.title}</Animated.Text>
+              </TouchableOpacity>
+      })}
+      </Box>
+      </ScrollView>
+  };
+  return <TabView swipeEnabled={Platform.OS!=='ios'} overScrollMode={'never'} navigationState={{
+    index,
+    routes
+  }} renderScene={renderScene} renderTabBar={renderTabBar} onIndexChange={(index:number)=>{
+    if(Platform.OS==='ios'){
+      dispatch(setCurrentManageRegistryScreenIndex(index+1))
+      // setTimeout(()=>{
+      //   setIndex(index);
+      // },800)
+    }
+    else{
+    // setIndex(index);
+    dispatch(setCurrentManageRegistryScreenIndex(index+1))
+    }
+  }} initialLayout={initialLayout} style={{
+    // marginTop: StatusBar.currentHeight
+  }} />
+}
+
+export default memo(SwipableTapsGuestUser)

@@ -1,0 +1,3 @@
+import SharedProductsFromBrands from "bloomzonlive/app_modules/gift_registery/ManageMyRegsitry/Brands/screens/SharedProductsFromBrands";
+
+export default SharedProductsFromBrands

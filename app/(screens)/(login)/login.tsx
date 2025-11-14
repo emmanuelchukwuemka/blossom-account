@@ -11,6 +11,8 @@ import { useNavigation, useRouter } from "expo-router";
 import Validation from 'util/login/validation';
 import Space from 'components/Space';
 import LoginService from 'services/login/login';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { mapUserDataToBloomzonLiveUser } from 'bloomzonlive/hooks/useUser';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
@@ -89,6 +91,17 @@ const Login = () =>{
     setLoading(false)
     console.log(state.data)
     const {id, email, first_name, last_name, phone, picture, city_id} = state.data as any
+
+//transform user and save for bloomzonlive uses
+const user = mapUserDataToBloomzonLiveUser(state.data);
+AsyncStorage.setItem('user', JSON.stringify(user)).then(()=>{
+  console.log("user successfully saved for future", user);
+})
+AsyncStorage.setItem("token", state.data.accessToken).then(()=>{
+  console.log("token saved ....")
+})
+
+
      dispatch(setIsLoggedIn(true))
      dispatch(SetEmail(email))
      dispatch(setFirstName(first_name))
