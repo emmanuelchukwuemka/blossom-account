@@ -1,6 +1,6 @@
-import { useNavigation } from "@react-navigation/native";
 import {View ,Text,StyleSheet,Image,TouchableOpacity ,Platform,Dimensions} from "react-native"
 import { iOSFont,AndroidFont } from "../../assets/fonts/Fonts";
+import { router } from "expo-router";
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
@@ -9,14 +9,17 @@ const windowHeight = Dimensions.get('window').height;
 type CardProps = {
   id: string | number;
   title: string;
+  item:any,
   image: any; // You can replace 'any' with the correct type for your image source if known
 };
 
-const Card = ({ id, title, image }: CardProps) => {
-  const navigation = useNavigation();
+const Card = ({ id, title, image,item }: CardProps) => {
   return (
     <TouchableOpacity
-      //onPress={() => navigation.navigate("KeepShoping", { id: id, placeholder: title })}
+      onPress={() =>{
+        // console.log(title);
+        if(item?.path)router.push(item.path)
+      }}
       style={{ borderRadius: 2 }}
     >
       <View style={styles.card}>
