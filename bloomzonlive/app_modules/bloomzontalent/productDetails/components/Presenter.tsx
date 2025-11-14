@@ -5,7 +5,6 @@ import globStyle, { height } from '../../../../glob/style'
 import { Colors } from '../../../../constants/Colors'
 import VideoPlayer_InPressenter from './presenter-sub-component/videoPlayer'
 import Presenter_Buttons from './presenter-sub-component/Presenter_Buttons'
-// import PagerView from 'react-native-pager-view'
 import Photos from './presenter-sub-component/Photos'
 import Reviews from './presenter-sub-component/Reviews'
 import HightLight from './presenter-sub-component/HightLight'
@@ -13,6 +12,7 @@ import Gallery from './presenter-sub-component/Gallery'
 import { bloomzon_seller_store } from '../interface'
 import { random } from '../../../../logics/date'
 import ImageGalaryDisplay from './imageGaleryDisplay'
+import PagerView from 'libs/PagerView'
 
 interface props{
   store:bloomzon_seller_store
@@ -41,12 +41,12 @@ const Presenter:React.FC<props> = ({store}) => {
 
             }}
         ]
-          // const pagerViewRef = useRef<PagerView>(null);
+          const pagerViewRef = useRef<any  | typeof PagerView>(null);
         
     const [activeIndex,setActive]=useState<number>(0)
-    // useEffect(()=>{
-    //     pagerViewRef.current?.setPage(activeIndex);
-    // },[activeIndex]);
+    useEffect(()=>{
+        pagerViewRef.current?.setPage(activeIndex);
+    },[activeIndex]);
 
     const handlePageChange = (event: { nativeEvent: { position: number } }) => {
         setActive(event.nativeEvent.position);
@@ -85,11 +85,11 @@ const Presenter:React.FC<props> = ({store}) => {
      />}
     <View style={styles.presenter}>
 
-  {/* <PagerView onPageSelected={handlePageChange} ref={pagerViewRef} style={{ width: '100%', height: 300,backgroundColor:Colors.black }} initialPage={0}>
+  <PagerView onPageSelected={handlePageChange} ref={pagerViewRef} style={{ width: '100%', height: 300,backgroundColor:Colors.black }} initialPage={0}>
         {componentsOrderByIndex.map((item:any, i:number) => (
         item
         ))}
-      </PagerView>  */}
+      </PagerView> 
 
 <View style={[globStyle.flexCenter,globStyle.flexItem]}>
 <Presenter_Buttons activeIndex={activeIndex} setActive={setActive} buttons={buttons}/>

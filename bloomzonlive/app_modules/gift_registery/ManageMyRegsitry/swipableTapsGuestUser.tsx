@@ -1,5 +1,4 @@
 import { Animated, Dimensions, Platform, Pressable, ScrollView, TouchableOpacity } from "react-native";
-import { SceneMap, TabView } from "react-native-tab-view";
 import { memo, useEffect, useMemo, useState } from "react";
 import { Box, useColorModeValue } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,6 +11,7 @@ import ThankYouMessage from "./swipableScreens/thankYouMessage";
 import { blozomRegistryState, setCurrentManageRegistryScreenIndex } from "../../../redux/slices/giftRegistrySlice";
 import { Colors } from "../../../constants/Colors";
 import AddedGifts from "./swipableScreens/addedGifts";
+import TabView, { SceneMap } from "libs/TabView";
 
 
 const initialLayout = {
@@ -87,7 +87,7 @@ dispatch(setCurrentManageRegistryScreenIndex(i+1))
       </Box>
       </ScrollView>
   };
-  return <TabView swipeEnabled={Platform.OS!=='ios'} overScrollMode={'never'} navigationState={{
+  return <TabView swipeEnabled={Platform.OS!=='ios'} navigationState={{
     index,
     routes
   }} renderScene={renderScene} renderTabBar={renderTabBar} onIndexChange={(index:number)=>{

@@ -1,5 +1,4 @@
 import { Animated, Dimensions, Pressable, TouchableOpacity } from "react-native";
-import { SceneMap, TabView } from "react-native-tab-view";
 import { ComponentType, memo, useEffect, useMemo, useState } from "react";
 import { Box, useColorModeValue } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,6 +10,7 @@ import Step4 from "./step4";
 import { Colors } from "../../../../constants/Colors";
 import { blozomRegistryState, setCurrentStepIndex } from "../../../../redux/slices/giftRegistrySlice";
 import { current } from "@reduxjs/toolkit";
+import TabView, { SceneMap } from "libs/TabView";
 
 
 const initialLayout = {

@@ -11,9 +11,10 @@ import { HeaderHeightContext } from '@react-navigation/elements'; // For header 
 import { StatusBar } from 'expo-status-bar';
 import { useDispatch } from 'react-redux';
 import { setDisableProductDetailsScroll } from '../../../../redux/slices/bloomzonTalentSlice';
-// import PagerView from 'react-native-pager-view';
+
 import { fireAfterStop } from '../../../../logics/lib';
 import { useFocusEffect, useNavigation } from 'expo-router';
+import PagerView from 'libs/PagerView';
 
 interface props {
   photos: string[];
@@ -63,7 +64,7 @@ const dispatch=useDispatch()
 
     dispatch(setDisableProductDetailsScroll(visible))
   }, [visible]);
-          // const pagerViewRef = useRef<PagerView>(null);
+          const pagerViewRef = useRef<typeof PagerView | any>(null);
 
 const handlePageChange = (event: { nativeEvent: { position: number } }) => {
   setIndex(event.nativeEvent.position);
@@ -100,9 +101,9 @@ return ()=>{
 },[autoScrollEnabled])
 
   const [Index,setIndex]=useState<number>(0)
-    // useEffect(()=>{
-    //     pagerViewRef.current?.setPage(Index);
-    // },[Index]);
+    useEffect(()=>{
+        pagerViewRef.current?.setPage(Index);
+    },[Index]);
 
 
      useFocusEffect(
@@ -136,7 +137,7 @@ return ()=>{
         </TouchableOpacity>
       </View>
       {/* Image Background */}
-       {/* <PagerView onPageSelected={handlePageChange} ref={pagerViewRef}  style={styles.backgroundImage} initialPage={0}>
+        <PagerView onPageSelected={handlePageChange} ref={pagerViewRef}  style={styles.backgroundImage} initialPage={0}>
        {photos.slice(0,1).map((e:string,i:number)=><Pressable key={i+Date.now()} style={{height:"100%",width:"100%"}} onPress={()=>{
 setShowPlayerButton(true);
 fireAfterStop(()=>{
@@ -155,7 +156,7 @@ setShowPlayerButton(false);
                 </Text>
       </ImageBackground>
       </Pressable>)}
-            </PagerView> */}
+            </PagerView> 
 
 
 {/* 

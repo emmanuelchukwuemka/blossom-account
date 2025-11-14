@@ -1,6 +1,5 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, StyleSheet,Text } from 'react-native';
-// import PagerView from 'react-native-pager-view';
 import { useSelector } from 'react-redux';
 import useCountries, { Country } from '../Hooks/useCountries';
 import useCountriesBanners from '../Hooks/useCountriesBanners';

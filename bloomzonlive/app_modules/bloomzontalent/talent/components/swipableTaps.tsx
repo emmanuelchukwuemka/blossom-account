@@ -1,13 +1,13 @@
 import { Animated, Dimensions, Pressable, TouchableOpacity } from "react-native";
 import EpisodesList from "./episodesList";
 import SeasonDetails from "./sessonDetails";
-import { SceneMap, TabView } from "react-native-tab-view";
 import { memo, useMemo, useState } from "react";
 import { Box, useColorModeValue } from "native-base";
 import { height, width } from "../../../../glob/style";
 import { Colors } from "../../../../constants/Colors";
 import { useSelector } from "react-redux";
 import { blozomTalentState } from "../../../../redux/slices/bloomzonTalentSlice";
+import TabView, { SceneMap } from "libs/TabView";
 
 
 const initialLayout = {

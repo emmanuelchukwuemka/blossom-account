@@ -1,6 +1,5 @@
 import { Animated, Dimensions, Platform, Pressable, TouchableOpacity } from "react-native";
 
-import { SceneMap, TabView } from "react-native-tab-view";
 import { useCallback, useState } from "react";
 import { Box, useColorModeValue } from "native-base";
 import { height, width } from "../../../glob/style";
@@ -13,6 +12,7 @@ import { useDispatch } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setProductStyle } from "../../../redux/slices/bloomzonTalentSlice";
 import { useFocusEffect } from "expo-router";
+import TabView, { SceneMap } from "libs/TabView";
 
 
 const initialLayout = {
