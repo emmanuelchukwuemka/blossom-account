@@ -34,6 +34,7 @@ const AddToCartModal = () => {
     try {
       const getProduct = await ProductService.getRetailerProductById(id);
       if (getProduct) {
+        console.log("Product=>", JSON.stringify(getProduct, null, 2));
         setProduct((getProduct as any).data);
       }
     } catch (error) {

@@ -11,7 +11,10 @@ import {
 } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 
-import { convertFromUSD } from "../../components/CurrencyConverter";
+import {
+  convertFromProductCurrency,
+  convertFromUSD,
+} from "../../components/CurrencyConverter";
 import { NumberFormatter } from "../../components/NumberFormerter";
 import Space from "../../components/Space";
 import RatingToStart from "../../components/ratingToStartConverter";
@@ -34,6 +37,7 @@ import { useRouter, useNavigation } from "expo-router";
 
 const ProductCard = ({ data }) => {
   const dispatch = useDispatch();
+  const router = useRouter();
   let userCurrency = useSelector((data) => data.appState.userCurrency);
   let userCurrencySymbol = useSelector(
     (data) => data.appState.userCurrencySymbol
@@ -46,7 +50,16 @@ const ProductCard = ({ data }) => {
 
   return (
     <TouchableOpacity
-      onPress={() => console.log("Product Card pressed==>", images)}
+      onPress={() => {
+        //console.log("click=>", JSON.stringify(data, null, 2));
+        const productData = encodeURIComponent(JSON.stringify(data));
+        router.push({
+          pathname: "/(screens)/Product/ProductDetails/ProductDetails",
+          params: {
+            data: JSON.stringify(data),
+          },
+        });
+      }}
       style={{ borderRadius: 2 }}
     >
       <View style={styles.card}>
@@ -151,10 +164,22 @@ const ProductCard = ({ data }) => {
             <View
               style={{ display: "flex", flexDirection: "row", width: M(0.29) }}
             >
-              <Text style={styles.price}>
+              {/* <Text style={styles.price}>
                 {userCurrencySymbol}
                 {NumberFormatter(convertFromUSD(data.base_price, userCurrency))}
+              </Text> */}
+
+              <Text style={styles.price}>
+                {userCurrencySymbol}
+                {NumberFormatter(
+                  convertFromProductCurrency(
+                    data.base_price,
+                    data?.currency?.code || "USD",
+                    userCurrency
+                  )
+                )}
               </Text>
+
               <Text style={styles.slashprice}>
                 {userCurrencySymbol}
                 {NumberFormatter(

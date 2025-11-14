@@ -8,7 +8,10 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { useSelector } from "react-redux";
-import { convertFromUSD } from "../../../components/CurrencyConverter";
+import {
+  convertFromProductCurrency,
+  convertFromUSD,
+} from "../../../components/CurrencyConverter";
 import { NumberFormatter } from "../../../components/NumberFormerter";
 
 const ProductSelection = ({ product }) => {
@@ -17,43 +20,80 @@ const ProductSelection = ({ product }) => {
     (data: any) => data.appState.userCurrencySymbol
   );
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const variations = product.units;
-  //console.log(product.units[0].unitMedia[0].url)
+  const variants = product?.variants || [];
+
+  //console.log("product=>", JSON.stringify(product, null, 2));
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Start Order</Text>
-      <Text style={styles.subtitle}>Select color and Size</Text>
+      <Text style={styles.subtitle}>Select Variant</Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
       >
-        {variations?.map((variant: any, index: number) => {
+        {variants.map((variant: any, index: number) => {
           const isSelected = selectedIndex === index;
+          const variantPrice =
+            Number(product?.base_price || 0) +
+            Number(variant?.price_offset || 0);
+          const isInStock = (variant?.stock || 0) > 0;
+
           return (
             <TouchableOpacity
-              key={index}
+              key={variant.id}
               activeOpacity={0.8}
               onPress={() => setSelectedIndex(index)}
               style={[styles.card, isSelected && styles.selectedCard]}
             >
               <Image
-                source={{ uri: variant.unitMedia[0]?.url }}
+                source={{
+                  uri:
+                    variant?.option_media?.url ||
+                    product?.productMedia?.[0]?.url ||
+                    "https://via.placeholder.com/150",
+                }}
                 style={styles.image}
               />
-              <Text style={styles.color}>{variant?.metadata?.color}</Text>
+
+              <View style={styles.optionsContainer}>
+                {Object.entries(variant?.options || {}).map(
+                  ([key, value]: [string, string]) => (
+                    <Text key={key} style={styles.optionText}>
+                      {key}: {value}
+                    </Text>
+                  )
+                )}
+              </View>
+
               <Text style={styles.price}>
                 {userCurrencySymbol}
                 {NumberFormatter(
-                  convertFromUSD(Number(variant?.price), userCurrency)
+                  convertFromProductCurrency(
+                    variantPrice,
+                    product?.currency?.code || "USD",
+                    userCurrency
+                  )
                 )}
               </Text>
+
               <Text style={styles.brand}>
                 Bloomzon Elite {isSelected ? "✓" : ""}
               </Text>
-              <Text style={styles.stockStatus}>In-Stock</Text>
-              <Text style={styles.availability}>Available in size of 5-13</Text>
+
+              <Text
+                style={[
+                  styles.stockStatus,
+                  { color: isInStock ? "green" : "red" },
+                ]}
+              >
+                {isInStock ? "In Stock" : "Out of Stock"}
+              </Text>
+
+              <Text style={styles.availability}>
+                {variant.stock || 0} units available
+              </Text>
             </TouchableOpacity>
           );
         })}
@@ -106,26 +146,35 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
     marginBottom: 8,
   },
-  color: {
-    fontSize: 16,
-    fontWeight: "bold",
+  optionsContainer: {
+    marginBottom: 8,
+    alignItems: "center",
+  },
+  optionText: {
+    fontSize: 12,
+    color: "#666",
+    textTransform: "capitalize",
   },
   price: {
     fontSize: 14,
     color: "#333",
+    fontWeight: "bold",
   },
   brand: {
     fontSize: 12,
     color: "#666",
+    marginTop: 4,
   },
   stockStatus: {
     fontSize: 12,
-    color: "green",
+    fontWeight: "bold",
+    marginTop: 4,
   },
   availability: {
-    fontSize: 12,
+    fontSize: 10,
     color: "#666",
     textAlign: "center",
+    marginTop: 2,
   },
 });
 

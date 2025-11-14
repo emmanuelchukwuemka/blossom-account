@@ -36,8 +36,9 @@ const ProductDetails = () => {
   const isLoggedIn = useSelector((data: any) => data.appState.isLoggedIn);
   const [loading, setLoading] = useState(false);
 
-  const { data } = useLocalSearchParams();
-  const product = data ? JSON.parse(decodeURIComponent(data as string)) : null;
+  const params = useLocalSearchParams();
+  const product = params.data ? JSON.parse(params.data as string) : null;
+  //const product = data ? JSON.parse(decodeURIComponent(data as string)) : null;
 
   const handleAddToHistory = async () => {
     if (isLoggedIn && product) {
@@ -57,7 +58,7 @@ const ProductDetails = () => {
   };
 
   useEffect(() => {
-    handleAddToHistory();
+    //handleAddToHistory();
   }, []);
 
   return (
@@ -65,10 +66,10 @@ const ProductDetails = () => {
       <Header />
       <ScrollView>
         <ProductMedia Product={product} />
-        {/* <ProductInfo  product={product}/>
-         <ProductSelection product={product} />
-         <ProductDescription  product={product}/>
-         <ProductSpecification product={product} /> */}
+        <ProductInfo product={product} />
+        <ProductSelection product={product} />
+        <ProductDescription product={product} />
+        <ProductSpecification product={product} />
 
         <View style={{ height: 200 }}></View>
       </ScrollView>

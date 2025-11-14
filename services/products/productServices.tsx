@@ -23,6 +23,7 @@ const ProductService = {
   getRetailerProducts: async (): Promise<Product[]> => {
     try {
       const url = `${API.BASE_URL}/api/product/retailer`;
+      //?includeMedia=true&includeOptions=false&includeVariants=false&includeMetadata=false
 
       const response = await fetch(url, {
         method: "GET",
@@ -64,7 +65,7 @@ const ProductService = {
       headers: {
         "Content-Type": "application/json",
       },
-      timeout: 3000,
+      timeout: 30000,
     });
 
     return response.data;
