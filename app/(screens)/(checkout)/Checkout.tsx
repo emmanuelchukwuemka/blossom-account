@@ -36,13 +36,15 @@ const Checkout = () => {
   );
   const placeOrder = useLoading("placeOrder");
   const userID = useSelector((state: RootState) => state.appState.userID);
+  const Address = useSelector((data: RootState) => data.appState.Address);
+  const AddressId = useSelector((data: RootState) => data.appState.AddressId);
   const totalItems = useSelector(selectCartTotalItems("checkoutCart"));
   const totalValue = useSelector(selectCartTotalValue("checkoutCart"));
 
-  // Group by store/subdomain (using your existing splitter)
   //const cartSections = splitCartBySource(checkoutItems);
 
   const placeOrderFromCart = async () => {
+    //return console.log("Address=>", { Address, AddressId });
     if (totalItems < 1 || !totalValue) {
       return Alert.alert("", "Unknown order payload, please restart your app");
     }
@@ -58,7 +60,11 @@ const Checkout = () => {
         quantity: item.quantity,
       }));
 
-      const orderData = OrderService.prepareOrderData(userID, 19, orderItems);
+      const orderData = OrderService.prepareOrderData(
+        userID,
+        AddressId,
+        orderItems
+      );
 
       const result = await OrderService.placeOrder(orderData);
       if (result.success && result.data) {
@@ -123,7 +129,7 @@ const Checkout = () => {
             <Text style={styles.summaryTitle}>Delivery Details</Text>
 
             <View style={styles.summaryRow}>
-              <Text>User delivery address info here</Text>
+              <Text>{Address}</Text>
             </View>
           </View>
 
