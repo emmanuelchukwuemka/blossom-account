@@ -1,95 +1,87 @@
-import { Animated, Dimensions, Pressable, TouchableOpacity } from "react-native";
-import { ComponentType, memo, useEffect, useMemo, useState } from "react";
-import { Box, useColorModeValue } from "native-base";
+import { TouchableOpacity } from "react-native";
+import { memo, useEffect, useMemo, useState } from "react";
+import { Box } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
-import { height, width } from "../../../../glob/style";
+
 import Step1 from "./step1";
 import Step2 from "./step2";
 import Step3 from "./step3";
 import Step4 from "./step4";
+
 import { Colors } from "../../../../constants/Colors";
-import { blozomRegistryState, setCurrentStepIndex } from "../../../../redux/slices/giftRegistrySlice";
-import { current } from "@reduxjs/toolkit";
-import TabView, { SceneMap } from "libs/TabView";
+import {
+  blozomRegistryState,
+  setCurrentStepIndex,
+} from "../../../../redux/slices/giftRegistrySlice";
 
+const RegistrySwipableHeadingTaps = () => {
+  const dispatch = useDispatch();
 
-const initialLayout = {
-  width: width,
-  height:height
-};
-const renderScene = SceneMap({
-  step1:Step1 as ComponentType<any>,
-  step2:Step2 as ComponentType<any>,
-  step3:Step3 as ComponentType<any>,
-  step4:Step4 as ComponentType<any>
+  const { currentStepIndex } = useSelector(
+    (root: { blozomRegistry: blozomRegistryState }) => root.blozomRegistry
+  );
 
-});
-interface props{
-    // setCurrentProp:(prop:number)=>void
-}
-const  RegistrySwipableHeadingTaps:React.FC<props>=({})=> {
- 
-    const [index, setIndex] = useState(0);
-    const {currentStepIndex}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry) 
-    useEffect(()=>{
-  setIndex(currentStepIndex-1);
-    },[currentStepIndex])
-    const routes = useMemo(()=>([{
-      key: 'step1',
-      title: `Step1`
-    }, {
-      key: 'step2',
-      title: "Step2"
-    },
-    {
-        key: 'step3',
-        title: "Step3"
-      },
-      {
-        key: 'step4',
-        title: "Step4"
-      }
-])
-  ,[index])
+  const [index, setIndex] = useState(0);
 
+  useEffect(() => {
+    setIndex(currentStepIndex - 1);
+  }, [currentStepIndex]);
 
-  const dispatch=useDispatch()
-  // useEffect(()=>{
-    // setCurrentProp(index+1)
-  // },[index])
+  const routes = useMemo(
+    () => [
+      { key: "step1", title: "Step1" },
+      { key: "step2", title: "Step2" },
+      { key: "step3", title: "Step3" },
+      { key: "step4", title: "Step4" },
+    ],
+    []
+  );
 
-
-  const renderTabBar = (props:any) => {
-    // console.log(props.navigationState.routes);
-    const inputRange = props.navigationState.routes.map((x:any, i:number) => i);
-    return <Box flexDirection="row" style={{gap:4}} justifyContent={"center"} key={Date.now().toString()}>
-        {props.navigationState.routes.map((route:any, i:number) => {
-        const opacity = props.position.interpolate({
-          inputRange,
-          outputRange: inputRange.map((inputIndex:any) => inputIndex === i ? 1 : 0.5)
-        });
-        const color = index === i ? Colors.color2 :Colors.lightGray;
-        // const borderColor = index === i ? Colors.color2 :Colors.lighterGray;
-        return <TouchableOpacity key={i+""+Date.now()} style={{width:13,height:13,borderRadius:6.5,backgroundColor:color}} onPress={() => {
-          dispatch(setCurrentStepIndex(index+1))
-          }}>
-                <Animated.Text style={{
-              color,
-              fontWeight:i===index ? "bold":undefined,
-              textAlign:"right",
-            }}></Animated.Text>
-              </TouchableOpacity>
-      })}
-      </Box>
+  const handleSelect = (i: number) => {
+    setIndex(i);
+    dispatch(setCurrentStepIndex(i + 1));
   };
-  return <TabView navigationState={{
-    index,
-    routes
-  }} renderScene={renderScene} renderTabBar={renderTabBar} onIndexChange={(index:number)=>{
-    dispatch(setCurrentStepIndex(index+1))
-  }} initialLayout={initialLayout} style={{
-    // marginTop: StatusBar.currentHeight
-  }} />
-}
 
-export default memo(RegistrySwipableHeadingTaps)
+  const renderScene = () => {
+    switch (index) {
+      case 0:
+        return <Step1 />;
+      case 1:
+        return <Step2 />;
+      case 2:
+        return <Step3 />;
+      case 3:
+        return <Step4 />;
+      default:
+        return <Step1 />;
+    }
+  };
+
+  return (
+    <Box>
+      {/* Top step indicators */}
+      <Box flexDirection="row" justifyContent="center" style={{ gap: 6 }}>
+        {routes.map((_, i) => {
+          const active = index === i;
+          return (
+            <TouchableOpacity
+              key={i}
+              onPress={() => handleSelect(i)}
+              style={{
+                width: 13,
+                height: 13,
+                borderRadius: 6.5,
+                backgroundColor: active ? Colors.color2 : Colors.lightGray,
+              }}
+            />
+          );
+        })}
+      </Box>
+
+      {/* Content for the selected step */}
+      <Box mt={4}>{renderScene()}</Box>
+    </Box>
+  );
+};
+
+export default memo(RegistrySwipableHeadingTaps);

@@ -9,10 +9,12 @@ import { fireAfterStop } from '../../../../logics/lib'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { setShowVoiceSearch } from '../../../../redux/slices/giftRegistrySlice'
 import { router, useNavigation } from 'expo-router'
+import { ArrowBackIcon } from 'native-base'
 interface props{
-  maxWidth?:number
+  maxWidth?:number,
+  allowBack?:boolean
 }
-const SearchInputDefault:React.FC<props> = ({maxWidth}) => {
+const SearchInputDefault:React.FC<props> = ({maxWidth,allowBack}) => {
     const [showAnimatedText, setShowAnimatedText] = useState<boolean>(true);
     const props=useSelector((root:{blozomSearch:blozomSearchState})=>root.blozomSearch);
   const searchKeywordsOriginal=props.searchKeywords
@@ -41,10 +43,14 @@ setSearch(searchKeywordsOriginal);
   
   
   return (
+    <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap10]}>
+{allowBack && <TouchableOpacity onPress={()=>router.back()}><ArrowBackIcon color={Colors.darkGray} /></TouchableOpacity>}
+    
     <View style={[globStyle.flex,globStyle.alignCenter,globStyle.flexBetween,style.inputContainer,{
       maxWidth,
-      width:maxWidth
+      width:allowBack ? width*0.85:maxWidth
     }]}>
+
 
     <TouchableOpacity onPress={()=>{
 
@@ -54,7 +60,8 @@ setSearch(searchKeywordsOriginal);
     
       
     }} style={[globStyle.flex,globStyle.alignCenter,globStyle.flexAround,globStyle.flexGap5]}>
-<Feather size={18}color={Colors.darkGray} name='search'/>
+{!allowBack && <Feather size={18}color={Colors.darkGray} name='search'/>}
+
  <TextInput
  ref={inputRef}
  onPressIn={()=>{
@@ -96,6 +103,8 @@ router.push("/talent-catch-screens/snap-product" as never)
 
 </View>
     </View>
+    </View>
+
   )
 }
 

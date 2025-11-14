@@ -21,7 +21,7 @@ const CreateRegistry = () => {
 
 const goToCollectDataScreen=()=>{
     // navigation.navigate("Collect_CreateRegistry_StepsData" as never)
-    router.push("/talent-catch-screens/collect-create-registry-data" as never);
+    router.push("/registry-screens/collect-create-registry-data" as never);
 
 }
 

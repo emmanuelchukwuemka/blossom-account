@@ -11,6 +11,7 @@ import { setBottomSheet } from '../../../../redux/slices/blozomSearchSlice';
 import { BR } from '../../../../utils/height';
 import MyButton from '../../../../utils/button';
 import { Colors } from '../../../../constants/Colors';
+import CustomGooglePlacesAutocomplete from 'libs/GooglePlaceAutoComplete';
 
 const AutoCompleteAddress = () => {
   const dispatch=useDispatch();
@@ -51,7 +52,7 @@ useEffect(()=>{
         </TouchableOpacity>
 </View>
 <BR height={10}/>
-      <GooglePlacesAutocomplete
+      <CustomGooglePlacesAutocomplete
         placeholder="Start Typing City, State"
         fetchDetails={true}
         onPress={handleAddressSelect}
@@ -59,7 +60,7 @@ useEffect(()=>{
           key: mapApiKey,
           language: "en",
           types: "(cities)", // To focus only on cities
-        }}
+        } as any}
         styles={{
         
    

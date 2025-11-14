@@ -22,7 +22,8 @@ const useEndpointData = (url: string) => {
       console.log({serverAddress})
       setError(null);
       setLoading(true);
-       console.log('fetching data...')
+
+       console.log('fetching data...',api.getUri(),url)
        const response = await api.get(`${url || '/data'}`, {
         method: 'GET',
         headers: {
@@ -37,8 +38,12 @@ const useEndpointData = (url: string) => {
     //  console.log(response.data.data)
     //   setData(response.data);
     } catch (err: any) {
-      console.log(err);
-      setError(err.message || 'Something went wrong');
+      // setError(err.message || 'Something went wrong');
+      if(err?.response?.statusCode==404){
+        setError("No data found");
+      }else{
+        setError(getErrorText(err));
+      }
     } finally {
       setLoading(false);
     }
@@ -53,3 +58,6 @@ const useEndpointData = (url: string) => {
 };
 
 export default useEndpointData;
+export const getErrorText=(err:any)=>{
+  return err.message.includes("Network") ? "No internet connection" :err.message.includes(404) ? "No data found" : err.message || 'Something went wrong'
+}

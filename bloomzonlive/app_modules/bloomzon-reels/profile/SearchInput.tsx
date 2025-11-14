@@ -9,7 +9,6 @@ const SearchInput:React.FC<{placeholder:string,
 }> = ({placeholder,value,setValue}) => {
   return (
     <View style={{padding:10}}>
-
     <View style={[
         globStyle.flexItem,
         globStyle.alignCenter,

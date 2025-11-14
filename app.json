@@ -32,7 +32,12 @@
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
-      ]
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAMK0gm6FqImxY1oLDQ72UcTuZzybFl7Lw"
+        }
+      }
     },
     "web": {
       "bundler": "metro",

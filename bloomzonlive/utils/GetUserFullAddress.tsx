@@ -14,6 +14,7 @@ import { Colors } from '../constants/Colors';
 import fetchAddressFromCoordinates from '../logics/fetchAddressFromCoordinates';
 import { blozomRegistryState, setRegistryFormData } from '../redux/slices/giftRegistrySlice';
 import { deliveryAddressProps, registry } from '../app_modules/gift_registery/registery.interface';
+import CustomGooglePlacesAutocomplete from 'libs/GooglePlaceAutoComplete';
 
 const { width, height } = Dimensions.get('window');
 
@@ -135,7 +136,7 @@ finally{
         width:"100%",
         padding:5
       }]}> 
-      <GooglePlacesAutocomplete
+      <CustomGooglePlacesAutocomplete
         placeholder="Search for an address..."
         fetchDetails={true}
         

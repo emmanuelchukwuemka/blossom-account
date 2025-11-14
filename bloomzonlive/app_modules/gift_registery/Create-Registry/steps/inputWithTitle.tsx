@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import moment from 'moment'
 import { blozomTalentState, setCurrentListSelectorList, setSelectionHeading } from '../../../../redux/slices/bloomzonTalentSlice'
 import { blozomRegistryState } from '../../../../redux/slices/giftRegistrySlice'
+import { fireAfterStop } from 'bloomzonlive/logics/lib'
 interface props{
     error?:string,
     name:string,
@@ -23,7 +24,7 @@ const InputWithTitle:React.FC<props> = ({error,name,placeholder,subName="",onTex
     const {bottomSheet}=useSelector((root:{blozomSearch:blozomSearchState})=>root.blozomSearch);
     
     const {currentListSelectorValue}=useSelector((root:{bloomzonTalent:blozomTalentState})=>root.bloomzonTalent);
-    
+    const [txt,setTxt]=useState<string>(value);
     const {datePickerDefault,addressAutoCompleteData}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
 
     const [showDatePicker,setShowDatePicker]=useState<boolean>(false);
@@ -79,7 +80,13 @@ if(!bottomSheet && selectionType=="state"){
   {!optional  &&<Text style={{fontWeight:"bold",color:Colors.red}}>*</Text>}
 </View>
 {subName ||error && <Text style={{color:error? Colors.red:value? Colors.gray:undefined,fontSize:12}}>{error?error:subName}</Text>}
-    {type=='text' || type=='textarea' || type=="number" ?  <TextInput numberOfLines={type=='textarea'? 4:undefined} multiline={type=='textarea'} value={value} keyboardType={type==="number"?'number-pad':undefined} placeholder={placeholder} onChangeText={onTextChange} style={[globStyle.input,error?{
+    {type=='text' || type=='textarea' || type=="number" ?  <TextInput numberOfLines={type=='textarea'? 4:undefined} multiline={type=='textarea'} value={txt} keyboardType={type==="number"?'number-pad':undefined}  placeholder={placeholder} onChangeText={(text:string)=>{
+        setTxt(text);
+        fireAfterStop(()=>{
+
+onTextChange(text);
+        },3000)
+    }} style={[globStyle.input,error?{
         borderColor:Colors.red,
     
     }:{},type==='textarea' ? {height:100}:{},{minHeight:50}]} placeholderTextColor={Colors.gray}/>:type=='date-selector' ? <TouchableOpacity onPress={()=>{

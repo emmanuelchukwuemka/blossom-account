@@ -59,6 +59,7 @@ const SwipableHomeHeadingTaps = () => {
 
   return (
     <Box>
+      
       {renderTabBar()}
 
       {/* Render the content */}
