@@ -36,7 +36,7 @@ const dispatch=useDispatch()
             setLoading(true)
             const registryId=await AsyncStorage.getItem("currentRegistryId");
             // console.log({registryId});
-       const res=await api.get("/registry/"+registryId)
+       const res=await api.get("/registry-app/registry/"+registryId)
        if(res?.data?.data?.[0]){
     dispatch(setCurrentRegistryData(res?.data?.data?.[0]))
        }

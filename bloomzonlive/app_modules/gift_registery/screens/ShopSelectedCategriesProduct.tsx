@@ -9,13 +9,14 @@ import globStyle, { height, screenPadding } from '../../../glob/style'
 import { BR } from '../../../utils/height'
 import Product from '../ManageMyRegsitry/product'
 import { fireAfterStop } from '../../..//logics/lib'
-import { setSearchKeywords } from '../../../redux/slices/blozomSearchSlice'
+import { blozomSearchState, setSearchKeywords } from '../../../redux/slices/blozomSearchSlice'
 import RenderError from '../../../utils/renderError'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useFocusEffect } from 'expo-router'
 
 const ShopSelectedCategriesProduct= () => {
-    const {brandSearchKeyword}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
+    const {brandSearchKeyword}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
+    const {selectedCategory}=useSelector((root:{blozomSearch:blozomSearchState})=>root.blozomSearch);
     const {loading,products,error,fetchProducts}=useProducts()
 const [productsData,setProductsData]=useState<any>([]);
 
@@ -46,14 +47,14 @@ const [isFocused,setIsFocused]=useState<boolean>(false);
         }
                   },[]))
   return (
-   <KeyboardAvoidingView style={{padding:screenPadding,backgroundColor:Colors.white,minHeight:height}}>
-{!loading && error && <RenderError text={error} title='Something went wrong' retryButton={fetchProducts}/>}
+   <KeyboardAvoidingView style={{padding:screenPadding,backgroundColor:Colors.white,minHeight:height,flex:1}}>
+{!loading && error && <RenderError text={error} title='' retryButton={fetchProducts}/>}
 
 {!loading && !error && productsData.length==0 && <RenderError retryButton={async ()=>{
   await AsyncStorage.setItem("search",brandSearchKeyword);
   dispatch(setSearchKeywords(brandSearchKeyword));
   if(productsData.length==0 && !loading)fetchProducts()
-}} text={`No result found for keywords (${brandSearchKeyword}) try other keywords`} retryButtonText='Keep Searching' title='No Result'/>}
+}} text={`No result found for keywords (${brandSearchKeyword ? brandSearchKeyword:selectedCategory ? selectedCategory.name:""} ) try other keywords`} retryButtonText='Keep Searching' title='No Result'/>}
 
 
 

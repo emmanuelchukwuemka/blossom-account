@@ -30,10 +30,11 @@ const useCategories = (url?: string,removeNone?:boolean) => {
   const [error, setError] = useState<string | null>(null);
   const fetchCategories = async () => {
     try {
+      console.log("fetching categories")
       setLoading(true);
       //  console.log('fetching categories...')
       setError("");
-       const response = await api.get(`/source-by-region/${url || '/source-by-region/Categories'}`, {
+       const response = await api.get('/source-by-region/Categories', {
         method: 'GET',
         headers: {
           'x-access-token':await AsyncStorage.getItem('token')|| token,

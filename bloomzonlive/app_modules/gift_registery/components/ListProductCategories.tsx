@@ -14,7 +14,7 @@ interface props{
 }
 const ListProductCategories: React.FC<props>=({ flatList = false,more_styles={},categoryClickParent }) => {
   const {currentShoppingProductCategory}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
-  const {  categories, loading, error,fetchCategories  } = useCategories();
+  const {  categories, loading, error,fetchCategories  } = useCategories(undefined,true);
   const categoryClick = async (category:Category ) => {
     // console.log({currentShoppingProductCategory},category)
     if(categoryClickParent)categoryClickParent(category);
@@ -35,7 +35,7 @@ const ListProductCategories: React.FC<props>=({ flatList = false,more_styles={},
         <RenderError title="" retryButton={fetchCategories} text={error} />
       )}
 
-      {flatList ? (
+      {!flatList ? (
         // ✅ Render using FlatList
         <FlatList
           data={categoriesData}
