@@ -10,10 +10,9 @@ const useStoreCategories = () => {
   const [error, setError] = useState<string | null>(null);
   const fetchData = async () => {
     try {
-      console.log({serverAddress})
       setLoading(true);
        console.log('fetching data...')
-       const response = await api.get(`/StoreCategories`, {
+       const response = await api.get(`/registry-app/StoreCategories`, {
         method: 'GET',
         headers: {
           'x-access-token':await AsyncStorage.getItem('token')|| token,

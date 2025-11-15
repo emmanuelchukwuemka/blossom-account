@@ -32,7 +32,7 @@ const ListProductCategories: React.FC<props>=({ flatList = false,more_styles={},
 
 
       {error && !loading && (
-        <RenderError title="Error while getting categories" retryButton={fetchCategories} text={error} />
+        <RenderError title="" retryButton={fetchCategories} text={error} />
       )}
 
       {flatList ? (

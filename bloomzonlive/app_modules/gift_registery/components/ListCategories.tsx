@@ -12,7 +12,7 @@ interface props{
    categoryClickParent?:(category: giftCategoryProps)=>void
 }
 const RegistryCategoriesList: React.FC<props>=({ flatList = false,more_styles={},categoryClickParent }) => {
-  const { data, loading, error, fetchData } = useEndpointData("/registry-app/registry-gift-categories");
+  const { data, loading, error, fetchData } = useEndpointData("/registry-app/registry/registry-gift-categories");
 // const navigation=useNavigation();
 const dispatch=useDispatch();
   const categoryClick = async (category: giftCategoryProps) => {
@@ -27,7 +27,7 @@ const dispatch=useDispatch();
   return (
     <View style={styles.container}>
       {error && !loading && (
-        <RenderError title="Error while getting categories" retryButton={fetchData} text={error} />
+        <RenderError title="" retryButton={fetchData} text={error} />
       )}
 
       {flatList ? (

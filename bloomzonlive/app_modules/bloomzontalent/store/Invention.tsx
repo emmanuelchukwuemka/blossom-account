@@ -271,7 +271,7 @@ const GetWinnersProduct=async (search:string="")=>{
   if(!isFocused)return
   try{
     setLoading(true)
- const res= await api.get(`/WinnersProduct?search=${search||""}`)
+ const res= await api.get(`/registry/WinnersProduct?search=${search||""}`)
 const data=res.data.result
  setWinnersProducts(res.data.result.slice(0,12))
  setData(data)
@@ -372,7 +372,7 @@ useEffect(() => {
 const [currentStyle,setCurrentStyle]=useState<LatestStyle>()
 
     const scrollRef=useRef<ScrollView>(null)
-    const fashionStyleItems=useEndpointData("/LatestStyle");
+    const fashionStyleItems=useEndpointData("/registry-app/LatestStyle");
     const gotoProducts=useCallback(()=>{
       if(scrollRef?.current)scrollRef.current.scrollTo({y:600,animated:true})
     },[])

@@ -5,6 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 
 const windowWidth  = Dimensions.get('window').width;
 import { M } from "../../components/Styles/style";
+import { router } from "expo-router";
 
 const AppTabHeader = () =>
 {
@@ -37,7 +38,7 @@ const AppTabHeader = () =>
 
             <TouchableOpacity
                style={styles.RetailTabButton}
-              // onPress={() => navigation.navigate("WholeSaleTabs")}
+              onPress={() => router.push("/source-by-region")}
 
              >
                <Text style={styles.manufacturersText}>Source By region</Text>

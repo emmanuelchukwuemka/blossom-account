@@ -33,7 +33,7 @@ const useCategories = (url?: string,removeNone?:boolean) => {
       setLoading(true);
       //  console.log('fetching categories...')
       setError("");
-       const response = await api.get(`/api/source-by-region/${url || '/api/source-by-region/Categories'}`, {
+       const response = await api.get(`/source-by-region/${url || '/source-by-region/Categories'}`, {
         method: 'GET',
         headers: {
           'x-access-token':await AsyncStorage.getItem('token')|| token,

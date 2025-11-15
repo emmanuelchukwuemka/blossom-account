@@ -280,7 +280,7 @@ setSearchKeyword("Shoes");
     return <ProductItem key={index} product={item}/>
   };
 
-  const ads=useEndpointData("/Ads");//get this very endpoint and return the data
+  const ads=useEndpointData("/ads");//get this very endpoint and return the data
 
 const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="product")
 const AdsVideosList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="video")
@@ -297,7 +297,7 @@ const GetWinnersProduct=async (search:string="")=>{
   if(!isFocused)return
   try{
     // setLoading(true)
- const res= await api.get(`/WinnersProduct?search=${search||""}`)
+ const res= await api.get(`/registry/WinnersProduct?search=${search||""}`)
 const data=res.data.result
  setWinnersProducts(res.data.result.slice(0,12))
  setData(data)
@@ -376,8 +376,8 @@ const [isFocused,setIsFocused]=useState<boolean>(false);
 // },[stores]);
     // if(!isFocused)return <></>//to clear momory help improve app speed
     const scrollRef=useRef<ScrollView>(null)
-    const fashionStyleItems=useEndpointData("/LatestStyle");
-  
+    const fashionStyleItems=useEndpointData("/registry-app/LatestStyle");
+  console.log({fashionStyleItems});
     const LatestStyles=fashionStyleItems.data.map((e)=>{
       return {
         ...e,

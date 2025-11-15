@@ -39,7 +39,7 @@ export default function SwipableTaps() {
   // ---------- SAME HEADER (renderTabBar) BUT without TabView ----------
   const renderTabBar = () => {
     return (
-      <Box flexDirection="row" key={Date.now()}>
+      <Box flexDirection="row" key={Date.now()} style={{backgroundColor:"white"}}>
         {routes.map((route, i) => {
           const color = index === i ? Colors.yellow : Colors.gray;
           const borderColor = index === i ? Colors.yellow : "#efefef";
@@ -51,6 +51,7 @@ export default function SwipableTaps() {
               borderColor={borderColor}
               flex={1}
               alignItems="center"
+              style={{backgroundColor:"#fff"}}
               p="3"
             >
               <TouchableOpacity onPress={() => setIndex(i)}>

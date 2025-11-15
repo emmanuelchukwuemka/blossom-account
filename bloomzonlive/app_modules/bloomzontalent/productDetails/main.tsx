@@ -140,7 +140,7 @@ useEffect(()=>{
     setLoading(true)
     try {
       console.log("getting winners products")
-      const productRes = await api.get("/WinnersProduct/" + id);
+      const productRes = await api.get("/registry/WinnersProduct/" + id);
       const product=productRes?.data?.result?.[0]
       
       if(product)setProduct(product)
