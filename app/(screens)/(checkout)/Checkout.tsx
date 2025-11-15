@@ -44,7 +44,6 @@ const Checkout = () => {
   //const cartSections = splitCartBySource(checkoutItems);
 
   const placeOrderFromCart = async () => {
-    //return console.log("Address=>", { Address, AddressId });
     if (totalItems < 1 || !totalValue) {
       return Alert.alert("", "Unknown order payload, please restart your app");
     }
@@ -128,8 +127,25 @@ const Checkout = () => {
           <View style={styles.summarySection}>
             <Text style={styles.summaryTitle}>Delivery Details</Text>
 
-            <View style={styles.summaryRow}>
-              <Text>{Address}</Text>
+            <View
+              style={[
+                styles.summaryRow,
+                { flexDirection: "column", alignItems: "flex-start" },
+              ]}
+            >
+              <Text style={{ fontWeight: "bold", fontSize: 16, color: "teal" }}>
+                Address: {Address}
+              </Text>
+              <Text
+                style={{
+                  fontWeight: "bold",
+                  fontSize: 18,
+                  color: "blue",
+                  marginTop: 10,
+                }}
+              >
+                ID: {AddressId}
+              </Text>
             </View>
           </View>
 

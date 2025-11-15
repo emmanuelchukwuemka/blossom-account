@@ -98,8 +98,8 @@ const AccountMenu = () => {
 
           <TouchableOpacity
             style={style.button}
-            // onPress = {() => navigation.navigate("YourOrder")}
-            onPress={() => navigation.navigate("/coming-soon")}
+            onPress={() => navigation.navigate("/Order")}
+            //onPress={() => navigation.navigate("/coming-soon")}
           >
             <FontAwesome name="shopping-cart" size={24} color="blue" />
             <Text style={style.buttonText}>Your Order</Text>
