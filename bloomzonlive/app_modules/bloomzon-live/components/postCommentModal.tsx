@@ -39,6 +39,7 @@ const PostCommentModal: React.FC<PostCommentModalProps> = ({ open, onClose, onFi
           style={styles.input}
           value={comment}
           onChangeText={setComment}
+          placeholderTextColor={Colors.gray}
           placeholder="Type your comment..."
           multiline
         />

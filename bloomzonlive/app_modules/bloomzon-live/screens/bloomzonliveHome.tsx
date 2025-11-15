@@ -66,9 +66,10 @@ if(res.data && res.data.length>0){
 else{
   console.log("no data");
 }
+
       }
       catch(err:any){
-
+console.log('could not get all bloomzon live videos',err);
       }
       finally{
         setLoading(false);

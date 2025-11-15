@@ -59,8 +59,8 @@ export default function ReplayScreen () {
     // return () => clearTimeout(timer);
   }, []);
 const params=useLocalSearchParams();
-  const item = parse(params as any)?.item as  TrueViewLiveSession 
-  useLiveComments(item.id.toString(), setComments);
+  const item = parse(params.item) as  TrueViewLiveSession 
+  useLiveComments(item?.id?.toString(), setComments);
   const [reply,setReply]=useState<Bloomzon_live_comments|null>(null);
   const handleCommentSubmit=async (text:string)=>{
     try{

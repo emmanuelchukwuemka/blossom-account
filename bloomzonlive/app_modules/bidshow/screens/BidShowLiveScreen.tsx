@@ -64,7 +64,7 @@ const BidShowLiveScreen = () => {
   }, [comments]);
   const [showComments,setShowComments]=useState<boolean>(true);
   const params = useLocalSearchParams();
-  const item = parse(params as unknown) as BidShow;
+  const item = useMemo(()=>parse(params as unknown) as BidShow,[params]);
 
   const [commentModalOpen, setCommentModalOpen] = useState<boolean>(false);
   const [muted, setMuted] = useState<boolean>(false);
@@ -179,11 +179,12 @@ if(currentProductIndex > -1)fetchProductDetails(parse(bidShow?.productsIds)?.[cu
 
 
 
-
+const [initialized,setInitialized]=useState<boolean>(false);
   useEffect(() => {
-    if (item) {
+    if (item && !initialized) {
       setBidShow(item);
       setLoading(false);
+      setInitialized(true);
     }
   },[item]);
 

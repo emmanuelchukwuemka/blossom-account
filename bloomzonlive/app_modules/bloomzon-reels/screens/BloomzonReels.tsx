@@ -343,15 +343,15 @@ const fetchProducts=async ()=>{
   try{
     setFetchingProduct(true);
     const data=(typeof item.moreOptions.productIds=='string'?item.moreOptions.productIds:JSON.stringify(item.moreOptions.productIds));
-console.log({data});
-if(data.length==0)return setFetchingProduct(false);
+// console.log({data});
+if(data?.length==0)return setFetchingProduct(false);
 const res=await bloomzonlive_api.get("/product-ids/"+data);
 // setProducts(res.data.data);
-console.log(res.data)
+// console.log(res.data)
 if(res?.data?.data && res?.data?.data?.length>0)setProducts(res.data.data);
   }
   catch(err:any){
-console.error({err});
+// console.error({err});
   }
   finally{
     setFetchingProduct(false)
@@ -359,7 +359,7 @@ console.error({err});
 }
 
 const init=()=>{
-  console.log('init called with user:',user);
+  // console.log('init called with user:',user);
     fetchProducts();
   checkIfLiked();
 }

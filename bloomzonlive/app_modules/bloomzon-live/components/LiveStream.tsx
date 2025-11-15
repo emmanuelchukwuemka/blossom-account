@@ -299,7 +299,7 @@ const onLoad = (meta: any) => {
   const onEnd = () => {
     setStatus("idle");
     setPlaying(false);
-    (playerRef.current as any)?.seek(0);
+    if((playerRef.current as any)?.seek)(playerRef.current as any)?.seek(0);
   };
 
   const onSeek = (val: number) => {

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { WinnersProduct } from "../interface";
 import { api } from "../../../../configs/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { parse } from "bloomzonlive/logics/date";
 
 export type AlgorithmsMethods =
   | "Accessories"
@@ -52,25 +53,25 @@ const useProductAlgorithmData = (isFocused?:boolean) => {
         const productId = await AsyncStorage.getItem("productId");
 
         const response = await api.get(
-          `/ProductAlgorithmData/${method}?storeId=${storeId}&&productId=${productId}`
+          `/bloomzon-talent/ProductAlgorithmData/${method}?storeId=${storeId}&&productId=${productId}`
         );
 
         const products = response.data.products.map((product: any) => {
           try {
             if (typeof product.images === "string" && product.images.includes("}")) {
-              product.images = JSON.parse(product.images);
+              product.images = parse(product.images);
             }
             if (typeof product.FeaturesAndDetails === "string") {
-              product.FeaturesAndDetails = JSON.parse(product.FeaturesAndDetails || "[]");
+              product.FeaturesAndDetails = parse(product.FeaturesAndDetails || "[]");
             }
             if (typeof product.colors === "string") {
-              product.colors = JSON.parse(product.colors || "[]");
+              product.colors = parse(product.colors || "[]");
             }
             if (typeof product.productColors === "string") {
-              product.productColors = JSON.parse(product.productColors || "[]");
+              product.productColors = parse(product.productColors || "[]");
             }
             if (typeof product.reviews === "string") {
-              product.reviews = JSON.parse(product.reviews || "[]");
+              product.reviews = parse(product.reviews || "[]");
             }
           } catch (err) {
             console.error("Error parsing product field:", err, product);
@@ -92,6 +93,7 @@ const useProductAlgorithmData = (isFocused?:boolean) => {
           },
         }));
       } catch (error: any) {
+        console.error("Error fetching data:", error);
         setState((prev) => ({
           ...prev,
           [method+"Server"]: {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import globStyle, { iconButtonStyle } from '../../../../../glob/style'
+import globStyle, { iconButtonStyle, screenPadding, width } from '../../../../../glob/style'
 import styles from '../../../talent/components/VideoStyles'
 import { useDispatch, useSelector } from 'react-redux'
 import { setBottomSheet } from '../../../../../redux/slices/blozomSearchSlice'
@@ -40,7 +40,7 @@ const MaterialsList = () => {
 
   return (
     <View>
-        <View style={[globStyle.flexStart,globStyle.flexGap10,globStyle.flexItem,globStyle.alignCenter,globStyle.flexBetween]}>  
+        <View style={[globStyle.flexStart,globStyle.flexGap10,globStyle.flexItem,globStyle.alignCenter,globStyle.flexBetween,{paddingHorizontal:screenPadding,width:width*0.8}]}>  
           <Text style={{fontWeight:"800"}}>Select Material</Text>
 <TouchableOpacity  style={[globStyle.flexCenter,iconButtonStyle.closeButton,globStyle.flexItem,{
   

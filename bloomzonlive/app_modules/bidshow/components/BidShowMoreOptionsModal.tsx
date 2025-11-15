@@ -72,7 +72,7 @@ Alert.alert(getErrorMessage(err));
 setFollowLoading(false);
         }
     }
-
+const [hasChecked,setHasChecked]=useState<boolean>(false);
 
     const checkFollowStatus=async ()=>{
         try{
@@ -80,21 +80,22 @@ setFollowLoading(false);
     const res=await bloomzonSellerAppApi.get("/api/v1/reels/check-follow-status/"+user?.id+"/"+BidShow?.sellerId);
     console.log(res.data);
     setFollowing(res?.data?.data?.isFollowing ? true:false);
+    setHasChecked(true);
     
         }
         catch(err:any){
             console.log("err:",getErrorMessage(err),err)
         }
         finally{
-    
+    // setHasChecked(true);
         }
     }
 
     useEffect(()=>{
-if(BidShow){
+if(BidShow && !hasChecked){
   checkFollowStatus();
 }
-    },[BidShow]);
+    },[BidShow,hasChecked]);
 
 
   return (

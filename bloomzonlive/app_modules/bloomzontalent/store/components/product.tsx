@@ -56,7 +56,7 @@ export const ProductItem: React.FC<Props> = memo(({ product }) => {
             try{
             await AsyncStorage.setItem("productId",product.id.toString());
             // navigate.navigate("WinnersProductDetails" as never)
-            router.push("/talent-catch-screens/winners-product-details" as never )
+            router.push("/product-details/winners-products-details" as never )
             }
             catch(err:any){
 Alert.alert("Something went wrong",err.message)

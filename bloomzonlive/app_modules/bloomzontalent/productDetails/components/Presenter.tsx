@@ -23,22 +23,27 @@ const Presenter:React.FC<props> = ({store}) => {
 
     const buttons=[
             {name:"Video",click:()=>{
-
+              console.log("video clicked");
+              setActive(0)
             }},
            {name: "Photos",click:()=>{
+              setActive(1)
                 
             }},
             {name:"Reviews",click:()=>{
+              setActive(2)
 
             }},
             {name:"HightLights",click:()=>{
+              setActive(3)
 
             }},
             {name:"Gallery",click:()=>{
+              setActive(4)
 
             }},
             {name:"LIVE",click:()=>{
-
+              setActive(5)
             }}
         ]
           const pagerViewRef = useRef<any  | typeof PagerView>(null);

@@ -19,8 +19,8 @@ let persistor = persistStore(store)
 //debugin mode
 if (!(BackHandler as any).removeEventListener) {//some libraries like react-native-safe-area-context uses BackHandler.removeEventListener which is deprated so we have to wait for them to update before this error go away
   (BackHandler as any).removeEventListener = (...args: any) => {
-    console.warn('🚨 Deprecated BackHandler.removeEventListener called with:', args);
-    console.trace();
+    // console.warn('🚨 Deprecated BackHandler.removeEventListener called with:', args);
+    // console.trace();
   };
 }
 

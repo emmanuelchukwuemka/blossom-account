@@ -86,7 +86,7 @@ if(materialType)setCurrentMaterial({...currentMaterial,name:materialType})
       setLoading(true)
       try {
         console.log("getting winners products")
-        const productRes = await api.get("/registry/WinnersProduct/" + id);
+        const productRes = await api.get("/registry-app/WinnersProduct/" + id);
         const product=productRes?.data?.result?.[0]
         
         if(product)setProduct(product)
@@ -95,7 +95,7 @@ if(materialType)setCurrentMaterial({...currentMaterial,name:materialType})
           onDismiss:()=>router.back()
         })
           }
-        const res = await api.get(`/Stores/${product.winnerId}`, {
+        const res = await api.get(`/bloomzon-talent/Stores/${product.winnerId}`, {
           headers: {},
         });
         const store=res.data.result?.[0];
@@ -109,6 +109,7 @@ if(materialType)setCurrentMaterial({...currentMaterial,name:materialType})
         })
           }
       } catch (err: any) {
+        console.log(err.response);
         Alert.alert(err.message);
       } finally {
         console.log("finished getting products")
@@ -236,11 +237,11 @@ const submit=async ()=>{
 }
 
 
-useEffect(()=>{
-console.log({currentMaterialEditIndex})
-},[currentMaterialEditIndex])
+// useEffect(()=>{
+// console.log({currentMaterialEditIndex})
+// },[currentMaterialEditIndex])
 if(!total && selectedColor)total=selectedColor.price
-if(!product ||  !store || loading)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1}]}><Spinner size={28} color={Colors.color2}/></View>
+if(!product ||  !store || loading)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1,backgroundColor:Colors.white}]}><Spinner size={28} color={Colors.color2}/></View>
   return (<>
 <ScrollView style={[{padding:screenPadding,backgroundColor:Colors.white}]}>
 

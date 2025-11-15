@@ -7,7 +7,7 @@ const { width } = Dimensions.get("window");
 const ReelUserProfileSkeleton: React.FC = () => {
     const top=useNavHeight();
   return (<>
-      <View style={{ alignItems: "center" }}>
+      <View style={{ alignItems: "center",backgroundColor:"#fff" }}>
         {/* Cover Banner */}
         <View style={{height:top}}/>
         <Skeleton style={styles.coverPhoto} />

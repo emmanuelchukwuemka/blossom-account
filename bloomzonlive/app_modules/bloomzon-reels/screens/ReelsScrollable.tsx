@@ -68,13 +68,13 @@ setLoading(false);
 useEffect(()=>{
   fetchReels();
 },[])
-if(error)return <View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1}]}>
+if(error)return <View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1,backgroundColor:Colors.white}]}>
   <View>
 <Text style={{color:Colors.red||"red",fontSize:20,fontStyle:"italic",textAlign:"center"} as any}>{error}</Text>
 <Button onPress={fetchReels} title="Retry" />
 </View>
   </View>
-if(loading)return <View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1}]}>
+if(loading)return <View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1,backgroundColor:Colors.white}]}>
     <ActivityIndicator size={20} color={Colors.yellow}/>
 </View>
 

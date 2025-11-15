@@ -154,7 +154,7 @@ useEffect(()=>{
         onDismiss:()=>router.back(),
       })
         }
-      const res = await api.get(`/Stores/${product.winnerId}`, {
+      const res = await api.get(`/bloomzon-talent/Stores/${product.winnerId}`, {
         headers: {},
       });
       const store=res.data.result?.[0];
@@ -175,7 +175,7 @@ if(store)setStore(formatSellerStoreData(store));
      }
     }
      catch(err:any){
-      Alert.alert(err.message);
+     console.log(err.response)
      }
      finally {
       console.log("finished getting products")
@@ -208,7 +208,7 @@ if(store)setStore(formatSellerStoreData(store));
   const autoBuySettings=async (user:User)=>{
     try{
       setSetUpInProgress(true);
-  const res=await api.get(`/AutoBuy/${user?.id||0}`)
+  const res=await api.get(`/registry-app/AutoBuy/${user?.id||0}`)
   const _=res.data.data;
   dispatch(setUpAutoBuyData(_));
     }
@@ -277,12 +277,12 @@ setAvailability(await (getAvailableSizeList(selectedStyle)))
   
   const ads=useEndpointData("/Ads");//get this very endpoint and return the data
 const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="product")
-  if(!product ||  !store)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1}]}><Spinner size={28} color={Colors.color2}/></View>
+  if(!product ||  !store)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1,backgroundColor:Colors.white}]}><Spinner size={28} color={Colors.color2}/></View>
   if (!isFocused) return <View style={{flex:1}}></View> //to clear momory help improve app speed
   return (<>
      <BottomButtons isVisible={showBottom}/>
   
-    <ScrollView scrollEnabled={!disableProductDetailsScroll}  onScroll={(e)=>{
+    <ScrollView style={{backgroundColor:Colors.white}} scrollEnabled={!disableProductDetailsScroll}  onScroll={(e)=>{
       const y=e.nativeEvent.contentOffset.y
       if(y>1300 && !showBottom)setShowBottom(true)
         if(y<1300 && showBottom)setShowBottom(false)
@@ -502,7 +502,7 @@ const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="
             setPurchaseType("monor");
           }}
           name="Minor Wear (Refurbish)"
-          price={formatToDollars(similarUsedProducts?.[0].condition.minor.price)}
+          price={formatToDollars(similarUsedProducts?.[0]?.condition?.minor?.price||0)}
           selected={purchaseType == "minor"}
         />
         <BR height={10} />
@@ -511,7 +511,7 @@ const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="
           onPress={() => {
             setPurchaseType("moderate");
           }}
-          price={formatToDollars(similarUsedProducts?.[0].condition.moderate.price)}
+          price={formatToDollars(similarUsedProducts?.[0]?.condition?.moderate?.price||0)}
           selected={purchaseType == "moderate"}
         />
         <BR height={13} />
@@ -531,7 +531,7 @@ const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="
           
 
         await  AsyncStorage.setItem("addThisProductIdToRegistry",(product?.id||"").toString());
-       await   AsyncStorage.setItem("AddToRegistryProductImage",((product as WinnersProduct).productColors[0].imageUrl||"").toString());
+       await   AsyncStorage.setItem("AddToRegistryProductImage",((product as WinnersProduct)?.productColors?.[0]?.imageUrl||"").toString());
         router.push('/registry-screens/create-registry' as never)
         }}>
           <Text style={{ color: Colors.color2 }}>

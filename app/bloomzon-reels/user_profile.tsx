@@ -1,12 +1,3 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import ReeluserProfile from "bloomzonlive/app_modules/bloomzon-reels/screens/ReeluserProfile";
 
-const User_profile = () => {
-  return (
-    <View>
-      <Text>User_profile</Text>
-    </View>
-  )
-}
-
-export default User_profile
+export default ReeluserProfile

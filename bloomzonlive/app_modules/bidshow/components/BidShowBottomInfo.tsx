@@ -16,10 +16,12 @@ const BidShowBottomInfo:React.FC<{ bidShow: BidShow ,auctionEnded:boolean,curren
   const [biding,setBiding]=useState<boolean>(false);
   const {user,token}=useUser();
   
-
+const [init,setInit]=useState<boolean>(false);
   useEffect(()=>{
+  if(!init){
 setCanPlaceABid(auctionEnded===false)// && (new Date(bidShow.endDate)>new Date()) && (new Date(bidShow.startDate)<=new Date()))
-  },[auctionEnded,bidShow]);
+setInit(true) 
+} },[auctionEnded,bidShow]);
 
 
   const [showChecked,setShowChecked]=useState<boolean>(false);

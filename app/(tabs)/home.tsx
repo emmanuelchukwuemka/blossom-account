@@ -1,5 +1,5 @@
 import React,{useRef} from 'react';
-import { View, Text, StyleSheet,RefreshControl } from 'react-native';
+import { View, Text, StyleSheet,RefreshControl, StatusBar } from 'react-native';
 import AddressBarDisplay from '../../Home/AddressBar/Modal/AddressBarDisplay';
 import AppTabHeader from '../../Home/Header/AppTabHeader';
 import Header from '../../Home/Header/Header';
@@ -56,7 +56,8 @@ const Home = () => {
 
 const h=useNavHeight();
 
-  return (
+  return (<>
+  <StatusBar backgroundColor={GENERAL} barStyle="dark-content" />
     <View style={styles.container}>
     <View style={{ backgroundColor: GENERAL, padding: 10,paddingTop:h }}>
          <SearchInputDefault />
@@ -86,6 +87,7 @@ const h=useNavHeight();
 
     </ScrollView>
     </View>
+    </>
   );
 }
 
