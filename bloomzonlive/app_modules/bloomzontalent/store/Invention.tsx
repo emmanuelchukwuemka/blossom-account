@@ -271,7 +271,7 @@ const GetWinnersProduct=async (search:string="")=>{
   if(!isFocused)return
   try{
     setLoading(true)
- const res= await api.get(`/registry/WinnersProduct?search=${search||""}`)
+ const res= await api.get(`/registry-app/WinnersProduct?search=${search||""}`)
 const data=res.data.result
  setWinnersProducts(res.data.result.slice(0,12))
  setData(data)

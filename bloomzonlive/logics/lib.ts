@@ -131,7 +131,7 @@ export function getMonthNameFromDate(dateString: string): string {
 }
 
 export function getYearFromDate(dateString: string): number {
-  if(typeof dateString=="object")dateString=dateString[0];
+  if(typeof dateString=="object")dateString=dateString?.[0];
   const date = new Date(dateString);
   return date.getFullYear();
 }
@@ -445,4 +445,56 @@ export  function formatSecondsToMMSS(seconds: number): string {
   const paddedMins = String(mins).padStart(2, "0");
   const paddedSecs = String(secs).padStart(2, "0");
   return `${paddedMins}:${paddedSecs}`;
+}
+
+
+/**
+ * Parse all props that are JSON strings into actual JS values.
+ * Works for objects, arrays, "null", and even broken arrays like: "url1,url2,url3"
+ */
+export function parseJsonProps<T extends Record<string, any>>(item: T): T {
+  const parsed: any = {};
+
+  for (const key in item) {
+    const value = item[key];
+
+    // Not a string → leave as-is
+    if (typeof value !== "string") {
+      parsed[key] = value;
+      continue;
+    }
+
+    const trimmed = value.trim();
+
+    // Convert "null"
+    if (trimmed === "null") {
+      parsed[key] = null;
+      continue;
+    }
+
+    // If string looks like JSON → try parsing
+    const looksLikeJson =
+      (trimmed.startsWith("{") && trimmed.endsWith("}")) ||
+      (trimmed.startsWith("[") && trimmed.endsWith("]"));
+
+    if (looksLikeJson) {
+      try {
+        parsed[key] = JSON.parse(trimmed);
+        continue;
+      } catch {
+        // continue to fallback
+      }
+    }
+
+    // Special case: photos list separated by commas inside a JSON string
+    if (key.toLowerCase() === "photos") {
+      parsed[key] = trimmed.split(",").map((p:any) => p.trim());
+      continue;
+    }
+
+    // Fallback → leave as string
+    parsed[key] = value;
+  }
+
+  return parsed;
 }

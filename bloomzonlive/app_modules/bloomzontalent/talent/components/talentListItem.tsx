@@ -27,7 +27,7 @@ const thumbnail_video:Video | undefined=(item?.videos||[] as Video[]).filter((e:
               dispatch(setCurrentVideosList('videos'))
     dispatch(setCurrentVideo(item[currentVideosList||'videos' as "videos"]?.[0]));
     // navigation.navigate("SeasonVideos" as never);
-    router.push("/talent/season-videos" as never)
+    router.push("/talent-catch-screens/season-videos" as never)
 }
   return (
    <View style={[style.container,globStyle.flexItem,globStyle.flexStart,globStyle.flexGap10]}>
@@ -49,9 +49,11 @@ const thumbnail_video:Video | undefined=(item?.videos||[] as Video[]).filter((e:
 </TouchableOpacity>
 <View style={[globStyle.flexItem,globStyle.flexCenter,globStyle.alignCenter,{borderColor:Colors.lightGray,borderWidth:3,borderRadius:15,marginLeft:-16,width:30,height:30}]}>
  <TouchableOpacity onPress={()=>{
+    console.log("show menu fired....");
     dispatch(setCurrentSession(item))
     dispatch(setBottomSheetComponent("ViewControls"))
-    dispatch(setBottomSheet(true))
+    dispatch(setBottomSheet(true));
+
  }}>
               <FontAwesome color={Colors.gray} name='ellipsis-v' size={16} />
             </TouchableOpacity>

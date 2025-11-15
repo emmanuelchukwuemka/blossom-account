@@ -297,7 +297,7 @@ const GetWinnersProduct=async (search:string="")=>{
   if(!isFocused)return
   try{
     // setLoading(true)
- const res= await api.get(`/registry/WinnersProduct?search=${search||""}`)
+ const res= await api.get(`/registry-app/WinnersProduct?search=${search||""}`)
 const data=res.data.result
  setWinnersProducts(res.data.result.slice(0,12))
  setData(data)
@@ -313,7 +313,7 @@ const data=res.data.result
 
   }
   catch(Err){
-    console.log(Err)
+    console.error(Err)
   }
   finally{
     setLoading(false)
@@ -377,7 +377,7 @@ const [isFocused,setIsFocused]=useState<boolean>(false);
     // if(!isFocused)return <></>//to clear momory help improve app speed
     const scrollRef=useRef<ScrollView>(null)
     const fashionStyleItems=useEndpointData("/registry-app/LatestStyle");
-  console.log({fashionStyleItems});
+  
     const LatestStyles=fashionStyleItems.data.map((e)=>{
       return {
         ...e,
@@ -519,9 +519,6 @@ Alert.alert("Something went wrong",err.message)
         Price and product size may be based on product sizes and colors
       </Text>
 <BR height={10}/>
-
-
-
 
 </View>
 

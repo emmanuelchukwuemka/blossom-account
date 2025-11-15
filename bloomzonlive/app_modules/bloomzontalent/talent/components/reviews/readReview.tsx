@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity } from 'react-native';
 import { AirbnbRating } from 'react-native-elements';
 import { random } from '../../../../../logics/date';
-import globStyle, { iconButtonStyle } from '../../../../../glob/style';
+import globStyle, { iconButtonStyle, width } from '../../../../../glob/style';
 import { setBottomSheet } from '../../../../../redux/slices/blozomSearchSlice';
 import { useDispatch } from 'react-redux';
 import { Divider } from 'native-base';
@@ -13,7 +13,7 @@ interface props{
 const ReviewCard:React.FC<props> = ({ review }) => {
  
   return (
-    <View style={styles.reviewCard}>
+    <View style={[styles.reviewCard,{flex:1}]}>
 
       {/* User Avatar and Name */}
       <View style={styles.userInfo}>
@@ -63,9 +63,9 @@ const ReadReviews = () => {
   }, []);
 const dispatch=useDispatch()
   return (
-    <View style={styles.container}>
+    <View style={[styles.container]}>
 
-<View style={[globStyle.flexItem,globStyle.flexBetween,globStyle.alignCenter,{padding:10}]}>
+<View style={[globStyle.flexItem,globStyle.flexBetween,globStyle.alignCenter,{padding:10,width:width*0.8}]}>
   <Text style={{fontWeight:"bold"}}>Read Reviews</Text>
 <TouchableOpacity
           style={[globStyle.flexCenter, iconButtonStyle.closeButton, globStyle.flexItem]}
@@ -77,6 +77,7 @@ const dispatch=useDispatch()
         </TouchableOpacity>
 </View>
 <Divider/>
+{reviews.length===0?<View style={{flex:1}}><Text style={{color:"gray",width:"100%",padding:30,textAlign:"center"}}>No Reviews</Text></View>:null}
       <FlatList
         data={reviews}
         keyExtractor={(item) => (item as any)?.id as never}

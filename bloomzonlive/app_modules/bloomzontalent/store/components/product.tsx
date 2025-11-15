@@ -13,7 +13,7 @@ import { AirbnbRating } from "react-native-elements";
 import { Skeleton } from "native-base";
 import { WinnersProduct } from "../../productDetails/interface";
 import { formatToDollars } from "../../../../logics/format";
-import { truncateString } from "../../../../logics/date";
+import { parse, truncateString } from "../../../../logics/date";
 import { Colors } from "../../../../constants/Colors";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { calculateRatingScore } from "../../logicFuncs";
@@ -25,7 +25,7 @@ interface Props {
 }
 
 export const ProductItem: React.FC<Props> = memo(({ product }) => {
-  const [selectedColor, setSelectedColor] = useState(product.productColors[0]);
+  const [selectedColor, setSelectedColor] = useState(parse(product.productColors)[0]);
   const [loading, setLoading] = useState(true); // To manage loader visibility
   // console.log(selectedColor.imageUrl.split(",")[0]);
 
@@ -90,7 +90,7 @@ Alert.alert("Something went wrong",err.message)
         </ImageBackground>
       </TouchableOpacity>
       <View style={styles.colorPicker}>
-        {product.productColors.slice(0, 5).map((color, i) => (
+        {parse(product.productColors).slice(0, 5).map((color, i) => (
           <Pressable
             key={i}
             onPress={() => setSelectedColor(color)}
@@ -114,12 +114,12 @@ Alert.alert("Something went wrong",err.message)
       <View style={styles.ratingContainer}>
         <AirbnbRating
           count={5}
-          defaultRating={Number(calculateRatingScore(product.reviews))}
+          defaultRating={Number(calculateRatingScore(parse(product?.reviews||"[]")))}
           size={15}
           showRating={false}
           isDisabled
         />
-        <Text>({product.reviews?.length})</Text>
+        <Text>({parse(product.reviews||"[]")?.length})</Text>
       </View>
       <View style={styles.priceContainer}>
         <Text style={styles.price}>
@@ -146,7 +146,8 @@ Alert.alert("Something went wrong",err.message)
       </View>
     </View>
   );
-})
+});
+
 const styles = StyleSheet.create({
   imageContainer:{
 height:180,
