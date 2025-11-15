@@ -131,7 +131,7 @@ Alert.alert("Something went wrong",err.message)
             try{
             await AsyncStorage.setItem("productId",product.id.toString());
             // navigate.navigate("WinnersProductDetails" as never)
-            router.push("/talent-catch-screens/winners-product-details" as never)
+            router.push("/product-details/winners-product-details" as never)
             }
             catch(err:any){
 Alert.alert("Something went wrong",err.message)

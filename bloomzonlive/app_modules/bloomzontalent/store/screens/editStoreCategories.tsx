@@ -31,7 +31,7 @@ const [working,setWorking]=useState<boolean>(false);
     try{
         setWorking(true)
     setNewCategory("");
-    const res=await api.post(`/CreateStoreCategoryName`,data);
+    const res=await api.post(`/registry-app/CreateStoreCategoryName`,data);
     setCategories([...categories, { name: newCategory, list: [],id:res.data.categoryId,page:"" }]);
     console.log({addId:res.data.categoryId});
     }
@@ -48,7 +48,7 @@ const [working,setWorking]=useState<boolean>(false);
   
    try{
     const current=categories[index];
-const res=await api.delete("/StoreCategories/"+current.id);
+const res=await api.delete("/registry-app/StoreCategories/"+current.id);
 console.log(res.data)
 const updatedCategories = categories.filter((_, i) => i !== index);
 setCategories(updatedCategories);
@@ -78,7 +78,7 @@ setCategories(updatedCategories);
         parentNameId, parentName, name, searchKeyword 
     }
     console.log(data);
-        const res=await api.post(`/CreateStoreSubCategory`,data);
+        const res=await api.post(`/registry-app/CreateStoreSubCategory`,data);
          console.log({addId:res.data});
     updatedCategories[selectedCategory].list.push({ name: newSubCategory,id:res.data.categoryId });
 
@@ -99,7 +99,7 @@ setCategories(updatedCategories);
         const crrnt=updatedCategories[catIndex].list[subIndex]
         if(!crrnt)return false;
         console.log("requesting..:","DELETE /StoreSubCategory/"+crrnt.id)
-const res=await api.delete("/StoreSubCategory/"+crrnt.id);
+const res=await api.delete("/registry-app/StoreSubCategory/"+crrnt.id);
 console.log(res.data)
     }
     catch(err){
@@ -131,7 +131,7 @@ console.log(res.data)
           };
         }, [])
       );
-  if(categoriesServer.loading)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1}]}><Spinner size={28} color={Colors.color2}/></View>
+  if(categoriesServer.loading)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1,backgroundColor:Colors.white}]}><Spinner size={28} color={Colors.color2}/></View>
   return (
     <ScrollView>
       <View style={{ padding: screenPadding, backgroundColor: "white", minHeight: height }}>

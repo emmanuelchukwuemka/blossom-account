@@ -19,7 +19,6 @@ const useStoreCategories = () => {
           'Content-Type': 'application/json',
         },
       });
-
       // Handle response
     //  console.log(response.data);
         setData(response.data.data);
