@@ -102,7 +102,8 @@ const KidGiftGuides:React.FC = () => {
   return (<>
     <View>
 <View style={[globStyle.flexItem,globStyle.flexBetween,{
-    padding:screenPadding
+    padding:screenPadding,
+    backgroundColor:Colors.white
 }]}>
     <Text style={{fontWeight:"800",color:Colors.color2}}>Registry & Gifting</Text>
    <RegistryMenu/>

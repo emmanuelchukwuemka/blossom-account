@@ -8,11 +8,11 @@ import BrandListCard from './BrandListCard'
 import { Colors } from '../../../../constants/Colors'
 
 const ListBrands:React.FC = () => {
-  const {data,loading,error,fetchData}=useEndpointData("/Brands/all/");
+  const {data,loading,error,fetchData}=useEndpointData("/registry-app/Brands/all/");
   return (
-    <View style={{padding:screenPadding,backgroundColor:Colors.white}}>
+    <View style={{padding:screenPadding,backgroundColor:Colors.white,flex:1}}>
          
-        {error && <RenderError title='Something went wrong' text={error} retryButton={fetchData}/>}
+        {error && data?.length  && <RenderError title='Something went wrong' text={error} retryButton={fetchData}/>}
         {(data?.length==0||!data) &&!loading && <RenderError more_styles={{backgroundColor:'rgba(192, 209, 208, 0.46)'}} title='No data found' text={"No Brand found in this list please come back later"} retryButton={fetchData}/>}
      <BR/>
         <FlatList

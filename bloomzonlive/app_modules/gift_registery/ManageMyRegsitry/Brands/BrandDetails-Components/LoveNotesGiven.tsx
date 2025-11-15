@@ -9,7 +9,7 @@ import { LoveNotes } from '../brands.interface'
 import { BR } from '../../../../../utils/height'
 
 const LoveNotesGiven = () => {
-  const {error,data,loading,fetchData}=useEndpointData("/LoveNotes/all/")
+  const {error,data,loading,fetchData}=useEndpointData("/registry-app/LoveNotes/all/")
   if(loading)return <View style={[{flex:1,minHeight:height/2},globStyle.flexItem,globStyle.alignCenter,globStyle.flexCenter]}>
     <Spinner size={30} />
   </View>

@@ -33,9 +33,11 @@ console.log("fetch",e);
 ));
     },[])
   return (<>
-    <View>
+    <View style={{flex:1,backgroundColor:Colors.white}}>
 <View style={[globStyle.flexItem,globStyle.flexBetween,{
-    padding:screenPadding
+    padding:screenPadding,
+    flex:1,
+    backgroundColor:Colors.white
 }]}>
     <Text style={{fontWeight:"800",color:Colors.color2}}>Registry & Gifting</Text>
    <RegistryMenu/>

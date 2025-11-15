@@ -22,7 +22,7 @@ const ShareGiftIdeasCard = () => {
 </View>
 
 
-<Image source={require("../../../assets/images/react-logo.png")} style={{width:100,height:80}}/>
+<Image source={require("../assets/customized.jpeg")} style={{width:100,height:80}}/>
     </View>
     </View>
   )

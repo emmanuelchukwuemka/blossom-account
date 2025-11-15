@@ -59,5 +59,5 @@ const useEndpointData = (url: string) => {
 
 export default useEndpointData;
 export const getErrorText=(err:any)=>{
-  return err.message.includes("Network") ? "No internet connection" :err.message.includes(404) ? "No data found" : err.message || 'Something went wrong'
+  return err.message.includes("Network") ? "No stable internet connection" :err.message.includes(404) ? "No data found" : err.message || 'Something went wrong'
 }

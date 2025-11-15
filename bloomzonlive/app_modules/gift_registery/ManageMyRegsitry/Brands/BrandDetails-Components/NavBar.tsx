@@ -44,7 +44,7 @@ const NavBar:React.FC<props> = ({onMenuClick}) => {
     <TouchableOpacity onPress={()=>{
         // navigation.navigate("SearchBrandProduct" as never);
         // console.log("if possible focus search or open new screen for search only")
-        router.push("/talent-catch-screens/search-brand-product" as never);
+        router.push("/registry-screens/search-brand-product" as never);
     }}>
     <AntDesign size={20} name="search1"/>
     </TouchableOpacity>

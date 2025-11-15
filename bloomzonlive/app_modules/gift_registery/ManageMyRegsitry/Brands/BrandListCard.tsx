@@ -13,7 +13,7 @@ interface Props {
 
 const BrandListCard: React.FC<Props> = ({ brand,loading }) => {
 const dispatch=useDispatch()
-const {brandShoppingFilter}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
+const {brandShoppingFilter}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
   return (
     <TouchableOpacity style={styles.card} onPress={()=>{
       if(brand && !loading){
@@ -37,7 +37,7 @@ const {brandShoppingFilter}=useSelector((root:{blozomRegistry:blozomRegistryStat
       ) : (
         // Content when data is ready
         <>
-          <Image source={{ uri:`https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg` }} style={styles.brandImage} />
+          <Image source={{ uri:brand?.profilePic||brand?.backgroundImage||"" }} style={styles.brandImage} />
           <Text style={styles.brandName}>{brand.name}</Text>
         </>
       )}

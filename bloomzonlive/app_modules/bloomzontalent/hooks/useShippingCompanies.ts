@@ -1,4 +1,3 @@
-import { faker } from "@faker-js/faker/.";
 import { ProductPiecesPrices, ShippingCompanies } from "../productDetails/interface";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../../../configs/api";
@@ -14,7 +13,7 @@ export default function useShippingCompanies(productId:string){
     setLoading(true)
     setError("");
 try{
-const res=await api.get("/ShippingCompanies/"+productId,{
+const res=await api.get("/registry-app/ShippingCompanies/"+productId,{
     headers:{
         "x-access-token":""
     }

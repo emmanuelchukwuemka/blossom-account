@@ -3,6 +3,7 @@ import { api, serverAddress } from '../../../configs/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { TalentSession } from '../interface';
+import { getErrorText } from 'bloomzonlive/app_modules/blozomSearch/Hooks/useEndpointData';
 
 
 
@@ -11,10 +12,11 @@ const useSession = (max?:number) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const fetchData = async () => {
+    console.log("fetching season.....")
     setError("");
     try {
       setLoading(true);
-       const response = await api.post(`/Sessions`, {
+       const response = await api.get(`/bloomzon-talent/Sessions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -33,9 +35,10 @@ const useSession = (max?:number) => {
         setError("No Session video yet!")
         return
       }
-      setError(err.message || 'Something went wrong');
+      setError(getErrorText(err)||err.message || 'Something went wrong');
     } finally {
       setLoading(false);
+      console.log("fetch seasion - finished..")
     }
   };
 

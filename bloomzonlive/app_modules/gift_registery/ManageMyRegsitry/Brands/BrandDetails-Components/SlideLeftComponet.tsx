@@ -8,13 +8,14 @@ import globStyle, { height, iconButtonStyle, screenPadding } from '../../../../.
 import Modal from 'react-native-modal';
 import useCategories from '../../../../blozomSearch/Hooks/useCategories';
 import { Spinner } from 'native-base';
+import { FlatList } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
 
 
-const SlideLeftComponent: React.FC= () => {
-const {brandSideMenu,brandShoppingCategory,brandShoppingFilter}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
+const SlideLeftComponent: React.FC<{brandSideMenu:boolean,setBrandSideMenu:(k:boolean)=>void}>= ({brandSideMenu,setBrandSideMenu}) => {
+const {brandShoppingCategory,brandShoppingFilter}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
 const {categories,error,loading}=useCategories();
 const dispatch=useDispatch()
 
@@ -41,12 +42,14 @@ const dispatch=useDispatch()
     </TouchableWithoutFeedback> */}
 
     <View style={styles.sideMenu}>
-    <ScrollView>
- 
+    <FlatList data={[1]} renderItem={()=>{
+    return  <>
+      
+   
  <View style={[globStyle.flexItem,globStyle.flexBetween,globStyle.alignCenter]}>
 <Text style={{fontWeight:"bold",fontSize:16}}>Posh Market</Text>
 
-      <TouchableOpacity onPress={() =>   dispatch(setBrandSideMenu(false))} style={[styles.closeButton,iconButtonStyle.closeButton,globStyle.flexItem,globStyle.flexCenter]}>
+      <TouchableOpacity onPress={() =>  setBrandSideMenu(false)} style={[styles.closeButton,iconButtonStyle.closeButton,globStyle.flexItem,globStyle.flexCenter]}>
         <Text style={[iconButtonStyle.closeButtonText]}><FontAwesome5 name="times" color={Colors.gray} size={20}/></Text>
       </TouchableOpacity>
 
@@ -56,24 +59,60 @@ const dispatch=useDispatch()
 
 {loading && <View style={[{padding:20},globStyle.flexItem,globStyle.justifyCenter]}><Spinner size={20}/></View>}
 
-{categories.map((e,i:number)=>(<TouchableOpacity onPress={()=>{
-  dispatch(setBrandShoppingCategory(e))
-  dispatch(setBrandShoppingFilter({...brandShoppingFilter,category:e.name}))
-}} key={i} style={[{width:"100%",marginTop:10,padding:16},globStyle.flexItem,globStyle.alignCenter,globStyle.flexBetween]}>
-<View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap10]}>
-<Image source={{uri:e.image}} style={
-{borderRadius:5,
-  transform:[{
-    rotate:"45deg"
-  }]
-}} height={40} width={40} />
-<Text>{e?.name||""}</Text>
-</View>
-{e.id===brandShoppingCategory?.id &&<FontAwesome5 color={Colors.color2} size={20} name="check-double"/>}
-</TouchableOpacity>))}
+<FlatList
+  data={categories}
+  keyExtractor={(item, index) => item.id?.toString() || index.toString()}
+  renderItem={({ item: e }) => (
+    <TouchableOpacity
+      onPress={() => {
+        dispatch(setBrandShoppingCategory(e));
+        dispatch(
+          setBrandShoppingFilter({
+            ...brandShoppingFilter,
+            category: e.name,
+          })
+        );
+      }}
+      style={[
+        { width: "100%", marginTop: 10, padding: 16 },
+        globStyle.flexItem,
+        globStyle.alignCenter,
+        globStyle.flexBetween,
+      ]}
+    >
+      <View
+        style={[
+          globStyle.flexItem,
+          globStyle.alignCenter,
+          globStyle.flexGap10,
+        ]}
+      >
+        <Image
+          source={{ uri: e.image }}
+          style={{
+            borderRadius: 5,
+            transform: [{ rotate: "45deg" }],
+          }}
+          height={40}
+          width={40}
+        />
+        <Text>{e?.name || ""}</Text>
+      </View>
 
+      {e.id === brandShoppingCategory?.id && (
+        <FontAwesome5
+          color={Colors.color2}
+          size={20}
+          name="check-double"
+        />
+      )}
+    </TouchableOpacity>
+  )}
+/>
 
-</ScrollView>
+   </>
+    }}/>
+ 
 
     </View>
 

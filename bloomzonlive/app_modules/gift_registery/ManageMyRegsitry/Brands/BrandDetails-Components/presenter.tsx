@@ -55,7 +55,9 @@ const BrandDetailsPresenter = () => {
         const storeId = currentShoppingBrand?.brandId;
         if (!storeId || !user?.email) return;
         setAmFollowing(true);
-        const res = await api.get(`/CheckFollow/${storeId}?userEmail=${user.email}`);
+
+        const res = await api.get(`/registry-app/CheckFollow/${storeId}?userEmail=${user.email}`);
+        console.log(res.data);
         if (res.status === 200 && res.data.isFollowing) {
             setAmFollowing(true);
         } else {
@@ -65,6 +67,7 @@ const BrandDetailsPresenter = () => {
         console.error("Error checking follow status:", error);
       } finally {
         setAmFollowing(false);
+        setWorkingFollowing(false);
       }
     }
     
@@ -74,15 +77,19 @@ const BrandDetailsPresenter = () => {
       if(!user)return Alert.alert("Login","User must login for this action to complete")
         setWorkingFollowing(true)
       try{
-        if(amFollowing){
-    const res=await api.post("/Follow/"+(await AsyncStorage.getItem("storeId"))+"?userId="+user?.id)
+             const storeId = currentShoppingBrand?.brandId;
+        if (!storeId || !user?.email) return;
+        console.log(storeId,user?.email)
+        if(!amFollowing){
+          
+    const res=await api.post("/registry-app/Follow/"+(storeId)+"?userEmail="+user?.email)
     console.log(res.data);
-    if(res.status===200)setAmFollowing(false)
+    if(res.status==200)setAmFollowing(true)
         }
         else{
-    const res=await api.post("/Unfollow/"+(await AsyncStorage.getItem("storeId"))+"?userId="+user?.id)
+    const res=await api.post("/registry-app/Unfollow/"+(storeId)+"?userEmail="+user?.email)
     console.log(res.data);
-    if(res.status===200)setAmFollowing(true)
+    if(res.status==200)setAmFollowing(false)
         }
       }
       catch(err:any){
@@ -90,7 +97,7 @@ const BrandDetailsPresenter = () => {
     console.log(err);
       }
       finally{
-        setWorkingFollowing(true)
+        setWorkingFollowing(false)
       }
     }
     
@@ -152,7 +159,7 @@ return  [
     ]}>
     <MyButton onPress={()=>{
         // navigation.navigate("AboutBrand" as never);
-        router.push("/registry-screens/about-brand" as never);
+        router.push("/registry-screens/about-brands" as never);
     }} style={{borderRadius:6,backgroundColor:'rgba(151, 140, 140, 0.11)',borderColor:"rgba(221, 228, 227, 0.87)",borderWidth:2,paddingHorizontal:15,paddingVertical:5,}}><Text style={{color:Colors.white}}>About</Text></MyButton>
 
 

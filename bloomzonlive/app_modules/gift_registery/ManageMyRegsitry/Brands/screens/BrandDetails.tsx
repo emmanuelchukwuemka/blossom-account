@@ -30,16 +30,16 @@ navigation.setOptions({
 
   const dispatch=useDispatch();
   const {loading,products}=useProducts()
-
+  const [brandSideMenu,setBrandSideMenu]=useState<boolean>(false);
   return (
     <>
     
-<SlideLeftComponent/>
+<SlideLeftComponent setBrandSideMenu={setBrandSideMenu} brandSideMenu={brandSideMenu}/>
      
       <ScrollView  keyboardShouldPersistTaps={'handled'}  style={{backgroundColor:Colors.white,minHeight:height}}>
 <BrandDetailsPresenter/>
 <NavBar onMenuClick={()=>{
-  dispatch(setBrandSideMenu(true))
+  setBrandSideMenu(true)
 }}/>
 <BR height={10}/>
 

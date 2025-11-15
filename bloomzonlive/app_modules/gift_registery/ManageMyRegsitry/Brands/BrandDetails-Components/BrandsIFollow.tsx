@@ -8,7 +8,7 @@ import { BR } from '../../../../../utils/height';
 import BrandListCard from '../BrandListCard';
 
 const BrandsIFollow = () => {
-    const {data,loading,error,fetchData}=useEndpointData("/Brands/all/");
+    const {data,loading,error,fetchData}=useEndpointData("/registry-app/Brands/all/");
     return (
       <View style={{padding:screenPadding,backgroundColor:Colors.white}}>
                <Text style={{
