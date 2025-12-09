@@ -20,8 +20,8 @@
         "ITSAppUsesNonExemptEncryption": false
       },
       "config": {
-        "googleMapsApiKey":  "AIzaSyAMK0gm6FqImxY1oLDQ72UcTuZzybFl7Lw"
-        }
+        "googleMapsApiKey": "AIzaSyAMK0gm6FqImxY1oLDQ72UcTuZzybFl7Lw"
+      }
     },
     "android": {
       "icon": "./assets/bloomzonlogo.png",
@@ -30,7 +30,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.badareokiemute.bloomzoniouplc2023",
+      "package": "com.austine.bloomzoniouplc2023",
       "versionCode": 357,
       "permissions": [
         "android.permission.RECORD_AUDIO",
@@ -63,7 +63,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "5e1b39da-f7b8-45d1-bfbc-221ca2a867c9"
+        "projectId": "3388c5a7-c7ab-41cc-902c-169c2703aed5"
       }
     }
   }
