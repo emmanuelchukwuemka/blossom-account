@@ -75,6 +75,14 @@ const initialState = {
   longitude: "",
   subcategory_id: 0,
   exchangeRates: [],
+
+
+  countryModalVisible: false,
+  stateModalVisible: false,
+  cityModalVisible: false,
+  countryID: 0,
+  stateID: 0,
+  
 };
 
 const appSettings = createSlice({
@@ -313,11 +321,31 @@ const appSettings = createSlice({
     setExchangeRates: (state, action) => {
       state.exchangeRates = action.payload;
     },
+    setCountryModal: (state, action) => {
+      state.countryModalVisible = action.payload;
+    },
+    setStateModal: (state, action) => {
+      state.stateModalVisible = action.payload;
+    },
+    setCityModal: (state, action) => {
+      state.cityModalVisible = action.payload;
+    },
+    setCountryID: (state, action) => {
+      state.countryID = action.payload;
+    },
+    setStateID: (state, action) => {
+      state.stateID = action.payload;
+    },
   },
 });
 
 // Action creators are generated for each case reducer function
 export const {
+  setStateID,
+  setCountryID,
+  setCityModal,
+  setStateModal,
+  setCountryModal,
   setExchangeRates,
   setSubcategoryID,
   setAccessToken,

@@ -1,51 +1,80 @@
+const Validation = ({
+  firstName,
+  lastName,
+  email,
+  phone,
+  country,
+  state,
+  city,
+  Password,
+  CPassword,
+  acceptTerms,
+}) => {
 
-    const Validation = ({firstName,lastName,email,phone,cityID,Password,CPassword,acceptTerms}) => {
+  const errors = {
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    country: "",
+    state: "",
+    city: "",
+    Password: "",
+    CPassword: "",
+    acceptTerms: "",
+  };
 
-      const errors = {
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone:"",
-        cityID: "",
-        Password: "",
-        CPassword: "",
-        acceptTerms: ""
-      };
+  // First Name
+  if (!firstName) {
+    errors.firstName = "First name is required";
+  }
 
-      if (!firstName) {
-        errors.firstName = "First name is required";
-      }
+  // Last Name
+  if (!lastName) {
+    errors.lastName = "Last name is required";
+  }
 
-      if (!lastName) {
-        errors.lastName = "Last name is required";
-      }
+  // Email
+  if (!email) {
+    errors.email = "Email is required";
+  }
 
-      if (!email) {
-        errors.email = "Email is required";
-      }
-      if (!phone) {
-        errors.phone = "Phone number is required";
-      }
+  // Phone
+  if (!phone) {
+    errors.phone = "Phone number is required";
+  }
 
-      if (!cityID) {
-        errors.cityID = "City is required";
-      }
+  // Country
+  if (!country) {
+    errors.country = "Country is required";
+  }
 
-      if (!Password) {
-        errors.Password = "Password is required";
-      }
+  // State
+  if (!state) {
+    errors.state = "State is required";
+  }
 
-      if (Password !== CPassword) {
-        errors.CPassword = "Passwords do not match";
-      }
+  // City
+  if (!city) {
+    errors.city = "City is required";
+  }
 
-      if (!acceptTerms) {
-        errors.acceptTerms = "Please accept the terms and conditions";
-      }
+  // Password
+  if (!Password) {
+    errors.Password = "Password is required";
+  }
 
-      return errors;
-    };
+  // Confirm Password
+  if (Password !== CPassword) {
+    errors.CPassword = "Passwords do not match";
+  }
 
-   
-    export default Validation;
+  // Terms & Conditions
+  if (!acceptTerms) {
+    errors.acceptTerms = "Please accept the terms and conditions";
+  }
 
+  return errors;
+};
+
+export default Validation;

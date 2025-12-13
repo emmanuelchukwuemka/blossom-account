@@ -19,6 +19,7 @@ interface InputProps {
   showRightIcon?: boolean;
   rightIconAction?: () => void;
   rightIconName?: string;
+  editable?: boolean;
 }
 
 const Input: React.FC<InputProps> = ({
@@ -32,7 +33,8 @@ const Input: React.FC<InputProps> = ({
   value = "",
   showRightIcon = false,
   rightIconAction,
-  rightIconName
+  rightIconName,
+  editable = true,
 }) => {
   var n = ''
  return (  
@@ -53,7 +55,7 @@ const Input: React.FC<InputProps> = ({
         onChangeText={onChangeText}
         placeholder= {Text}
         placeholderTextColor="black"
-     
+        editable={editable}
         //multiline
         keyboardType={KBtype} 
         secureTextEntry={lock}

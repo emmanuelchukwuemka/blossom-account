@@ -10,7 +10,6 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { ScrollView } from "react-native";
-import { AntDesign } from "@expo/vector-icons";
 import { useDispatch, useSelector } from "react-redux";
 import {
   setAvatar,
@@ -28,6 +27,7 @@ import {
   SetAddressId,
 } from "../../../Redux/Stores/appSettings";
 import SignInButton from "../../../components/GetStartedButton";
+import { MaterialIcons } from '@expo/vector-icons';
 import Input from "../../../components/TextInput";
 import { useNavigation, useRouter } from "expo-router";
 import Validation from "util/login/validation";
@@ -134,7 +134,7 @@ const Login = () => {
     <View style={style.container}>
       <View style={style.backIcon}>
         <TouchableOpacity style={style.button} onPress={handleGoBack}>
-          <AntDesign name="arrowleft" size={38} color="black" />
+          <MaterialIcons name="arrow-back" size={44} color="black" />
         </TouchableOpacity>
       </View>
       <Text style={style.headText}>Login to your account</Text>

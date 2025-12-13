@@ -26,6 +26,16 @@ export const StateService = {
     return json.data;
   },
 
+  // Fetch a single state by ID
+  async getStateByCountryId(id: number): Promise<State> {
+    const res = await fetch(`${API_BASE}/api/state/country/${id}`);
+ 
+    if (!res.ok) {
+      throw new Error(`Failed to fetch state with country ID ${id}`);
+    }
+   const json = await res.json();
+    return json.data.states;
+  },
 
 
 };

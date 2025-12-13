@@ -1,440 +1,134 @@
-import React,{useState} from 'react'
-import {View , Text ,StyleSheet ,TouchableOpacity ,Platform,Dimensions} from 'react-native'
-import { ScrollView } from 'react-native-virtualized-view';
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Dimensions,
+} from "react-native";
+import { ScrollView } from "react-native-virtualized-view";
 import { useRouter } from "expo-router";
-import { Ionicons } from '@expo/vector-icons';
-import YourAccountHeader from '../../components/YourAccountHeader';
+import { Ionicons } from "@expo/vector-icons";
+import YourAccountHeader from "../../components/YourAccountHeader";
+import { useSelector } from "react-redux";
 
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
-import { useSelector } from 'react-redux';
+const { width, height } = Dimensions.get("window");
 
+// Reusable Menu Component
+const MenuItem = ({ label, onPress }) => (
+  <TouchableOpacity onPress={onPress}>
+    <View style={styles.menuItem}>
+      <Text style={styles.menuText}>{label}</Text>
+      <Ionicons name="chevron-forward-outline" size={20} color="black" />
+    </View>
+  </TouchableOpacity>
+);
 
+const YourAccount = () => {
+  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn);
+  const navigation = useRouter();
 
-  const YourAccount = () =>
-  {
+  return (
+    <View style={styles.container}>
+      <YourAccountHeader />
 
-    const isLoggedIn = useSelector((state:any) => state.appState.isLoggedIn);
-    const navigation = useRouter()   
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Section Title */}
+        <Text style={styles.headText}>Account Settings</Text>
 
-      return(
-        <View >
-          <YourAccountHeader />
-          <ScrollView>
-          <View >
-           <Text style ={style.headText}> Account Settings </Text>
-           
-          <TouchableOpacity
-            onPress={()=>navigation.navigate("/login")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Login & Security</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-               onPress = {() => navigation.navigate("/coming-soon")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Login With Bloomzon</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-                onPress={()=>navigation.navigate("/signup")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Register A Business Account</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            {
-            /*
-            <TouchableOpacity
-            onPress={()=>navigation.navigate("switchaccount")}
-              >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Bloomzon Buyer/Seller Central</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-              //onPress={()=>navigation.navigate("switchaccount")}
-             >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Switch Account</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            */
-            }
-            <TouchableOpacity
-               onPress = {() => navigation.navigate("/(view)/currency")}
-             >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Change Currency</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
+        {/* Menu List */}
+        <MenuItem
+          label="Login & Security"
+          onPress={() => navigation.navigate("/login")}
+        />
 
-            <TouchableOpacity
-                onPress = {() => navigation.navigate("/coming-soon")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Delete your account</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress = {() => navigation.navigate("/coming-soon")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>My Coupon</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress = {() => navigation.navigate("/(screens)/(Address)/YourAddresses")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>My Address</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress = {() => navigation.navigate("/coming-soon")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Manage Your Profile</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-                onPress = {() => navigation.navigate("/coming-soon")}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Manage Your Accounts/IDs</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-       
-          </View>
-         
-           <View style={{marginBottom:200}}>
+        <MenuItem
+          label="Login With Bloomzon"
+          onPress={() => navigation.navigate("/coming-soon")}
+        />
 
-           </View>
-          </ScrollView>
-        </View>
-      )
-  }
-  const style = StyleSheet.create({
+        <MenuItem
+          label="Register A Business Account"
+          onPress={() => navigation.navigate("/signup")}
+        />
 
-    headText:{
-        marginTop:windowWidth * 0.03,
-        marginBottom:windowWidth * 0.03,
-        marginLeft:windowWidth * 0.03,
-        fontWeight:"600",
-        fontSize:windowWidth * 0.065,
-    },
-      MenusContainer:{
-      flexDirection:'row',
-      alignItems:'center',
-      justifyContent:'space-between',
-      width:windowWidth * 0.95,
-      height:windowWidth * 0.15,
-      backgroundColor:'rgba(255, 255, 255, 0.7)',
-      borderColor:'grey',
-      borderWidth:1,
-      borderBottomWidth:0,
-      marginTop:windowWidth * 0.00,
-      marginLeft:windowWidth * 0.03,
-    },
-    MenusContainerLast:{
-        flexDirection:'row',
-        alignItems:'center',
-        justifyContent:'space-between',
-        width:windowWidth * 0.95,
-        height:windowWidth * 0.11,
-        backgroundColor:'rgba(255, 255, 255, 0.7)',
-        borderColor:'grey',
-        borderWidth:1,
-        borderBottomWidth:1,
-        marginTop:windowWidth * 0.00,
-        marginLeft:windowWidth * 0.03,
-      },
-    MenusText:{
-      color:"black",
-      fontSize:windowWidth * 0.047,
-      fontWeight:'400',
-      marginLeft:windowWidth * 0.03,
+        <MenuItem
+          label="Change Currency"
+          onPress={() => navigation.navigate("/(view)/currency")}
+        />
 
-    }
+        <MenuItem
+          label="Delete Your Account"
+          onPress={() => navigation.navigate("/coming-soon")}
+        />
 
+        <MenuItem
+          label="My Coupon"
+          onPress={() => navigation.navigate("/coming-soon")}
+        />
+
+        <MenuItem
+          label="My Address"
+          onPress={() =>
+            navigation.navigate("/(screens)/(Address)/YourAddresses")
+          }
+        />
+
+        <MenuItem
+          label="Manage Your Profile"
+          onPress={() => navigation.navigate("/coming-soon")}
+        />
+
+        <MenuItem
+          label="Manage Your Accounts/IDs"
+          onPress={() => navigation.navigate("/coming-soon")}
+        />
+
+        {/* Extra bottom spacing */}
+        <View style={{ height: 120 }} />
+      </ScrollView>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F8F8F8",
+  },
+
+  headText: {
+    fontSize: width * 0.055,
+    fontWeight: "600",
+    marginTop: height * 0.02,
+    marginBottom: height * 0.015,
+    marginLeft: width * 0.05,
+  },
+
+  menuItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    width: width * 0.92,
+    alignSelf: "center",
+    height: height * 0.068,
+    backgroundColor: "white",
+    borderRadius: 10,
+    paddingHorizontal: width * 0.04,
+    marginBottom: height * 0.01,
+    borderWidth: 1,
+    borderColor: "#D9D9D9",
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+
+  menuText: {
+    fontSize: width * 0.0425,
+    fontWeight: "400",
+    color: "black",
+  },
 });
-  export default YourAccount;
 
-  /*
-           <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-             >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Subscription & Membership</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-                 <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Shop For Kids By Age</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Teens Program & Teens Account</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-           
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Bloomzon Key Settings</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Bloomzon Logistics</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainerLast}>
-                <Text style={style.MenusText}>Store Analytics</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <Text style ={style.headText}> Payments & Discounts </Text>
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Your Payment</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Bloomzon Wallet</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Bloomzon Coupon</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Bloomzon Coins</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Buy And Manage  Gift Cards</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Your Bloomzon Gifts Cards</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Shop with Point Bonous</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>3rd Parties Credit Card installment</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Choose Later Delivery & Get Reward</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainerLast}>
-                <Text style={style.MenusText}>Buy On Bloomzon & Pick-Up Reward</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <Text style ={style.headText}> Message Center </Text>
-            
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainerLast}>
-                <Text style={style.MenusText}>Your Message to Bloomzon Help Desk</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <Text style ={style.headText}>Notification Settings </Text>
-            
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Orders</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-                   
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Promotion</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Activities</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Deals Or Sales Alert</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Purchase Reminder</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Product on Your Cart Reminder</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainerLast}>
-                <Text style={style.MenusText}>My Inquiries</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <Text style ={style.headText}> Personalized Content </Text>
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>My Profile</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>My Fan Shop</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainerLast}>
-                <Text style={style.MenusText}>Recommendation</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-                 <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Bloomzon Food & Grocery Settings</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-
-            <TouchableOpacity
-             // onPress = {()=>setSettingsDropDownState(~SettingsDropdownState)}
-           >
-            <View style = {style.MenusContainer}>
-                <Text style={style.MenusText}>Manage Content And Device</Text>
-                <Ionicons name="chevron-forward-outline" size={24} color="black" />
-            </View>     
-            </TouchableOpacity>
-*/
+export default YourAccount;

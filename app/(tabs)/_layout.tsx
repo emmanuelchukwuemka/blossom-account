@@ -46,7 +46,7 @@ export default function TabLayout() {
         options={{
           title: "Category",
           tabBarIcon: ({ color }) => (
-            <AntDesign name="appstore-o" size={iconSize} color={color} />
+            <AntDesign name="appstore" size={iconSize} color={color} />
           ),
         }}
       />
@@ -56,7 +56,7 @@ export default function TabLayout() {
           title: "Messages",
           //tabBarBadge: 3,
           tabBarIcon: ({ color, size, focused }) => (
-            <AntDesign name="message1" size={iconSize} color={color} />
+            <AntDesign name="message" size={iconSize} color={color} />
           ),
         }}
       />
@@ -70,7 +70,7 @@ export default function TabLayout() {
             color: "#fff",
           },
           tabBarIcon: ({ color, size, focused }) => (
-            <AntDesign name="shoppingcart" size={iconSize} color={color} />
+            <AntDesign name="shopping-cart" size={iconSize} color={color} />
           ),
         }}
       />

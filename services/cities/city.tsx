@@ -23,4 +23,14 @@ export const CityService = {
     const json = await res.json();
     return json.data;
   },
+
+    // Fetch a single city by ID
+  async getCityByStateId(id: number): Promise<City> {
+    const res = await fetch(`${API_BASE}/api/city/state/${id}`);
+    if (!res.ok) {
+      throw new Error(`Failed to fetch city with ID ${id}`);
+    }
+    const json = await res.json();
+    return json.data.cities;
+  },
 };
