@@ -34,6 +34,8 @@
       "versionCode": 357,
       "permissions": [
         "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
       "config": {
@@ -65,6 +67,9 @@
       "eas": {
         "projectId": "3388c5a7-c7ab-41cc-902c-169c2703aed5"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/3388c5a7-c7ab-41cc-902c-169c2703aed5"
     }
   }
 }

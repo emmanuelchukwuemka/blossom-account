@@ -40,12 +40,12 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
   const [muted, setMuted] = useState<boolean>(false);
   const user_uid=useMemo(() =>Math.floor(Math.random()*9999 ),[])
    const requestPermissions = async () => {
-      if (Platform.OS === 'android') {
-        const granted = await PermissionsAndroid.requestMultiple([
-          PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-        ]);
-        return granted['android.permission.RECORD_AUDIO'] === PermissionsAndroid.RESULTS.GRANTED;
-      }
+      // if (Platform.OS === 'android') {
+      //   const granted = await PermissionsAndroid.requestMultiple([
+      //     PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+      //   ]);
+      //   return granted['android.permission.RECORD_AUDIO'] === PermissionsAndroid.RESULTS.GRANTED;
+      // }
       return true;
     };
   
@@ -86,7 +86,6 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
         engine.registerEventHandler({
           onJoinChannelSuccess: () => {
             console.log('🎉 Audience joined channel');
-            setRemoteUid(UID)//start prevewing once this user  join
           },
           onUserJoined: (_, uid) => {
             console.log(`📡 Broadcaster joined with UID: ${uid}`);
