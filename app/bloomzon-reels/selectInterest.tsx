@@ -16,7 +16,7 @@ const SelectInterest = () => {
                  <SearchInputDefault />
                </View>
         <Browse onPress={()=>{
-            router.replace("/bloomzon-reels/view");
+            router.replace("/bloomzon-reels");
         }}/>
     </View>
     </>
