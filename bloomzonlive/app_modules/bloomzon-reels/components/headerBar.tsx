@@ -29,14 +29,14 @@ const HeaderBar: React.FC<HeaderBarProps> = ({ title,color }) => {
         }
     ]}>
     <TouchableOpacity onPress={()=>{
-     Alert.alert("Comming soon","This module is on the way")
+      router.push("/bloomzon-reels/selectInterest");
 
     }}> 
       <AntDesign name="appstore-o" size={24} color={Colors.white} />
     </TouchableOpacity>
     <TouchableOpacity onPress={()=>{
-      router.push("/bloomzon-reels/selectInterest");
-    }}>
+     Alert.alert("Comming soon","This module is on the way")
+}}>
       <Feather name="plus-square" size={24} color={Colors.white} />
     </TouchableOpacity>
     </View>
