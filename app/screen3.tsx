@@ -52,7 +52,7 @@ const OnboardC = () => {
         </View>
 
         {/* Next button */}
-        <Link href="/(screens)/GetStarted" asChild>
+        <Link href="/(view)/currency" asChild>
           <TouchableOpacity>
             <Image
               style={styles.nextButton}

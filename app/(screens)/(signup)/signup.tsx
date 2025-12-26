@@ -3,9 +3,11 @@ import { StatusBar } from 'expo-status-bar';
 import {StyleSheet,Text,ScrollView, View,Platform, Dimensions,TouchableOpacity,ActivityIndicator, Pressable, Keyboard} from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import CountryPickerModal from 'util/signup/countryPickerModal';
 import { useDispatch } from 'react-redux';
 import { setCountryModal,setCountryID,setStateID,setStateModal,setCityModal} from 'Redux/Stores/appSettings';
+import SuccessModal from 'util/signup/successModal';
 
 import Input from '../../../components/TextInput';
 import SignInButton from '../../../components/GetStartedButton';
@@ -21,9 +23,9 @@ const windowHeight = Dimensions.get('window').height;
 
 
 const SignUp = () => {
-  const navigation = useRouter();
-    const dispatch = useDispatch();
 
+  const navigation = useRouter();
+  const dispatch = useDispatch();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -42,13 +44,12 @@ const SignUp = () => {
   const [error, setError] = useState({firstName: '',lastName: '',email: '',phone: '',city: '',state: '',country: '',Password: '',CPassword: '',acceptTerms: ''});
 
   const [loading, setLoading] = useState(false);
-  const [respone, setResponse] = useState<{ success?: boolean; message?: string }>({});
-  const [emailExisted, setEmailExisted] = useState(false);
+  const [response, setResponse] = useState<{ success?: boolean; message?: string }>({});
+ const [showSuccess, setShowSuccess] = useState(false);
   const [errorStatus, setErrorStatus] = useState(false);
 
-  // --------------------
+
   // Password visibility
-  // --------------------
   const [lock, setLock] = useState(true);
   const [rightIcon, setRightIcon] = useState('eye-off');
   const togglePasswordVisibility = () => {
@@ -84,10 +85,13 @@ const SignUp = () => {
       setCityDisabled(false);//make city dropdown visible after state selection
       setCity("");
   }
-  // --------------------
-  // Submit form
-  // --------------------
+
+
+
+    // Submit form
   const SubmitFormData = async () => {
+
+
     const validationErrors = Validation({firstName,lastName,email,phone,city,state,country,Password,CPassword,acceptTerms});
 
     setError(validationErrors);
@@ -102,26 +106,50 @@ const SignUp = () => {
     try {
       const response = await SignUpService.createAccount(payload);
       setResponse(response);
+      console.log(response)
     } catch (err) {
-      console.error('Signup error:', err);
+      console.log('Signup error:', err);
     } finally {
       setLoading(false);
     }
   };
 
- // --------------------
+
   // Submit form
-  // --------------------
+ 
 
   useEffect(() => {
-    if (respone.success==true) {
+    if (response.success==true) {
       setErrorStatus(false);
-      navigation.replace('/login');
-    } else  {
+      setShowSuccess(true);
+    } else if(response.message=="Email already exists. Please use a different email or login."){ 
+      setError((prev) => ({ ...prev, email: "Email already exists. Please use a different email or login." }));
       setErrorStatus(true);
+       setShowSuccess(false);
+    }else if(response.message==="Phone number already exists. Please use a different phone number"){
+       setError((prev) => ({ ...prev, phone: "Phone number already exists. Please use a different phone number." }));
+      setErrorStatus(true);
+      setShowSuccess(false);
+    }else{
+      setErrorStatus(true);
+      setShowSuccess(false);
     }
-  }, [respone]);
+  }, [response]);
 
+
+  //Real time email validation
+
+  useEffect(() => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!email) {
+    setError((prev) => ({ ...prev, email: "" }));
+  } else if (!emailRegex.test(email.trim())) {
+    setError((prev) => ({ ...prev, email: "Invalid email address" }));
+  } else {
+    setError((prev) => ({ ...prev, email: "" }));
+  }
+}, [email]);
 
 
 
@@ -129,12 +157,13 @@ const SignUp = () => {
     <View style={style.container}>
       <View style={style.backIcon}>
         <TouchableOpacity onPress={() => navigation.replace('/GetStarted')}>
-         <MaterialIcons name="arrow-back" size={44} color="black" />
+        <MaterialCommunityIcons name="keyboard-backspace" size={34} color="black" />
         </TouchableOpacity>
       </View>
       <CountryPickerModal  visible={true} onClose={() => dispatch(setCountryModal(false))} onSelectCountry={(country) => countryAction(country)} />
       <StatePickerModal  visible={true} onClose={() => dispatch(setStateModal(false))} onSelectState={(state) => stateAction(state)}/>
       <CityPickerModal  visible={true} onClose={() => dispatch(setCityModal(false))} onSelectCity={(city) => {setCity(city.name); setCityID(city.id);}}/>
+      <SuccessModal visible={showSuccess} onClose={() => navigation.replace('/login')} />
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <Text style={style.headText}>Create an account</Text>
 
@@ -249,7 +278,7 @@ const SignUp = () => {
 
         {errorStatus&& (
           <Text style={{ color: 'red', textAlign: 'center', fontWeight: 'bold', marginTop: 5 }}>
-           {respone.message}
+           {response.message}
           </Text>
         )}
 

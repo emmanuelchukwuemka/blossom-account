@@ -28,6 +28,7 @@ import {
 } from "../../../Redux/Stores/appSettings";
 import SignInButton from "../../../components/GetStartedButton";
 import { MaterialIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import Input from "../../../components/TextInput";
 import { useNavigation, useRouter } from "expo-router";
 import Validation from "util/login/validation";
@@ -53,6 +54,11 @@ const Login = () => {
   const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn);
 
   const [loading, setLoading] = useState(false);
+  const [response, setResponse] = useState<{ success?: boolean; message?: string }>({});
+ const [showSuccess, setShowSuccess] = useState(false);
+  const [errorStatus, setErrorStatus] = useState(false);
+
+
   const [emailExisted, setEmailExisted] = useState(1);
   const router = useRouter();
   const navigation = useNavigation();
@@ -80,6 +86,12 @@ const Login = () => {
 
   const SignIn = async () => {
     setError(Validation({ email, password }));
+     const validationErrors = Validation({email,password});
+    
+        setError(validationErrors);
+    
+        const hasErrors = Object.values(validationErrors).some((v) => v !== '');
+        if (hasErrors) return;
 
     if (error.email === "" && error.password === "") {
       setLoading(true);
@@ -91,20 +103,39 @@ const Login = () => {
     }
   };
 
-  const SignOut = async () => {
-    setLoading(false);
-    dispatch(setIsLoggedIn(false));
-    dispatch(SetEmail(""));
-    dispatch(setFirstName(""));
-    dispatch(setLastName(""));
-    dispatch(setPhone(""));
-    dispatch(setCityID(""));
-    dispatch(setID(-1));
-    dispatch(setAvatar(""));
-    dispatch(SetAddress(""));
-    dispatch(SetAddressId(null));
-    router.replace("/");
-  };
+
+    useEffect(() => {
+      if (state.success==true) {
+        setErrorStatus(false);
+        setShowSuccess(true);
+      } else if(state.message=="Invalid email format."){ 
+        setError((prev) => ({ ...prev, email: "Invalid email format" }));
+        setErrorStatus(true);
+         setShowSuccess(false);
+      }else if(state.message==="Phone number already exists. Please use a different phone number"){
+         setError((prev) => ({ ...prev, phone: "Phone number already exists. Please use a different phone number." }));
+        setErrorStatus(true);
+        setShowSuccess(false);
+      }else{
+        setErrorStatus(true);
+        setShowSuccess(false);
+      }
+    }, [state]);
+  
+  //Real time email validation
+
+  useEffect(() => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!email) {
+    setError((prev) => ({ ...prev, email: "" }));
+  } else if (!emailRegex.test(email.trim())) {
+    setError((prev) => ({ ...prev, email: "Invalid email address" }));
+  } else {
+    setError((prev) => ({ ...prev, email: "" }));
+  }
+}, [email]);
+
 
   useEffect(() => {
     if (state.success === true) {
@@ -124,17 +155,37 @@ const Login = () => {
       dispatch(setAvatar(picture));
       dispatch(setAccessToken(state.data.accessToken));
       router.navigate("/home");
-    } else if (state.success === false) {
-      //Incorrect password
+    } else if(state.message === "Incorrect email or password"){ 
+      setError((prev) => ({ ...prev, email: "Incorrect email or password" }));
+       setError((prev) => ({ ...prev, password: "Incorrect email or password" }));
+      setErrorStatus(true);
+       setShowSuccess(false);
       setLoading(false);
+      console.log(state);
     }
   }, [state]);
+
+
+  const SignOut = async () => {
+    setLoading(false);
+    dispatch(setIsLoggedIn(false));
+    dispatch(SetEmail(""));
+    dispatch(setFirstName(""));
+    dispatch(setLastName(""));
+    dispatch(setPhone(""));
+    dispatch(setCityID(""));
+    dispatch(setID(-1));
+    dispatch(setAvatar(""));
+    dispatch(SetAddress(""));
+    dispatch(SetAddressId(null));
+    router.replace("/");
+  };
 
   return (
     <View style={style.container}>
       <View style={style.backIcon}>
         <TouchableOpacity style={style.button} onPress={handleGoBack}>
-          <MaterialIcons name="arrow-back" size={44} color="black" />
+         <MaterialCommunityIcons name="keyboard-backspace" size={34} color="black" />
         </TouchableOpacity>
       </View>
       <Text style={style.headText}>Login to your account</Text>
@@ -150,13 +201,7 @@ const Login = () => {
             onChangeText={(data) => setEmail(data)}
             bdColor={emailExisted === 1 ? "grey" : "red"}
           />
-          <Text>
-            {error.email !== "" ? (
-              <Text style={style.errorText}>{error.email}</Text>
-            ) : (
-              ""
-            )}
-          </Text>
+            {error.email !== '' && <Text style={style.errorText}>{error.email}</Text>}
           <Input
             Text={"password"}
             iconName="lock"
@@ -255,7 +300,7 @@ const style = StyleSheet.create({
   },
   headText: {
     fontWeight: "bold",
-    fontSize: Platform.OS === "ios" ? windowWidth * 0.07 : windowWidth * 0.07,
+    fontSize: Platform.OS === "ios" ? windowWidth * 0.05 : windowWidth * 0.05,
     marginTop: Platform.OS === "ios" ? windowWidth * 0.02 : windowWidth * 0.02,
     marginBottom:
       Platform.OS === "ios" ? windowWidth * 0.02 : windowWidth * 0.02,

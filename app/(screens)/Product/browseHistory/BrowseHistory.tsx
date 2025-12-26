@@ -1,5 +1,5 @@
 
-import Header from "../ProductDetails/Header"
+import Header from "../../../Account/Header"
 import React,{useState,useEffect,useRef} from "react"
 import {View,StyleSheet,} from "react-native";
 import { useSelector } from "react-redux"
@@ -8,6 +8,8 @@ import LoginRedirect from "components/LoginRedirect";
 import List from './List';
 import ProductSkeleton from '../../../../Home/Products/Skeleton/Product.Skeleton'
 import BrowsingHistoryService from "services/browsehistory/browseHistory";
+import AddToCartModal from "Home/Products/addToCartModal";
+import MoreLikeModal from "Home/Products/MoreLikeModal";
 
 const BrowseHistory = () => {
 
@@ -38,7 +40,9 @@ const BrowseHistory = () => {
 
     return(
          <View style={{alignItems:'center',flex:1}}>  
-              <Header  />         
+              <Header  /> 
+              <AddToCartModal />  
+              <MoreLikeModal />    
               
               {
                isLoggedIn?<>{loading?<ProductSkeleton isLoading={loading} />:<List  data = {history} />}</>:<LoginRedirect />

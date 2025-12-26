@@ -44,7 +44,7 @@ const YourAccount = () => {
 
         <MenuItem
           label="Login With Bloomzon"
-          onPress={() => navigation.navigate("/coming-soon")}
+          onPress={() => navigation.navigate("/Account/AccountSettings/LoginWithBloomzon")}
         />
 
         <MenuItem
@@ -59,12 +59,12 @@ const YourAccount = () => {
 
         <MenuItem
           label="Delete Your Account"
-          onPress={() => navigation.navigate("/coming-soon")}
+          onPress={() => navigation.navigate("/Account/AccountSettings/DeleteAccount")}
         />
 
         <MenuItem
           label="My Coupon"
-          onPress={() => navigation.navigate("/coming-soon")}
+          onPress={() => navigation.navigate("/Account/AccountSettings/MyCoupon")}
         />
 
         <MenuItem
@@ -76,13 +76,9 @@ const YourAccount = () => {
 
         <MenuItem
           label="Manage Your Profile"
-          onPress={() => navigation.navigate("/coming-soon")}
+          onPress={() => navigation.navigate("/Account/AccountSettings/ManageProfile")}
         />
 
-        <MenuItem
-          label="Manage Your Accounts/IDs"
-          onPress={() => navigation.navigate("/coming-soon")}
-        />
 
         {/* Extra bottom spacing */}
         <View style={{ height: 120 }} />

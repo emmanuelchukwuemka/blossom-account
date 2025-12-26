@@ -6,7 +6,8 @@ import { EvilIcons } from '@expo/vector-icons';
 import { useSelector } from "react-redux";
 import { useNavigation, useRouter } from "expo-router";
 import { CurrencyService } from "services/currency/currency";
-
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import BackButton from "components/handleGoBack";
 
 const SelectCurrency =()=>{
 
@@ -66,14 +67,15 @@ const SelectCurrency =()=>{
 
     return(
       <View style={style.container}>   
-        <View  style={{marginTop:M(0.15),marginLeft:-M(0.25),display:'flex',flexDirection:"row"}}>
+        <View  style={{marginTop:M(0.15),marginLeft:-M(0.35),display:'flex',flexDirection:"row"}}>
          <TouchableOpacity
              onPress={()=>handleGoBack()}
           >
-            <EvilIcons name="chevron-left"  style={{marginLeft:M(0.005)}}size={54} color="black" />
+            <MaterialCommunityIcons name="keyboard-backspace" size={34} color="black" />
          </TouchableOpacity>
-         <Text style={{textAlign:"center",color:"black",fontWeight:"normal",fontSize:25,marginLeft:M(0.18),marginTop:H(0.01,0.01)}}>Select Currency</Text>
+         <Text style={{textAlign:"center",color:"black",fontWeight:"normal",fontSize:20,marginLeft:M(0.18),marginTop:H(0.01,0.01)}}>Select Currency</Text>
         </View>
+
 
         <View style={{flexDirection:"row",width:"100%",alignContent:"center",justifyContent:"center",marginTop:-55}}> 
           <View style = {style.search}>

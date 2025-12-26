@@ -24,6 +24,9 @@ const Validation = ({
     acceptTerms: "",
   };
 
+  // Email regex (safe & practical)
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   // First Name
   if (!firstName) {
     errors.firstName = "First name is required";
@@ -37,6 +40,8 @@ const Validation = ({
   // Email
   if (!email) {
     errors.email = "Email is required";
+  } else if (!emailRegex.test(email.trim())) {
+    errors.email = "Invalid email address";
   }
 
   // Phone
@@ -65,7 +70,9 @@ const Validation = ({
   }
 
   // Confirm Password
-  if (Password !== CPassword) {
+  if (!CPassword) {
+    errors.CPassword = "Confirm password is required";
+  } else if (Password !== CPassword) {
     errors.CPassword = "Passwords do not match";
   }
 

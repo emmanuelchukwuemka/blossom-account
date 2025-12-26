@@ -75,7 +75,7 @@ const AccountMenu = () => {
             <TouchableOpacity
               style={style.button}
               //onPress = {() => navigation.navigate("SaveForLater")}
-              onPress={() => navigation.navigate("/coming-soon")}
+              onPress={() => navigation.navigate("/Account/YourList/Favorite")}
             >
               <FontAwesome5 name="clipboard-list" size={24} color="orange" />
               <Text style={style.buttonText}>Your List/Favourite</Text>
@@ -98,7 +98,7 @@ const AccountMenu = () => {
 
           <TouchableOpacity
             style={style.button}
-            onPress={() => navigation.navigate("/Order")}
+            onPress={() => navigation.navigate("/Account/OrderHistory/OrderHistory")}
             //onPress={() => navigation.navigate("/coming-soon")}
           >
             <FontAwesome name="shopping-cart" size={24} color="blue" />

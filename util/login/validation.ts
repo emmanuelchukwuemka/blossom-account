@@ -1,20 +1,25 @@
+const Validation = ({ email, password }) => {
+  const errors = {
+    email: "",
+    password: "",
+  };
 
-    const Validation = ({email,password}) => {
+  // Email regex (safe & widely used)
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      const errors = {
-        email: "",
-        password: "",
-      };
+  // Email validation
+  if (!email) {
+    errors.email = "Email is required";
+  } else if (!emailRegex.test(email.trim())) {
+    errors.email = "Invalid email address";
+  }
 
-      if (!email) {
-        errors.email = "Email is required";
-      }
+  // Password validation
+  if (!password) {
+    errors.password = "Password is required";
+  }
 
-      if (!password) {
-        errors.password = "Password is required";
-      }
+  return errors;
+};
 
-      return errors;
-    };
-
-    export default Validation;
+export default Validation;
