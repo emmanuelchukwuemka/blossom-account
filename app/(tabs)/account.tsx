@@ -23,7 +23,6 @@ const windowHeight = Dimensions.get("window").height;
 import { setAvatar } from "../../Redux/Stores/appSettings";
 import { Loading } from "../../components/ActivityIndicator/Loading";
 import AccountService from "../../services/account/accountService";
-import { syncCartWithServer } from "Redux/thunks/cart.thunks";
 import { AppDispatch } from "Redux/store";
 
 const AccountMenu = () => {
@@ -86,7 +85,7 @@ const AccountMenu = () => {
           <TouchableOpacity
             style={style.button}
             //onPress = {() => navigation.navigate("buyagain")}
-            onPress={() => navigation.navigate("/coming-soon")}
+            onPress={() => navigation.navigate("/Account/BuyAgain")}
           >
             <MaterialCommunityIcons
               name="file-document-multiple"
@@ -106,25 +105,8 @@ const AccountMenu = () => {
           </TouchableOpacity>
         </View>
         <View style={style.container1}>
-          <TouchableOpacity
-            style={style.button}
-            //onPress = {() => navigation.navigate("CurrencyDropDown")}
-            onPress={() => navigation.navigate("/coming-soon")}
-          >
-            <AntDesign name="idcard" size={24} color="red" />
-            <Text style={style.buttonText}>Following</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={style.button}
-            onPress={() => navigation.navigate("/coming-soon")}
-          >
-            <MaterialCommunityIcons
-              name="wallet-giftcard"
-              size={24}
-              color="orange"
-            />
-            <Text style={style.buttonText}>Gift Cards</Text>
-          </TouchableOpacity>
+        
+      
         </View>
 
         <View style={style.container1}>

@@ -64,6 +64,7 @@ const OrderHistory: React.FC = () => {
 
       const result = await response.json();
       setOrderdata(result.data);
+      console.log("Orderdata==>", orderdata);
 
       if (result.success) {
         const formattedOrders: OrderUI[] = result.data.map(
@@ -157,7 +158,7 @@ const OrderHistory: React.FC = () => {
       </View>
 
       {loading ? (
-        <ActivityIndicator size="large" color="#16A34A" />
+        <ActivityIndicator size="large" color="#F67F00" />
       ) : orders.length === 0 ? (
         <Text style={styles.emptyText}>No orders found</Text>
       ) : (
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
   amount: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#16A34A",
+    color: "black",
   },
 
   statusBadge: {

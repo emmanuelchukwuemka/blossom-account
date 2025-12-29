@@ -14,8 +14,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { setAddToCartModalVisible } from "../../Redux/Stores/appSettings";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import ProductService from "services/products/productServices";
-import Cart from "components/cart/Cart";
-import { ProductOptions } from "components/cart/ProductOptions";
+
+
 
 const AddToCartModal = () => {
   const dispatch = useDispatch();
@@ -107,14 +107,14 @@ const AddToCartModal = () => {
 
         {/* Content */}
         <View style={styles.content}>
-          <Cart />
+
           {isBusy || !product ? (
             <ActivityIndicator size="large" color="#FF6B35" />
           ) : (
             <View>
               <ProductImages />
               <ProductBasicInfo />
-              <ProductOptions product={product} />
+        
             </View>
           )}
         </View>

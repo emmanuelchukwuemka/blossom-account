@@ -167,7 +167,7 @@ const Login = () => {
 
 
   const SignOut = async () => {
-    setLoading(false);
+
     dispatch(setIsLoggedIn(false));
     dispatch(SetEmail(""));
     dispatch(setFirstName(""));
@@ -178,6 +178,13 @@ const Login = () => {
     dispatch(setAvatar(""));
     dispatch(SetAddress(""));
     dispatch(SetAddressId(null));
+    
+    /* if (error.email === "" && error.password === "") {
+      setLoading(true);
+      const response = await LoginService.logout({ email: `${email}`,password: `${password}`});
+    }
+      */
+    setLoading(false);
     router.replace("/");
   };
 

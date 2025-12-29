@@ -5,25 +5,17 @@ import { Feather } from "@expo/vector-icons";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { useDispatch, useSelector } from "react-redux";
 import { selectCartTotalItems } from "util/selectors/cart";
+import { useGetCartQuery, useSelectAllMutation } from '../../Redux/Stores/cartApi'
 import { AppDispatch } from "Redux/store";
 import React from "react";
-import { syncCartWithServer } from "Redux/thunks/cart.thunks";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+
 
 export default function TabLayout() {
   const iconSize = 20; // Set a default icon size
   const dispatch = useDispatch<AppDispatch>();
   const userID = useSelector((data: any) => data.appState.userID);
-  const totalItems = useSelector(selectCartTotalItems("mainCart"));
-  const hasSyncedRef = React.useRef(false);
+  const { data: cart = [], isLoading } = useGetCartQuery(userID)
 
-  React.useEffect(() => {
-    if (userID && !hasSyncedRef.current) {
-      hasSyncedRef.current = true;
-      dispatch(syncCartWithServer(userID));
-      console.log("Syncing cart for userID:", userID);
-    }
-  }, [userID, dispatch]);
 
   return (
     <Tabs
@@ -64,7 +56,7 @@ export default function TabLayout() {
         name="cart"
         options={{
           title: "Cart",
-          tabBarBadge: totalItems > 0 ? totalItems : undefined,
+          tabBarBadge: cart.length > 0 ? cart.length : 0,
           tabBarBadgeStyle: {
             backgroundColor: "rgb(255,145,0)",
             color: "#fff",

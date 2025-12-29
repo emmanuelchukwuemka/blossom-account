@@ -1,57 +1,110 @@
-import React from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Platform, Dimensions } from 'react-native';
-import { useSelector } from 'react-redux';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import SignInButton from './GetStartedButton';
-import { useRouter } from 'expo-router';
+import React from 'react'
+import { StatusBar } from 'expo-status-bar'
+import {
+  StyleSheet,
+  Text,
+  View,
+  Dimensions
+} from 'react-native'
+import { useSelector } from 'react-redux'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
+import { useRouter } from 'expo-router'
+import SignInButton from './GetStartedButton'
 
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
+const { width, height } = Dimensions.get('window')
 
 const LoginRedirect = () => {
-  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn);
-  const navigation = useRouter();
+  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
+  const router = useRouter()
 
   const handleSignIn = () => {
-    navigation.replace('/login');
-  };
+    router.replace('/login')
+  }
+
+  if (isLoggedIn) return null
 
   return (
-    <View style={style.container}>
-      <View style={style.iconContainer}>
-        <MaterialCommunityIcons name="account-lock-outline" size={80} color="#F67F00" />
-      </View>
-
-      <Text style={style.headText}>Please Sign in to access this feature</Text>
-
-      <SignInButton title="Sign in" Onpress={handleSignIn}  />
-
+    <View style={styles.container}>
       <StatusBar style="dark" />
+
+      <View style={styles.card}>
+        <View style={styles.iconWrapper}>
+          <MaterialCommunityIcons
+            name="account-lock-outline"
+            size={72}
+            color="#F67F00"
+          />
+        </View>
+
+        <Text style={styles.title}>
+          Login Required
+        </Text>
+
+        <Text style={styles.subtitle}>
+          You need to sign in to view and manage your cart items.
+        </Text>
+
+        <View style={styles.buttonWrapper}>
+          <SignInButton
+            title="Sign in to continue"
+            Onpress={handleSignIn}
+          />
+        </View>
+      </View>
     </View>
-  );
-};
+  )
+}
 
-const style = StyleSheet.create({
+export default LoginRedirect
+const styles = StyleSheet.create({
   container: {
-    display: 'flex',
     flex: 1,
-    justifyContent: 'center',
-    marginHorizontal: windowWidth * 0.05,
-
-  },
-  iconContainer: {
+    backgroundColor: '#F8FAFC',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: windowHeight * 0.03,
+    paddingHorizontal: width * 0.06
   },
-  headText: {
-    fontWeight: 'bold',
-    fontSize: windowWidth * 0.055,
-    textAlign: 'center',
-    color: '#333',
-    marginBottom: windowHeight * 0.04,
-  },
-});
 
-export default LoginRedirect;
+  card: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    paddingVertical: height * 0.05,
+    paddingHorizontal: width * 0.06,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 4
+  },
+
+  iconWrapper: {
+    backgroundColor: '#FFF3E6',
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: height * 0.025
+  },
+
+  title: {
+    fontSize: width * 0.06,
+    fontWeight: '700',
+    color: '#111',
+    marginBottom: 8,
+    textAlign: 'center'
+  },
+
+  subtitle: {
+    fontSize: width * 0.04,
+    color: '#666',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: height * 0.04
+  },
+
+  buttonWrapper: {
+    width: '100%'
+  }
+})
