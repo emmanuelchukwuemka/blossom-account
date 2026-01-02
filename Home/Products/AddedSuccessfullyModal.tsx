@@ -3,7 +3,6 @@ import {View ,StyleSheet,Text, Modal,Pressable,Platform,Dimensions,TouchableOpac
 import { useDispatch,useSelector } from "react-redux"
 import { setAddToCartModalVisible,setAddToCartSuccessfullyModalVisible} from "../../Redux/Stores/appSettings"
 import { Ionicons } from '@expo/vector-icons';
-import { addToCart } from "../../Redux/Stores/cartStore";
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 import { M } from "../../components/Styles/style";

@@ -8,11 +8,17 @@ import {
 import { MaterialIcons } from '@expo/vector-icons'
 import { useSelector } from 'react-redux'
 import LoginRedirect from '../../components/LoginRedirect'
+import {
+  convertFromUSD,
+} from "../../components/CurrencyConverter";
+import { NumberFormatter } from "../../components/NumberFormerter";
 
 const CartItem = ({ item }: any) => {
  
-     const userId = useSelector((state: any) => state.appState.userID)
-     const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
+  const userId = useSelector((state: any) => state.appState.userID)
+  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
+  const userCurrency = useSelector((data: any) => data.appState.userCurrency);
+  const userCurrencySymbol = useSelector((data: any) => data.appState.userCurrencySymbol);
   const [updateQty] = useUpdateQuantityMutation()
   const [toggle] = useToggleSelectMutation()
   const [remove] = useRemoveItemMutation()
@@ -51,7 +57,12 @@ const CartItem = ({ item }: any) => {
             <Text style={{ fontWeight: '600' }}>Color:</Text> {item.color}
           </Text>
 
-          <Text style={styles.price}>${item.product_price}</Text>
+          <Text style={styles.price}> {userCurrencySymbol}{NumberFormatter(
+                            convertFromUSD(
+                              Number(item.product_price),
+                              userCurrency
+                            )
+                          )}</Text>
         </View>
       </View>
 

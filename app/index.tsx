@@ -47,9 +47,9 @@ const OnboardA = () => {
   dispatch(setCityModal(false));
   dispatch(setCountryModal(false));
   dispatch(setStateModal(false));
-  dispatch(setCurrencyName(""));
-  dispatch(setCurrencySymbol(""));
-  dispatch(setCurrency(""));
+  //dispatch(setCurrencyName(""));
+  //dispatch(setCurrencySymbol(""));
+  //dispatch(setCurrency(""));
 
   const fetchExchangeRates = async () => {
     try {

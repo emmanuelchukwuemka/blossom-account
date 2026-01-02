@@ -12,7 +12,6 @@ import {
 import { useSelector, useDispatch } from "react-redux";
 
 import {
-  convertFromProductCurrency,
   convertFromUSD,
 } from "../../components/CurrencyConverter";
 import { NumberFormatter } from "../../components/NumberFormerter";
@@ -172,9 +171,8 @@ const ProductCard = ({ data }) => {
               <Text style={styles.price}>
                 {userCurrencySymbol}
                 {NumberFormatter(
-                  convertFromProductCurrency(
+                  convertFromUSD(
                     data.base_price,
-                    data?.currency?.code || "USD",
                     userCurrency
                   )
                 )}
@@ -195,6 +193,8 @@ const ProductCard = ({ data }) => {
             <TouchableOpacity
               onPress={() => {
                 sendData();
+                console.log(data);
+                dispatch(setModalProduct(data));
                 dispatch(setAddToCartModalVisible(true));
               }}
               style={styles.addToCartContainer}

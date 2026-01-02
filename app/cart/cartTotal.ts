@@ -1,4 +1,9 @@
-export const cartTotal = (items) =>
-  items
-    .filter(i => i.is_selected)
-    .reduce((sum, i) => sum + i.product_price * i.quantity, 0)
+export const cartTotal = (cart: any[] = []) => {
+  if (!Array.isArray(cart) || cart.length === 0) return 0
+
+  return cart.reduce(
+    (sum, item) =>
+      sum + Number(item.product_price || 0) * Number(item.quantity || 0),
+    0
+  )
+}

@@ -6,11 +6,16 @@ import { cartTotal } from '../cart/cartTotal'
 import { useSelector } from 'react-redux'
 import SkeletonCartItem from '../cart/cartSkeleton'
 import LoginRedirect from '../../components/LoginRedirect'
-
+import { convertFromUSD } from '../../components/CurrencyConverter'
+import { NumberFormatter } from '../../components/NumberFormerter'
 
 const Cart = () => {
   const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
   const userId = useSelector((state: any) => state.appState.userID)
+  const userCurrency = useSelector((state: any) => state.appState.userCurrency)
+  const userCurrencySymbol = useSelector(
+    (state: any) => state.appState.userCurrencySymbol
+  )
 
   // Don’t call cart API if not logged in
   const { data: cart = [], isLoading } = useGetCartQuery(userId, {
@@ -25,6 +30,22 @@ const Cart = () => {
 
   const allSelected =
     cart.length > 0 && cart.every(item => item.is_selected)
+
+  /* ================= SAFE SUBTOTAL CALC ================= */
+
+  const subtotalUSD = Number(cartTotal(cart)) || 0
+
+  const convertedSubtotal =
+    typeof userCurrency === 'string'
+      ? convertFromUSD(subtotalUSD, userCurrency)
+      : subtotalUSD
+
+  const formattedSubtotal =
+    typeof convertedSubtotal === 'number' && !isNaN(convertedSubtotal)
+      ? NumberFormatter(convertedSubtotal)
+      : '0.00'
+
+  /* ====================================================== */
 
   return (
     <View style={styles.container}>
@@ -56,28 +77,30 @@ const Cart = () => {
         />
       )}
 
-   {/* Footer */}
-{!isLoading && cart.length > 0 && (
-  <View style={styles.footer}>
-    <View style={styles.subtotalRow}>
-      <Text style={styles.subtotalLabel}>Subtotal</Text>
-      <Text style={styles.subtotalAmount}>
-        ${cartTotal(cart)}
-      </Text>
-    </View>
+      {/* Footer */}
+      {!isLoading && cart.length > 0 && (
+        <View style={styles.footer}>
+          <View style={styles.subtotalRow}>
+            <Text style={styles.subtotalLabel}>Subtotal</Text>
+            <Text style={styles.subtotalAmount}>
+              {userCurrencySymbol || '₦'}
+              {formattedSubtotal}
+            </Text>
+          </View>
 
-    <View style={styles.checkoutButton}>
-      <Text style={styles.checkoutText}>
-        Proceed to Checkout ({cart.length} items)
-      </Text>
-    </View>
-  </View>
-)}
+          <View style={styles.checkoutButton}>
+            <Text style={styles.checkoutText}>
+              Proceed to Checkout ({cart.length} items)
+            </Text>
+          </View>
+        </View>
+      )}
     </View>
   )
 }
 
 export default Cart
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,

@@ -1,27 +1,30 @@
-import { Tabs } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import { AntDesign } from "@expo/vector-icons";
-import { Feather } from "@expo/vector-icons";
-import { FontAwesome5 } from "@expo/vector-icons";
-import { useDispatch, useSelector } from "react-redux";
-import { selectCartTotalItems } from "util/selectors/cart";
-import { useGetCartQuery, useSelectAllMutation } from '../../Redux/Stores/cartApi'
-import { AppDispatch } from "Redux/store";
-import React from "react";
-
+import { Tabs } from "expo-router"
+import { AntDesign, Feather, FontAwesome5 } from "@expo/vector-icons"
+import { useSelector } from "react-redux"
+import { useGetCartQuery } from "../../Redux/Stores/cartApi"
+import React from "react"
 
 export default function TabLayout() {
-  const iconSize = 20; // Set a default icon size
-  const dispatch = useDispatch<AppDispatch>();
-  const userID = useSelector((data: any) => data.appState.userID);
-  const { data: cart = [], isLoading } = useGetCartQuery(userID)
+  const iconSize = 20
 
+  // ✅ ALWAYS RUN HOOKS
+  const userID = useSelector((state: any) => state.appState.userID)
+  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
+
+  // ✅ SAFE: always pass a number
+  const {
+    data: cart = [],
+  } = useGetCartQuery(Number(userID) || 0)
+
+  // ✅ compute badge safely
+  const cartCount =
+    isLoggedIn && Array.isArray(cart) ? cart.length : 0
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: "rgb(255,145,0)", // iOS blue
+        tabBarActiveTintColor: "rgb(255,145,0)",
       }}
     >
       <Tabs.Screen
@@ -33,6 +36,7 @@ export default function TabLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
         name="category"
         options={{
@@ -42,30 +46,32 @@ export default function TabLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
         name="messages"
         options={{
           title: "Messages",
-          //tabBarBadge: 3,
-          tabBarIcon: ({ color, size, focused }) => (
+          tabBarIcon: ({ color }) => (
             <AntDesign name="message" size={iconSize} color={color} />
           ),
         }}
       />
+
       <Tabs.Screen
         name="cart"
         options={{
           title: "Cart",
-          tabBarBadge: cart.length > 0 ? cart.length : 0,
+          tabBarBadge: cartCount > 0 ? cartCount : undefined,
           tabBarBadgeStyle: {
             backgroundColor: "rgb(255,145,0)",
             color: "#fff",
           },
-          tabBarIcon: ({ color, size, focused }) => (
+          tabBarIcon: ({ color }) => (
             <AntDesign name="shopping-cart" size={iconSize} color={color} />
           ),
         }}
       />
+
       <Tabs.Screen
         name="account"
         options={{
@@ -76,5 +82,5 @@ export default function TabLayout() {
         }}
       />
     </Tabs>
-  );
+  )
 }

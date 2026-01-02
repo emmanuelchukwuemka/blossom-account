@@ -67,7 +67,7 @@ const Home = () => {
         <Category />
         <Explore />
         <MoreLikeModal />
-        <AddToCartModal />
+        <AddToCartModal  />
         <AddressModal />
       </ScrollView>
     </View>
