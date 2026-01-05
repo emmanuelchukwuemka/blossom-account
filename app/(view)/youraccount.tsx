@@ -54,7 +54,7 @@ const YourAccount = () => {
 
         <MenuItem
           label="Change Currency"
-          onPress={() => navigation.navigate("/(view)/currency")}
+          onPress={() => navigation.navigate("/Account/Currency/currency")}
         />
 
         <MenuItem

@@ -18,10 +18,17 @@ import {
   useAddToCartMutation,
   useGetCartQuery
 } from '../../Redux/Stores/cartApi'
+import { NumberFormatter } from "../../components/NumberFormerter";
 
 const AddToCartModal = () => {
-  const dispatch = useDispatch()
 
+
+  const dispatch = useDispatch()
+   
+    let userCurrencySymbol = useSelector(
+      (data:any) => data.appState.userCurrencySymbol
+    );
+    const price = useSelector((data:any) => data.appState.addToCartmodalPrice);
   const visible = useSelector(
     (state: any) => state.appState.addToCartmodalVisible
   )
@@ -98,7 +105,7 @@ const AddToCartModal = () => {
         product: payload
       }).unwrap()
 
-      dispatch(setAddToCartModalVisible(false))
+     dispatch(setAddToCartModalVisible(false))
     } catch (err) {
       Alert.alert('Error', 'Failed to add to cart')
     }
@@ -109,12 +116,12 @@ const AddToCartModal = () => {
       <View style={styles.overlay}>
         <View style={styles.sheet}>
 
-          {/* ================= HEADER ================= */}
+   
           <View style={styles.header}>
             <Text style={styles.headerTitle}>Add to Cart</Text>
 
             <View style={styles.headerActions}>
-              {/* Cart Icon EXACT DESIGN */}
+              {/* Cart Icon DESIGN */}
               <View style={styles.cartContainer}>
                 <Ionicons name="cart" size={22} color="#4CAF50" />
 
@@ -147,7 +154,9 @@ const AddToCartModal = () => {
           />
 
           <Text style={styles.title}>{product.name}</Text>
-          <Text style={styles.price}>₦{totalPrice.toFixed(2)}</Text>
+          <Text style={styles.price}>{userCurrencySymbol}
+                          {NumberFormatter(price)}</Text>
+                   
 
           <ScrollView showsVerticalScrollIndicator={false}>
             {Object.entries(product.variations || {}).map(([type, options]) => (

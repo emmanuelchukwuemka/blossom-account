@@ -13,14 +13,9 @@ const YourAccountHeader = () =>{
 
         const router = useRouter();
          const navigation = useNavigation();
-     
-         const handleGoBack = () => {
-       if (navigation.canGoBack()) {
-         navigation.goBack();
-       } else {
-         router.push("/home"); // fallback route or default page
-       }
-     };
+     const handleGoBack = () => {
+    router.push("/account"); // fallback route
+  };
    
         return ( 
         <View style = {styles.container}>

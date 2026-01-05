@@ -1,37 +1,68 @@
 import Header from "../../../components/Address/Header";
 import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Dimensions, ActivityIndicator, Alert } from 'react-native';
+import { StyleSheet, Text, View, Dimensions, ActivityIndicator, Alert,Keyboard,ScrollView } from 'react-native';
 import SignInButton from '../../../components/GetStartedButton';
 import Input from '../../../components/TextInput';
-import CityDropdown from "components/cityDropDown";
-import { useSelector } from "react-redux";
+import { useSelector , useDispatch} from "react-redux";
 import Space from "components/Space";
 import { AddressService } from "services/address/address";
 import { useRouter,useNavigation } from "expo-router";
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
+import CountryPickerModal from '../../../util/signup/countryPickerModal';
+import StatePickerModal from '../../../util/signup/statePickerModal';
+import CityPickerModal from '../../../util/signup/cityPickerModal';
+import { setCountryModal,setCountryID,setStateID,setStateModal,setCityModal} from '../../../Redux/Stores/appSettings';
+import InputButton from '../../../util/signup/dropDownButton'; 
 
 const AddNewAddress = ({ route }) => {
 
-    const router = useRouter();
-    const navigation = useNavigation();
-        
-            const handleGoBack = () => {
-          if (navigation.canGoBack()) {
-            navigation.goBack();
-          } else {
-            router.push("/home"); // fallback route or default page
-          }
-        };
-  const userID = useSelector((data: any) => data.appState.userID);
 
+    const navigation = useNavigation();
+    const dispatch = useDispatch();
+  interface countryActionData {
+     id:number,
+     name:string,
+
+  }
+      const countryAction =(country:countryActionData)=>{
+          
+          setCountry(country.name);
+          dispatch(setCountryID(country.id));
+          setStateDisabled(false);//make state dropdown visible after country selection
+          setCityDisabled(true);//hide city dropdown after country selection
+          setState("");
+          setCity("");
+      }
+    
+      interface stateActionData {
+         id:number,
+         name:string,
+      } 
+    
+      const stateAction =(state:stateActionData)=>{
+          setState(state.name);
+          dispatch(setStateID(state.id));
+          setCityDisabled(false);//make city dropdown visible after state selection
+          setCity("");
+      }
+    
+        
+
+  const userID = useSelector((data: any) => data.appState.userID);
+ 
   const [address, setAddress] = useState("");
   const [name, setName] = useState("");
   const [label, setLabel] = useState("");
   const [phone, setPhone] = useState("");
   const [postalCode, setPostalCode] = useState("");
   const [city, setCity] = useState<string | null>(null);
+    const [country,setCountry] = useState("")
+    const [state,setState] = useState("")
+    const [stateDisabled,setStateDisabled] = useState<boolean | null>(true);
+    const [cityID,setCityID] =  useState<number | null>(null);
+    const [cityDisabled, setCityDisabled] = useState<boolean | null>(true);
 
   const [errors, setErrors] = useState<any>({});
   const [loading, setLoading] = useState(false);
@@ -48,6 +79,8 @@ const AddNewAddress = ({ route }) => {
     else if (!/^\d{7,15}$/.test(phone)) newErrors.phone = "Enter a valid phone number (7–15 digits).";
     if (!postalCode.trim()) newErrors.postalCode = "Postal code is required.";
     if (!city) newErrors.city = "Please select a city.";
+    if (!country) newErrors.country = "Please select a country.";
+    if (!state) newErrors.state = "Please select a state.";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -86,9 +119,15 @@ const AddNewAddress = ({ route }) => {
 
   return (
     <>
-      <Header />
+      <Header title="Create New Address" />
+            <CountryPickerModal  visible={true} onClose={() => dispatch(setCountryModal(false))} onSelectCountry={(country) => countryAction(country)} />
+            <StatePickerModal  visible={true} onClose={() => dispatch(setStateModal(false))} onSelectState={(state) => stateAction(state)}/>
+            <CityPickerModal  visible={true} onClose={() => dispatch(setCityModal(false))} onSelectCity={(city) => {setCity(city.name); setCityID(city.id);}}/>
+      <ScrollView>
+
+  
       <View style={style.container}>
-        <Text style={style.headText}>Create a New Address</Text>
+  
 
         {/* Street Address */}
         <Text style={style.label}>Street Address</Text>
@@ -119,18 +158,42 @@ const AddNewAddress = ({ route }) => {
 
         {/* City Dropdown */}
         <Text style={style.label}>Select City</Text>
-        <CityDropdown onCityChange={setCity} />
-        {errors.city && <Text style={style.error}>{errors.city}</Text>}
+     
+        <InputButton
+          label="Select Country"
+          value={country || undefined}
+          onPress={() => {Keyboard.dismiss(); dispatch(setCountryModal(true))}}
+          disabled={false}
+        />
+             {errors.country !== '' && <Text style={style.error}>{errors.country}</Text>}
+          <InputButton
+          label="Select State"
+          value={state || undefined}
+          onPress={() =>{Keyboard.dismiss(); dispatch(setStateModal(true))}}
+          disabled={stateDisabled}
+        />
+             {errors.state !== '' && <Text style={style.error}>{errors.state}</Text>}
+            <InputButton
+          label="Select City"
+          value={city || undefined}
+          onPress={() =>{Keyboard.dismiss(); dispatch(setCityModal(true))}}
+          disabled={cityDisabled}
+        />
         <View style={style.upBtn}>
           {loading ? (
             <ActivityIndicator animating={loading} size="small" color="#F67F00" />
           ) : (
-            <SignInButton title={"Add New Address"} Onpress={createAddress} />
+            <SignInButton title={"Create Address"} Onpress={createAddress} />
           )}
         </View>
+   
 
         <StatusBar style="dark" />
       </View>
+              
+        <View style={{ paddingBottom: 100 }}></View>  
+              
+      </ScrollView>
     </>
   );
 };

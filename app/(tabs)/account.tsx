@@ -13,13 +13,11 @@ import AccountScrollableHeader from "../../components/AccountScrollHeader";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { FontAwesome } from "@expo/vector-icons";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { AntDesign } from "@expo/vector-icons";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
 import { useDispatch, useSelector } from "react-redux";
 const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
 import { setAvatar } from "../../Redux/Stores/appSettings";
 import { Loading } from "../../components/ActivityIndicator/Loading";
 import AccountService from "../../services/account/accountService";
@@ -48,7 +46,6 @@ const AccountMenu = () => {
 
   useEffect(() => {
     FetchUserData();
-    console.log("userID==>", userID);
   }, []);
 
   return (

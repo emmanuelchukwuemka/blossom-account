@@ -23,6 +23,7 @@ import {
   setModalProduct,
   setMoreLikeModalVisible,
   setSubcategoryID,
+  setAddToCartModalPrice,
 } from "../../Redux/Stores/appSettings";
 import { AntDesign } from "@expo/vector-icons";
 import { M } from "../../components/Styles/style";
@@ -47,10 +48,13 @@ const ProductCard = ({ data }) => {
     DeviceEventEmitter.emit("productInfo", { productId: data.id });
   };
 
+   
+    const price = convertFromUSD(Number(data.base_price), userCurrency);
+   
   return (
     <TouchableOpacity
       onPress={() => {
-        //console.log("click=>", JSON.stringify(data, null, 2));
+   
         const productData = encodeURIComponent(JSON.stringify(data));
         router.push({
           pathname: "/(screens)/Product/ProductDetails/ProductDetails",
@@ -163,19 +167,11 @@ const ProductCard = ({ data }) => {
             <View
               style={{ display: "flex", flexDirection: "row", width: M(0.29) }}
             >
-              {/* <Text style={styles.price}>
-                {userCurrencySymbol}
-                {NumberFormatter(convertFromUSD(data.base_price, userCurrency))}
-              </Text> */}
-
               <Text style={styles.price}>
                 {userCurrencySymbol}
-                {NumberFormatter(
-                  convertFromUSD(
-                    data.base_price,
-                    userCurrency
-                  )
-                )}
+                {
+                NumberFormatter(price)
+                }
               </Text>
 
               <Text style={styles.slashprice}>
@@ -193,7 +189,7 @@ const ProductCard = ({ data }) => {
             <TouchableOpacity
               onPress={() => {
                 sendData();
-                console.log(data);
+                dispatch(setAddToCartModalPrice(price));
                 dispatch(setModalProduct(data));
                 dispatch(setAddToCartModalVisible(true));
               }}

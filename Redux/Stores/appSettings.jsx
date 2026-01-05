@@ -40,6 +40,7 @@ const initialState = {
   modalProduct: [],
   moreLikeModalVisible: false,
   addToCartSuccessfullymodalVisible: false,
+  addToCartmodalPrice: 0,
   selectQtymodalVisible: false,
   userRegion: "Africa",
   GroceriesModal: false,
@@ -336,11 +337,15 @@ const appSettings = createSlice({
     setStateID: (state, action) => {
       state.stateID = action.payload;
     },
+      setAddToCartModalPrice: (state, action) => {
+      state.addToCartmodalPrice = action.payload;
+    },
   },
 });
 
 // Action creators are generated for each case reducer function
 export const {
+  setAddToCartModalPrice,
   setStateID,
   setCountryID,
   setCityModal,

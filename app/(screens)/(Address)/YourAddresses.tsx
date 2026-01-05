@@ -3,7 +3,6 @@ import {
   StyleSheet,
   Text,
   View,
-  Platform,
   Dimensions,
   TouchableOpacity,
   FlatList
@@ -13,7 +12,7 @@ import { Ionicons } from "@expo/vector-icons"
 import { useSelector } from "react-redux"
 import { AddressService } from "services/address/address"
 import { Loading } from "components/ActivityIndicator/Loading"
-import Header from "../../../components/Address/Header"
+import Header from "../../Account/Header"
 import LoginRedirect from "../../../components/LoginRedirect"
 import Card from "./card"
 
@@ -29,7 +28,7 @@ const YourAddresses = () => {
   const [addresses, setAddresses] = useState<any[]>([])
   const [isLoading, setLoading] = useState(true)
 
-  // 🔐 Safe navigation handler
+
   const handleAddAddress = () => {
     if (!isLoggedIn) {
       router.replace("/login")
@@ -39,7 +38,7 @@ const YourAddresses = () => {
     router.navigate("/(screens)/(Address)/AddNewAddress")
   }
 
-  // 📦 Fetch addresses only when logged in
+  //  Fetch addresses only when logged in
   const getAddress = async () => {
     setLoading(true)
     try {
@@ -90,7 +89,7 @@ const YourAddresses = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      <Header />
+      <Header  title="Address settings"/>
 
       <View>
         <Text style={style.YourAddressesText}>Your Addresses</Text>
@@ -132,7 +131,7 @@ const YourAddresses = () => {
         <Text style={style.PersonalAddressesText}>Personal Addresses</Text>
       </View>
 
-      {/* 🔁 Conditional rendering */}
+      {/* Conditional rendering */}
       {!isLoggedIn ? (
         <LoginRedirect />
       ) : isLoading ? (

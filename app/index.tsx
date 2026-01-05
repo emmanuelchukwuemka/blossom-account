@@ -19,16 +19,11 @@ import {
   setSelectQtyModalVisible,
   setUserCurrencyCountry,
   setCityModal,
-  setCountryID,
-  setCurrency,
-  setCurrencyName,
-  setCurrencySymbol,
   setStateModal,
   setCountryModal,
 } from "../Redux/Stores/appSettings";
 import { startAppX } from "../Redux/Stores/productStore";
 import { useRouter } from "expo-router";
-import { Loading } from "components/ActivityIndicator/Loading";
 import ExchangeRateService from "services/exchangeRates/exchageRates";
 
 const { width, height, fontScale } = Dimensions.get("window");
@@ -128,10 +123,6 @@ const OnboardA = () => {
 };
 
 export default OnboardA;
-
-//
-// ─── STYLES ─────────────────────────────────────────────────────────────
-//
 
 const styles = StyleSheet.create({
   container: {

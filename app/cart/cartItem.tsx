@@ -1,49 +1,135 @@
-import { View, Text, Image, StyleSheet, Pressable,TouchableOpacity } from 'react-native'
-import Checkbox from 'expo-checkbox'
+
+
+import React, { useState } from 'react'
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  Pressable,
+  TouchableOpacity,
+  ActivityIndicator
+} from 'react-native'
+
 import {
   useUpdateQuantityMutation,
   useToggleSelectMutation,
   useRemoveItemMutation
 } from '../../Redux/Stores/cartApi'
+
 import { MaterialIcons } from '@expo/vector-icons'
 import { useSelector } from 'react-redux'
 import LoginRedirect from '../../components/LoginRedirect'
-import {
-  convertFromUSD,
-} from "../../components/CurrencyConverter";
-import { NumberFormatter } from "../../components/NumberFormerter";
+
+import { convertFromUSD } from '../../components/CurrencyConverter'
+import { NumberFormatter } from '../../components/NumberFormerter'
+
+type LoadingAction = 'increase' | 'decrease' | 'delete' | 'toggle' | null
 
 const CartItem = ({ item }: any) => {
- 
   const userId = useSelector((state: any) => state.appState.userID)
   const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
-  const userCurrency = useSelector((data: any) => data.appState.userCurrency);
-  const userCurrencySymbol = useSelector((data: any) => data.appState.userCurrencySymbol);
+
+  const userCurrency = useSelector(
+    (state: any) => state.appState.userCurrency
+  )
+
+  const userCurrencySymbol = useSelector(
+    (state: any) => state.appState.userCurrencySymbol
+  )
+
+  const exchangeRates = useSelector(
+    (state: any) => state.appState.exchangeRates
+  )
+
   const [updateQty] = useUpdateQuantityMutation()
   const [toggle] = useToggleSelectMutation()
   const [remove] = useRemoveItemMutation()
 
-    if (!isLoggedIn || !userId) {
+  const [loadingAction, setLoadingAction] = useState<LoadingAction>(null)
+
+  if (!isLoggedIn || !userId) {
     return <LoginRedirect />
   }
 
+  /* ================= ACTION HANDLERS ================= */
+
+  const handleToggle = async () => {
+    setLoadingAction('toggle')
+    try {
+      await toggle({
+        userId,
+        productId: item.product_id,
+        selected: !item.is_selected
+      }).unwrap()
+    } finally {
+      setLoadingAction(null)
+    }
+  }
+
+  const handleQuantity = async (type: 'increase' | 'decrease') => {
+    setLoadingAction(type)
+    try {
+      await updateQty({
+        userId,
+        productId: item.product_id,
+        type
+      }).unwrap()
+    } finally {
+      setLoadingAction(null)
+    }
+  }
+
+  const handleDelete = async () => {
+    setLoadingAction('delete')
+    try {
+      await remove({
+        userId,
+        productId: item.product_id
+      }).unwrap()
+    } finally {
+      setLoadingAction(null)
+    }
+  }
+
+  /* ================= PRICE ================= */
+
+  const convertedPrice = convertFromUSD(
+    Number(item.product_price),
+    userCurrency,
+  )
+
+  /* ================= UI ================= */
 
   return (
     <View style={styles.card}>
       {/* Top Row */}
       <View style={styles.row}>
-       
-        <TouchableOpacity onPress={(v)=>toggle({
-              userId,
-              productId: item.product_id,
-              selected: !item.is_selected
-            })} style={styles.checkbox}>
-                 {item.is_selected?<MaterialIcons name="check-circle" size={26} color="#F67F00" style={{marginLeft:5}}/>:<MaterialIcons name="radio-button-unchecked" size={26} color="#75726eff" style={{marginLeft:5}}/>}
-         </TouchableOpacity>
-        <Image
-          source={{ uri: item.product_image }}
-          style={styles.image}
-        />
+        <TouchableOpacity
+          onPress={handleToggle}
+          disabled={loadingAction !== null}
+          style={styles.checkbox}
+        >
+          {loadingAction === 'toggle' ? (
+            <ActivityIndicator size="small" color="#F67F00" />
+          ) : item.is_selected ? (
+            <MaterialIcons
+              name="check-circle"
+              size={26}
+              color="#F67F00"
+              style={{ marginLeft: 5 }}
+            />
+          ) : (
+            <MaterialIcons
+              name="radio-button-unchecked"
+              size={26}
+              color="#75726e"
+              style={{ marginLeft: 5 }}
+            />
+          )}
+        </TouchableOpacity>
+
+        <Image source={{ uri: item.product_image }} style={styles.image} />
 
         <View style={styles.info}>
           <Text style={styles.title}>{item.product_title}</Text>
@@ -54,15 +140,14 @@ const CartItem = ({ item }: any) => {
           </View>
 
           <Text style={styles.color}>
-            <Text style={{ fontWeight: '600' }}>Color:</Text> {item.color}
+            <Text style={{ fontWeight: '600' }}>Color:</Text>{' '}
+            {item.product_variation?.color ?? 'N/A'}
           </Text>
 
-          <Text style={styles.price}> {userCurrencySymbol}{NumberFormatter(
-                            convertFromUSD(
-                              Number(item.product_price),
-                              userCurrency
-                            )
-                          )}</Text>
+          <Text style={styles.price}>
+            {userCurrencySymbol}
+            {NumberFormatter(convertedPrice)}
+          </Text>
         </View>
       </View>
 
@@ -71,40 +156,41 @@ const CartItem = ({ item }: any) => {
         <View style={styles.qtyBox}>
           <Pressable
             style={styles.qtyBtn}
-            onPress={() =>
-              updateQty({
-                userId,
-                productId: item.product_id,
-                type: 'decrease'
-              })
-            }
+            disabled={loadingAction !== null}
+            onPress={() => handleQuantity('decrease')}
           >
-            <Text style={styles.qtyText}>−</Text>
+            {loadingAction === 'decrease' ? (
+              <ActivityIndicator size="small" />
+            ) : (
+              <Text style={styles.qtyText}>−</Text>
+            )}
           </Pressable>
 
           <Text style={styles.qtyValue}>{item.quantity}</Text>
 
           <Pressable
             style={styles.qtyBtn}
-            onPress={() =>
-              updateQty({
-                userId,
-                productId: item.product_id,
-                type: 'increase'
-              })
-            }
+            disabled={loadingAction !== null}
+            onPress={() => handleQuantity('increase')}
           >
-            <Text style={styles.qtyText}>+</Text>
+            {loadingAction === 'increase' ? (
+              <ActivityIndicator size="small" />
+            ) : (
+              <Text style={styles.qtyText}>+</Text>
+            )}
           </Pressable>
         </View>
 
         <Pressable
           style={styles.grayBtn}
-          onPress={() =>
-            remove({ userId, productId: item.product_id })
-          }
+          disabled={loadingAction !== null}
+          onPress={handleDelete}
         >
-          <Text style={styles.grayText}>Delete</Text>
+          {loadingAction === 'delete' ? (
+            <ActivityIndicator  size="small" />
+          ) : (
+            <Text style={styles.grayText}>Delete</Text>
+          )}
         </Pressable>
 
         <View style={styles.grayBtn}>
@@ -117,6 +203,7 @@ const CartItem = ({ item }: any) => {
         <View style={styles.secondaryBtn1}>
           <Text style={styles.secondaryText}>Share</Text>
         </View>
+
         <View style={styles.secondaryBtn2}>
           <Text style={styles.secondaryText}>
             Compare with similar items
@@ -128,6 +215,8 @@ const CartItem = ({ item }: any) => {
 }
 
 export default CartItem
+
+
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#fff',

@@ -7,16 +7,15 @@ import React from "react"
 export default function TabLayout() {
   const iconSize = 20
 
-  // ✅ ALWAYS RUN HOOKS
+ 
   const userID = useSelector((state: any) => state.appState.userID)
   const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
 
-  // ✅ SAFE: always pass a number
+
   const {
     data: cart = [],
   } = useGetCartQuery(Number(userID) || 0)
 
-  // ✅ compute badge safely
   const cartCount =
     isLoggedIn && Array.isArray(cart) ? cart.length : 0
 

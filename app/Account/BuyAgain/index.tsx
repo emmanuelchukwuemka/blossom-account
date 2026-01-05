@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   Image,
+  Alert,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useSelector } from "react-redux";
@@ -14,8 +15,7 @@ import { useSelector } from "react-redux";
 import BuyAginService from "../../../services/BuyAgain/BuyAgain";
 import Header from "../Header";
 
-import { NumberFormatter } from "../../../components/NumberFormerter";
-import { convertFromUSD } from "../../../components/CurrencyConverter";
+import { useAddToCartMutation } from "../../../Redux/Stores/cartApi";
 
 /* ================= TYPES ================= */
 
@@ -41,12 +41,14 @@ export interface BuyAgainItem {
 const BuyAgainScreen: React.FC = () => {
   const router = useRouter();
   const userID = useSelector((state: any) => state.appState.userID);
-   const userCurrency = useSelector((state: any) => state.appState.userCurrency);
-    const userCurrencySymbol = useSelector(
-      (state: any) => state.appState.userCurrencySymbol
-    );
+
+  const [addToCart] = useAddToCartMutation();
+
   const [items, setItems] = useState<BuyAgainItem[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // 🔥 Track which product is loading
+  const [loadingProductId, setLoadingProductId] = useState<number | null>(null);
 
   useEffect(() => {
     loadItems();
@@ -73,6 +75,37 @@ const BuyAgainScreen: React.FC = () => {
   /* ================= RENDER ITEM ================= */
 
   const renderItem = ({ item }: { item: BuyAgainItem }) => {
+    const isAdding = loadingProductId === item.id;
+
+    const handleAddToCart = async () => {
+      if (!userID || !item?.id) {
+        Alert.alert("Error", "Invalid user or product");
+        return;
+      }
+
+      setLoadingProductId(item.id);
+
+      const payload = {
+        product_id: Number(item.id),
+        product_title: item.name,
+        product_image: item.productMedia?.[0]?.url ?? "",
+        product_price: Number(item.base_price),
+        product_variation: {},
+        quantity: 1,
+      };
+
+      try {
+        await addToCart({
+          userId: Number(userID),
+          product: payload,
+        }).unwrap();
+      } catch {
+        Alert.alert("Error", "Failed to add to cart");
+      } finally {
+        setLoadingProductId(null);
+      }
+    };
+
     const image =
       item.productMedia?.[0]?.url ??
       "https://via.placeholder.com/150";
@@ -103,8 +136,16 @@ const BuyAgainScreen: React.FC = () => {
               <Text style={styles.buyNowText}>Buy Now</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={styles.cartBtn}>
-              <Text style={styles.cartText}>Add to Cart</Text>
+            <TouchableOpacity
+              style={styles.cartBtn}
+              onPress={handleAddToCart}
+              disabled={isAdding}
+            >
+              {isAdding ? (
+                <ActivityIndicator size="small" color="#F67F00" />
+              ) : (
+                <Text style={styles.cartText}>Add to Cart</Text>
+              )}
             </TouchableOpacity>
           </View>
         </View>
@@ -132,7 +173,7 @@ const BuyAgainScreen: React.FC = () => {
 
       {loading ? (
         <>
-          {[1, 2, 3, 4,5,6,7,8].map((i) => (
+          {[1, 2, 3, 4, 5, 6].map((i) => (
             <Skeleton key={i} />
           ))}
         </>
@@ -164,7 +205,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#F9FAFB",
   },
 
-  /* Card */
   card: {
     flexDirection: "row",
     backgroundColor: "#FFFFFF",
@@ -203,7 +243,7 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 15,
     fontWeight: "700",
-    color: "black",
+    color: "#000",
     marginVertical: 6,
   },
 
@@ -231,6 +271,9 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 8,
+    minWidth: 90,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   cartText: {
@@ -239,7 +282,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
-  /* Skeleton */
   skeletonCard: {
     flexDirection: "row",
     backgroundColor: "#FFFFFF",
