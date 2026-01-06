@@ -1,0 +1,22 @@
+{
+  "name": "@local/pager-view",
+  "version": "1.0.0",
+  "description": "A complete replacement for react-native-pager-view built with Reanimated",
+  "main": "index.tsx",
+  "types": "types.ts",
+  "private": true,
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-native": ">=0.60.0",
+    "react-native-reanimated": ">=3.0.0",
+    "react-native-gesture-handler": ">=2.0.0"
+  },
+  "keywords": [
+    "react-native",
+    "pager",
+    "viewpager",
+    "swiper",
+    "carousel",
+    "reanimated"
+  ]
+}

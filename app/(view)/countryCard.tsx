@@ -1,4 +1,3 @@
-import { useNavigation } from "@react-navigation/native";
 import React,{useState} from "react";
 import {View ,Text,StyleSheet,Image,TouchableOpacity } from "react-native"
 import { useSelector,useDispatch } from "react-redux";
@@ -19,7 +18,6 @@ type CardProps = {
 const Card: React.FC<CardProps> = ({ name, isoCode, region, data }) => {
   
       const dispatch = useDispatch();
-      const navigation = useNavigation();
       const userCountry = useSelector((data: any) => data.appState.userCountry)
 
       return(

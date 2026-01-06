@@ -1,0 +1,2 @@
+import BloomzonGiftCardFunds from "bloomzonlive/app_modules/gift_registery/ManageMyRegsitry/GiftCardFundsComponents/LearnGiftCardFunds";
+export default BloomzonGiftCardFunds

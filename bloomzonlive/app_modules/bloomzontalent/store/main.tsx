@@ -1,0 +1,94 @@
+import { Animated, Dimensions, Platform, TouchableOpacity } from "react-native";
+import { useCallback, useState } from "react";
+import { Box } from "native-base";
+import { height, width } from "../../../glob/style";
+import { Colors } from "../../../constants/Colors";
+import Invention from "./Invention";
+import StoreNav from "./components/nav";
+import Fashion from "./Fashion";
+import SheetIos from "../../blozomSearch/CountryProductsView/SheetIos";
+import { useDispatch } from "react-redux";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { setProductStyle } from "../../../redux/slices/bloomzonTalentSlice";
+import { useFocusEffect } from "expo-router";
+
+const initialLayout = {
+  width,
+  height
+};
+
+export default function SwipableTaps() {
+  const [index, setIndex] = useState(0);
+  const [routes] = useState([
+    { key: "fashion", title: "Fashion" },
+    { key: "invention", title: "Invention" },
+  ]);
+
+  const dispatch = useDispatch();
+
+  useFocusEffect(
+    useCallback(() => {
+      const get = async () => {
+        const style = await AsyncStorage.getItem("storeStyleType");
+        dispatch(setProductStyle((style || "block") as "block"));
+      };
+      get();
+    }, [])
+  );
+
+  // ---------- SAME HEADER (renderTabBar) BUT without TabView ----------
+  const renderTabBar = () => {
+    return (
+      <Box flexDirection="row" key={Date.now()} style={{backgroundColor:"white"}}>
+        {routes.map((route, i) => {
+          const color = index === i ? Colors.yellow : Colors.gray;
+          const borderColor = index === i ? Colors.yellow : "#efefef";
+
+          return (
+            <Box
+              key={i + "" + Date.now()}
+              borderBottomWidth="3"
+              borderColor={borderColor}
+              flex={1}
+              alignItems="center"
+              style={{backgroundColor:"#fff"}}
+              p="3"
+            >
+              <TouchableOpacity onPress={() => setIndex(i)}>
+                <Animated.Text
+                  style={{
+                    color,
+                    fontWeight: i === index ? "bold" : undefined,
+                  }}
+                >
+                  {route.title}
+                </Animated.Text>
+              </TouchableOpacity>
+            </Box>
+          );
+        })}
+      </Box>
+    );
+  };
+
+  // ---------- MANUAL SCREEN RENDER (NO TABVIEW) ----------
+  const renderScreen = () => {
+    if (routes[index].key === "fashion") return <Fashion />;
+    if (routes[index].key === "invention") return <Invention />;
+    return null;
+  };
+
+  return (
+    <>
+      <StoreNav />
+      {renderTabBar()}
+
+      {/* Render screen */}
+      <Box flex={1} bg="white">
+        {renderScreen()}
+      </Box>
+
+      {Platform.OS === "ios" && <SheetIos />}
+    </>
+  );
+}

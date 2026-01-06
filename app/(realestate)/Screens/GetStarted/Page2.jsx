@@ -3,7 +3,6 @@ import  {Text,View,StyleSheet,Dimensions,Platform,Pressable,TouchableOpacity} fr
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { M } from '../../../../components/Styles/style';
 import Button from '../../components/Button/Button';
-import { useNavigation } from "@react-navigation/native";
 import * as Location from 'expo-location';
 import Svg, { Path,Ellipse,G} from "react-native-svg"
 import Input from '../../components/Input/Input';
@@ -17,7 +16,6 @@ const windowHeight = Dimensions.get('window').height;
 const Page2 =()=>{
 
 
-    const navigation = useNavigation();
     const [location, setLocation] = useState();
     const [address, setAddress] = useState();
     const [placeholderText,setPlaceHolderText] = useState("City,Country or Address")

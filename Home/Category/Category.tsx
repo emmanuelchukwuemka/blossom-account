@@ -77,7 +77,7 @@ const { width } = Dimensions.get('window');
    data={data}
    horizontal={true}
    renderItem = {({item}) =>(
-     <Card id={item.id} title={item.title} image={item.image} />
+     <Card id={item.id} item={item} title={item.title} image={item.image} />
       )}
    keyExtractor={(item, index) => index.toString()} 
    showsHorizontalScrollIndicator={true}  

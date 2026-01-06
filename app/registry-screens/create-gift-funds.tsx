@@ -1,0 +1,3 @@
+import CreateGiftFunds from "bloomzonlive/app_modules/gift_registery/ManageMyRegsitry/GiftCardFundsComponents/CreateGiftFunds";
+
+export default CreateGiftFunds

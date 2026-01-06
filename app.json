@@ -19,6 +19,9 @@
       "buildNumber": "4.0.9",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
+      },
+      "config": {
+        "googleMapsApiKey": "AIzaSyAMK0gm6FqImxY1oLDQ72UcTuZzybFl7Lw"
       }
     },
     "android": {
@@ -32,8 +35,15 @@
       "versionCode": 49,
       "permissions": [
         "android.permission.RECORD_AUDIO",
-        "android.permission.RECORD_AUDIO"
-      ]
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAMK0gm6FqImxY1oLDQ72UcTuZzybFl7Lw"
+        }
+      }
     },
     "web": {
       "bundler": "metro",
@@ -49,11 +59,27 @@
         "projectId": "e38f6a40-6c31-49d0-811c-b6a8dbd3c00c"
       }
     },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "react-native-video",
+      "expo-audio",
+      "expo-video"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
     "runtimeVersion": {
       "policy": "appVersion"
     },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "3388c5a7-c7ab-41cc-902c-169c2703aed5"
+      }
+    },
     "updates": {
-      "url": "https://u.expo.dev/e38f6a40-6c31-49d0-811c-b6a8dbd3c00c"
+      "url": "https://u.expo.dev/3388c5a7-c7ab-41cc-902c-169c2703aed5"
     }
   }
 }

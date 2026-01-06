@@ -21,13 +21,12 @@ const windowWidth = Dimensions.get("window").width;
 import { setAvatar } from "../../Redux/Stores/appSettings";
 import { Loading } from "../../components/ActivityIndicator/Loading";
 import AccountService from "../../services/account/accountService";
-import { AppDispatch } from "Redux/store";
 
 const AccountMenu = () => {
   const navigation = useRouter();
   const [userdata, setUserData] = useState();
   const [isLoading, setLoading] = useState(true);
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useDispatch<any>();
   const userID = useSelector((data: any) => data.appState.userID);
   const userType = useSelector((data: any) => data.appState.userType);
 
@@ -131,18 +130,19 @@ const AccountMenu = () => {
           </TouchableOpacity>
         </View>
 
-        <View style={style.container1}>
-          <TouchableOpacity
-            style={style.button}
-            //onPress = {() => navigation.navigate("CurrencyDropDown")}
-            onPress={() => navigation.navigate("/coming-soon")}
+          
+          <View style={style.container1}>
+        <TouchableOpacity
+             style = {style.button}
+             //onPress = {() => navigation.navigate("CurrencyDropDown")}
+             onPress = {() => navigation.navigate("/product-details/auto-buy" as any)}
           >
             <FontAwesome5 name="laptop-house" size={24} color="red" />
             <Text style={style.buttonText}>Auto-Buy List</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={style.button}
-            onPress={() => navigation.navigate("/coming-soon")}
+             style = {style.button}
+           onPress = {() => navigation.navigate("/talent-catch-screens" as any)}
           >
             <MaterialIcons name="card-giftcard" size={24} color="orange" />
             <Text style={style.buttonText}>Gift Setup</Text>

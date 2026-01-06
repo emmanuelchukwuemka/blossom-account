@@ -1,0 +1,1 @@
+export const token='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTkxLCJlbWFpbCI6ImF1c3RpbmVkZXZAZXhhbXBsZS5jb20iLCJpYXQiOjE3MzQwNDU2MDIsImV4cCI6MTczNDEzMjAwMn0.tsH-MeYFne7iGt5ayAJc9RHEn7IJnK75Z-m6UJ08NNo'// expected to be the login token i generate this one from the backend

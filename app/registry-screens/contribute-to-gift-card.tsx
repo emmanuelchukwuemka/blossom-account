@@ -1,0 +1,3 @@
+import ContributeToGiftCard from "bloomzonlive/app_modules/gift_registery/screens/ContributeToGiftCard";
+
+export default ContributeToGiftCard

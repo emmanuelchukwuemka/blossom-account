@@ -1,0 +1,17 @@
+export const PRIMARY_COLOR = "#F67F00";
+export const SECONDARY_COLOR = "#2DC653";
+export const PRIMARY_YELLOW = "#FDBE4A";
+export const TEAL = "#41CCC7";
+export const LIGHT_TEAL = "#FDBE4A";
+export const ELITE_BLUE = "#0043CF";
+export const GROCERY_GREEN = "#73B130";
+export const RESTAURANT_GOLD = "#BA9007";
+export const PHARMACY_GREEN = "#10787A";
+export const SHIPPING_BLUE = "#069AE4";
+export const QUOTE_BLUE = "#2A5E98";
+export const DROPSHIP_PURPLE = "#5D47B4";
+export const LOGISTICS_CYAN = "#2C8595";
+export const LOCAL_PINK = "#9F2878";
+export const WORLDWIDE_BLUE = "#475CC7";
+export const DEEP_NAVY = "#010066";
+export const GENERAL =  "rgb(172,229,227)";

@@ -1,0 +1,3 @@
+import SearchProductInBrand from "bloomzonlive/app_modules/gift_registery/ManageMyRegsitry/Brands/screens/searchProductInBrand";
+
+export default SearchProductInBrand
