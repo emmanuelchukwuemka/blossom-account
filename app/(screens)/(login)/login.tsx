@@ -34,6 +34,7 @@ import { useNavigation, useRouter } from "expo-router";
 import Validation from "util/login/validation";
 import Space from "components/Space";
 import LoginService from "services/login/login";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 
@@ -155,6 +156,8 @@ const Login = () => {
       dispatch(setAvatar(picture));
       dispatch(setAccessToken(state.data.accessToken));
       router.navigate("/home");
+      //save the user to local storage for future login and hooks access
+      AsyncStorage.setItem("user", JSON.stringify(state.data));
     } else if(state.message === "Incorrect email or password"){ 
       setError((prev) => ({ ...prev, email: "Incorrect email or password" }));
        setError((prev) => ({ ...prev, password: "Incorrect email or password" }));

@@ -12,7 +12,7 @@ const useUser = (showAlert?: boolean) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const fetchUser = async () => {
-    try {
+    try { 
       //   console.log({serverAddress})
       setLoading(true);
       const savedUser = await AsyncStorage.getItem("user");
