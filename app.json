@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bloomzon",
     "slug": "Bloomzon",
-    "version": "4.0.9",
+    "version": "4.1.0",
     "orientation": "portrait",
     "icon": "./assets/bloomzonlogo.png",
     "scheme": "bloomzon",
@@ -16,7 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.badareokiemute.bloomzoneiouplc2023",
-      "buildNumber": "4.0.9",
+      "buildNumber": "4.1.0",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "We use your camera so you can take profile pictures, capture media for sharing, or verify your identity.",
