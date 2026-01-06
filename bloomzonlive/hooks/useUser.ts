@@ -31,6 +31,7 @@ export default function useUser() {
     try {
       const storedUser = await AsyncStorage.getItem("user");
       const storedToken = await AsyncStorage.getItem("token");
+
       if (storedUser || storedToken) {
         setToken(storedToken);
         dispatch(setUser(JSON.parse(storedUser)));
@@ -42,7 +43,8 @@ export default function useUser() {
     return null;
   }
 
-  /** 🔹 Fetch user from API */
+  /** 🔹 Fetch user from API @deprecated fetchUserData */
+
   async function fetchUserData(force = false) {
     try {
       console.log("fetching user data...");
@@ -86,7 +88,6 @@ export default function useUser() {
       // await fetchUserData(true); // refresh from server
     })();
   }, []);
-
   return { user, loading,  token };
 }
 

@@ -158,6 +158,7 @@ const Login = () => {
       router.navigate("/home");
       //save the user to local storage for future login and hooks access
       AsyncStorage.setItem("user", JSON.stringify(state.data));
+      AsyncStorage.setItem("token", state.data.accessToken);//used by other screens to access api
     } else if(state.message === "Incorrect email or password"){ 
       setError((prev) => ({ ...prev, email: "Incorrect email or password" }));
        setError((prev) => ({ ...prev, password: "Incorrect email or password" }));

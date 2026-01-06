@@ -54,6 +54,7 @@ const useUser = (showAlert?: boolean) => {
     fetchUser();
   }, []);
 
+
   return { user, loading, error, fetchUser };
 };
 

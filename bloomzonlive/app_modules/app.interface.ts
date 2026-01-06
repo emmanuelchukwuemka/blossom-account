@@ -33,6 +33,12 @@ export interface User {
     remember_token: string | null;
     subscription: string | null;
     verification_code: string | null;
+    city_id?: number | null;
+    first_name?: string | null;
+    is_verified?: number | null;
+    last_name?: string | null;
+    picture?: string | null;
+    status?: string | null;
   }
   
 
