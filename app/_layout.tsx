@@ -42,7 +42,8 @@ export default function RootLayout() {
               <IncomingCall />
               <SelectedProductListener />
               <VoiceSearchListener />
-              {Platform.OS !== 'ios' ? <Sheet /> : <SheetIos />}
+              {/* {Platform.OS !== 'ios' ? <Sheet /> : <SheetIos />} */}
+              <SheetIos/>
               {/* end global listeners */}
 
             </PersistGate>

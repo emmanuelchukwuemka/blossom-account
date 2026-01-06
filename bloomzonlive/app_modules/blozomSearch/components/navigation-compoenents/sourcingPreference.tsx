@@ -87,10 +87,8 @@ const data:sourcingPreferenceProps[]=[
   }
 ]
 
-
-
   return (
-    <View style={{flex:1,backgroundColor:Colors.white}}>
+    <View style={{flex:1,height:500,backgroundColor:Colors.white}}>
 <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexBetween]}>
     <Text style={{fontWeight:"bold"}}>Sourcing Preference</Text>
     <TouchableOpacity
