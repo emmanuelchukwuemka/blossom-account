@@ -4,7 +4,6 @@ import {
   useRemoveItemMutation,
   useGetCartQuery,
 } from "Redux/Stores/cartApi";
-
 export const useCartActions = (userId: number) => {
   const { data: cart = [] } = useGetCartQuery(userId);
 
