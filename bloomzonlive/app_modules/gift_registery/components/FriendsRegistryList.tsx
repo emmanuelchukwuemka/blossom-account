@@ -53,7 +53,7 @@ if(category.name.includes("Customized")){
 }
 else{
 dispatch(setCurrentRegistryCategory(category))
-router.push("/talent-catch-screens/create-registry" as never);
+router.push("/registry-screens/create-registry" as never);
 
 }
 }}/>
