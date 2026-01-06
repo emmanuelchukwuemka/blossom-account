@@ -29,6 +29,7 @@ import { toggleLike } from "../../helpers/toggelLikes";
 import { Colors } from "../../../constants/Colors";
 import Skeleton from "../../../utils/skeleton";
 import { useLocalSearchParams } from "expo-router";
+import useNavHeight from "bloomzonlive/hooks/useNavHeight";
 
 
 const SelectedProducts = ({ navigation }: any) => {
@@ -158,10 +159,11 @@ if(success){
    setLiking(false); 
   }
 }
+const nav=useNavHeight();
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
-      <CustomHeader title="Airing Products" />
+      <CustomHeader title="Store Products" />
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Store Info */}

@@ -226,7 +226,7 @@ setAudience(audiences)
 <Trueview_profile storeDetails={storeDetails} user={user} item={item}/>
           <View>
             <TouchableOpacity onPress={() => {
-              if(!storeDetails)return 
+              if(!storeDetails)return Alert.alert("Store not found","Store details not found for this live session. probably because there is no product linked to this live session yet.")
             router.push({
               pathname:"/bloomzon-trueview/StoreDetails",
               params:{item:JSON.stringify(storeDetails),video:JSON.stringify(item)}
