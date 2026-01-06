@@ -58,7 +58,7 @@ const [uploading,setUploading]=useState<boolean>(false);
 const [uploadCompleted,setUploadCompleted]=useState<boolean>(false);
     return (
         <ScrollView style={{ padding: screenPadding, width: "100%" }}>
-            <BottomNavHeading text="Create a gift category" />
+            <BottomNavHeading text="Create a gift category"  />
             <BR height={10} />
             <Text>{uploading ? "Uploading":uploadCompleted ? <Text style={{color:'rgb(14, 128, 14)',fontWeight:"bold"}}>Upload completed <Feather name="check-circle"/></Text>:""}</Text>
             {uri && <Image source={{ uri }} style={{ width: "100%", height: 200, borderRadius: 10 }} />}
