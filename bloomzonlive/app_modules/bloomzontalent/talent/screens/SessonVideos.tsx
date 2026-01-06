@@ -22,8 +22,9 @@ import { random, truncateString } from '../../../../logics/date'
 import { downloadFile, locateFile } from '../logics/downloadFiles'
 import { fireAfterStop } from '../../../../logics/lib'
 import useSession from '../../hooks/useSessions'
-import { StatusBar } from 'expo-status-bar'
 import { useFocusEffect } from 'expo-router'
+import { StatusBar } from 'react-native'
+import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors'
 
 const SeasonVideos = () => {
     
@@ -117,10 +118,10 @@ const [downloadProgress,setDownloadProgress]=useState<number>(0)
 useEffect(() => {
     setIsImageAds((currentAdsPlaying?.banner && !currentAdsPlaying?.video) || false)
 }, [currentAdsPlaying]);
-              if(!screenIsFocused)return <View style={{flex:1}}></View>
+              if(!screenIsFocused)return <View style={{flex:1}}>   <StatusBar barStyle='light-content'  backgroundColor={GENERAL}/></View>
    return (<>
 <View style={styles.videoContainer}>
-    <StatusBar backgroundColor={Colors.color}/>
+    <StatusBar barStyle='light-content'  backgroundColor={GENERAL}/>
     {currentVideo && (isAds ? <AdsVideoCover onSkipAds={()=>{
        closeAds()
 
@@ -130,6 +131,7 @@ useEffect(() => {
          }}  img={currentAdsPlaying?.banner}/>:<VideoPlayer shouldAutoPlay={shouldAutoPlay} urlFromOrigin={currentAdsPlaying?.video||""} ended={videoAdsEnded} setPlayer={setAdsPlayer}/>}</AdsVideoCover>:<VideoPlayer setLastCurrentTime={setCurrentTime} lastCurrentTime={currentTime}  showAds={showAds} AdsDivider={AdsDivider} shouldAutoPlay={shouldAutoPlay}  ended={showAds}  setPlayer={setPlayer} />
     )}
 </View>
+
   <ScrollView style={{
     padding:screenPadding,
     backgroundColor:Colors.white

@@ -62,7 +62,7 @@ const [countryName, setCountryName] = useState<string | null>(null);
   const fetchCountries = async () => {
     try {
     
-      const response = await api.get(url||'/api/source-by-region/Countries', {
+      const response = await api.get('/source-by-region/Countries', {
         method: 'GET',
         headers: {
           'x-access-token':await AsyncStorage.getItem('token')|| token,
@@ -116,9 +116,9 @@ else return {...e,image:`https://flagsapi.com/${e?.code?.toUpperCase()||""}/flat
       await AsyncStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(perfectData));
       setCountries(perfectData);
     } catch (err: any) {
-      
       setError(err.message || 'Something went wrong');
-      Alert.alert(err.message || 'Something went wrong');
+      console.error(err.message || 'Something went wrong');
+      console.log(err.response);
     } finally {
       setLoading(false);
     }

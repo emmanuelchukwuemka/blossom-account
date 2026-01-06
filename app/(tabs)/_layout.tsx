@@ -35,16 +35,7 @@ export default function TabLayout() {
           }}
   
         />
-        <Tabs.Screen
-          name="category"
-          
-          options={{
-            title: 'Category', 
-            tabBarIcon: ({ color }) => (
-               <AntDesign name="appstore-o" size={iconSize} color={color} />
-            ),
-          }}
-        />
+    
 
           <Tabs.Screen
           name="trueview"
@@ -69,15 +60,6 @@ export default function TabLayout() {
         ),
       }}
     />
-      <Tabs.Screen
-        name="home"
-        options={{
-          title: "Home",
-          tabBarIcon: ({ color }) => (
-            <Feather name="home" size={iconSize} color={color} />
-          ),
-        }}
-      />
 
       <Tabs.Screen
         name="category"
@@ -89,15 +71,6 @@ export default function TabLayout() {
         }}
       />
 
-      <Tabs.Screen
-        name="messages"
-        options={{
-          title: "Messages",
-          tabBarIcon: ({ color }) => (
-            <AntDesign name="message1" size={iconSize} color={color} />
-          ),
-        }}
-      />
 
       <Tabs.Screen
         name="cart"

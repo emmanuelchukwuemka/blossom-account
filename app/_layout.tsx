@@ -7,7 +7,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NativeBaseProvider } from 'native-base';
 import IncomingCall from 'bloomzonlive/app_modules/voice-call/screens/IncommingCall';
-import { Platform } from 'react-native';
+import { Appearance, Platform } from 'react-native';
 import Sheet from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/Sheet';
 import SheetIos from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SheetIos';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -26,6 +26,7 @@ if (!(BackHandler as any).removeEventListener) {//some libraries like react-nati
 }
 
 export default function RootLayout() {
+  Appearance.setColorScheme("light");//force light mode
   return (
     <SafeAreaProvider>
       <NativeBaseProvider>

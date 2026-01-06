@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 import appSettings from './Stores/appSettings'
-// import cartReducer from "./Stores/cartStore" // does not exists
+import { cartApi } from "./Stores/cartApi"; // ✅ IMPORT RTK QUERY API
 import SFLReducer from "./Stores/SaveForLater"
 import addressReducer from "./Stores/addressStore"
 import chatSettings from './Stores/Chat'
@@ -17,31 +17,32 @@ import blozomTalentSlice from 'bloomzonlive/redux/slices/bloomzonTalentSlice';
 import blozomRegistrySlice from "bloomzonlive/redux/slices/giftRegistrySlice";
 
 const persistConfig = {
-  key:"root",
-  version:1,
-  storage:AsyncStorage,
+  key: "root",
+  version: 1,
+  storage: AsyncStorage,
+  blacklist: [cartApi.reducerPath],
 }
 
 const rootReducer = combineReducers({
-  // cartx: cartReducer,
-  appState:appSettings,
-  SaveForLater:SFLReducer,
-  addressStore:addressReducer,
-  chatState:chatSettings,
-  product:productStore,
- bloomzontv: BloomzonTVReducer,
-  blozomSearch:blozomSearchSlice, // Add reducers here
-    bloomzonTalent:blozomTalentSlice, // Add reducers here
-    blozomRegistry:blozomRegistrySlice
+  appState: appSettings,
+  SaveForLater: SFLReducer,
+  addressStore: addressReducer,
+  chatState: chatSettings,
+  product: productStore,
+  bloomzontv: BloomzonTVReducer,
+  blozomSearch: blozomSearchSlice, 
+  bloomzonTalent: blozomTalentSlice, 
+  blozomRegistry: blozomRegistrySlice,
+  [cartApi.reducerPath]: cartApi.reducer,
 })
 
-const persistedReducer = persistReducer(persistConfig,rootReducer)
+const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = configureStore({
- reducer:persistedReducer,
- middleware: (getDefaultMiddleware) =>
- getDefaultMiddleware({
-  immutableCheck:false,
-   serializableCheck: false,
- }),
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    (getDefaultMiddleware({
+      immutableCheck: false,
+      serializableCheck: false,
+    }) as any).concat(cartApi.middleware)
 })

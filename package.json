@@ -7,7 +7,12 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "jest --watchAll"
+    "test": "jest --watchAll",
+    "build:android:dev": "eas build --platform android --profile development",
+    "build:ios:production": "eas build --platform ios --profile production",
+    "build:android:production": "eas build --platform android --profile production",
+    "build:android:preview": "eas build --platform android --profile preview",
+    "submit:ios": "eas submit --platform ios"
   },
   "jest": {
     "preset": "jest-expo"
