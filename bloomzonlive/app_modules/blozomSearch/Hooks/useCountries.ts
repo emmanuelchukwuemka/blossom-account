@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { token } from '../../../configs/auth/token';
-import { api, serverAddress } from '../../../configs/api';
+import { api } from '../../../configs/api';
 
 import * as Location from 'expo-location';
 import { Alert } from 'react-native';
