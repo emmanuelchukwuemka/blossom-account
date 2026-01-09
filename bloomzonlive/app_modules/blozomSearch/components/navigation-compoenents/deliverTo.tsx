@@ -127,15 +127,15 @@ const DeliverTo = () => {
         <Text style={{ fontWeight: "bold" }}>Country/Region</Text>
         <TouchableOpacity
           onPress={() => {
-            if (Platform.OS == "ios") {
+            // if (Platform.OS == "ios") {
               dispatch(setBottomSheet(false));
               setTimeout(() => {
                   dispatch(setBottomSheetComponent("country-selector-deliver-to"));
                 dispatch(setBottomSheet(true))
               }, 10);
-            } else {
-              isOpen ? close() : open();
-            }
+            // } else {
+            //   isOpen ? close() : open();
+            // }
           }}
           style={[
             styles.input,

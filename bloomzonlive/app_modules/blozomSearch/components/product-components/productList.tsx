@@ -8,6 +8,8 @@ import ProductItemSkeleton from './productItemSkeleton';
 import { useSelector } from 'react-redux';
 import { blozomSearchState } from '../../../../redux/slices/blozomSearchSlice';
 import NotFound from './notFound';
+import List from 'Home/Explore/List';
+import { SwapSearchProductsToRetailType } from '../../funcs/SwapSearchProductsToRetailType';
 interface Props {
   products: Product[];
   error?: string | null;
@@ -21,13 +23,7 @@ const ProductList: React.FC<Props> = ({ products, error, loading, searching }) =
   );
 
   // Render Product or Skeleton
-  const renderItem = ({ item }: { item: Product | number }) =>
-    loading ? (
-      <ProductItemSkeleton />
-    ) : (
-      <ProductItem product={item as Product} />
-    );
-
+  const renderItem = ({ item }: { item: Product | number }) =>(<ProductItemSkeleton />);
   return (
     <>
       {searching && (
@@ -39,8 +35,8 @@ const ProductList: React.FC<Props> = ({ products, error, loading, searching }) =
 
       {!loading && !searching && products?.length === 0 && <NotFound />}
 
-      <FlatList
-        data={loading ? Array.from({ length: 6 }, (_, i) => i) : products}
+      {loading ? <FlatList
+        data={loading ? Array.from({ length: 6 }, (_, i) => i) : []}
         keyExtractor={(item, index) => (loading ? `skeleton-${index}` : `product-${index}`)}
         renderItem={renderItem}
         numColumns={2}
@@ -48,7 +44,10 @@ const ProductList: React.FC<Props> = ({ products, error, loading, searching }) =
         columnWrapperStyle={styles.columnWrapper}
         contentContainerStyle={styles.contentContainer}
         ListEmptyComponent={null}
-      />
+      />:<>
+
+<List data={products.map((e:Product)=>SwapSearchProductsToRetailType(e))}/>
+      </>}
     </>
   );
 };

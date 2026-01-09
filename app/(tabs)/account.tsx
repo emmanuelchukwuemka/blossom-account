@@ -142,21 +142,42 @@ const AccountMenu = () => {
           </TouchableOpacity>
           <TouchableOpacity
              style = {style.button}
-           onPress = {() => navigation.navigate("/talent-catch-screens" as any)}
+           onPress = {() => navigation.navigate("/registry-screens/create-registry" as any)}
           >
             <MaterialIcons name="card-giftcard" size={24} color="orange" />
             <Text style={style.buttonText}>Gift Setup</Text>
           </TouchableOpacity>
         </View>
 
-        <View style={style.container1}>
+
+
+
+
+          <View style={style.container1}>
+     
+ 
+
           <TouchableOpacity
+             style = {style.button}
+           onPress = {() => navigation.navigate("/registry-screens" as any)}
+          >
+            <MaterialIcons name="card-travel" size={24} color="orange" />
+            <Text style={style.buttonText}>My Registries</Text>
+          </TouchableOpacity>
+
+           <TouchableOpacity
             style={style.button}
             onPress={() => navigation.navigate("/(view)/Terms")}
           >
             <MaterialIcons name="note-alt" size={24} color="red" />
             <Text style={style.buttonText}>Terms & Conditions</Text>
           </TouchableOpacity>
+
+        </View>
+
+
+        <View style={style.container1}>
+        
           <TouchableOpacity
             style={style.button}
             onPress={() => navigation.navigate("/(view)/Terms")}

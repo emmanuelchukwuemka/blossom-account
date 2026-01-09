@@ -38,7 +38,7 @@ const AppTabHeader = () =>
 
             <TouchableOpacity
                style={styles.RetailTabButton}
-              onPress={() => router.push("/source-by-region" as never)}
+              onPress={() => router.push("/(tabs)/source-by-region" as never)}
 
              >
                <Text style={styles.manufacturersText}>Source By region</Text>

@@ -38,21 +38,13 @@ export const data =[
 
       
 },
-
-
-
      { id:3,
       title:"Bidshows",
       image:bidshow,
       path:"/bidshow"
       
 },
-   { id:3,
-      title:"Registry",
-      image:milo,
-      path:"/registry-screens"
-      
-},
+
     { id:4,
       title:"Keep Shopping for Phones",
       image:p, 

@@ -45,6 +45,44 @@ export interface Product{//change the original Products interface this  one is a
       
 }
 
+export interface RetailedProduct {
+
+  base_price: string
+  collection_id: number
+  currency: {
+    code: string
+    decimal_places: number
+    id: number
+    symbol: string
+  }
+  currency_id: number
+  description: string
+  id: number
+  metadata: {
+    specifications: any[]
+  }
+  name: string
+  options: any[]
+  productMedia: {
+    description: string | null
+    id: number
+    metadata: any
+    option_value_id: number | null
+    product_id: number
+    status: number
+    type: string
+    unit_id: number | null
+    url: string
+  }[]
+  product_code: string
+  status: number
+  store_id: number
+  subcategory_id: number
+  subdomain_id: number
+  variants: any[]
+
+}
+
 export interface imageProps{///can be replace later with the real interface
 name:string,
 alt:string,

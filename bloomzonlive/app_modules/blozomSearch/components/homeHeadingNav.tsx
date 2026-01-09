@@ -48,7 +48,7 @@ console.log(err.message)
           dispatch(setBottomSheet(true));
           // countryClicked ?countryClicked():undefined
         }} style={[globStyle.flex,globStyle.flexGap10,globStyle.justifyEnd,globStyle.alignCenter]}>
-            <Image style={[globStyle.imageCircle30,globStyle.borderWhite2]} source={deliverTo?.country?.image ?{uri:deliverTo?.country?.image}:require('../assets/globe.png')} width={40} height={40}/>
+            <Image style={[globStyle.imageCircle30,globStyle.borderWhite2]} source={deliverTo?.country?.iso2 ?{uri:`https://flagcdn.com/48x36/${deliverTo?.country?.iso2?.toLowerCase()}.png`}:require('../assets/globe.png')} width={40} height={40}/>
         <View>{deliverTo?.country?.name && <View> <Text>Deliver to {(deliverTo?.country?.name||"")?.length > 9?deliverTo?.country.code:deliverTo?.country?.name||""}</Text></View>}</View>
 </TouchableOpacity>
     </View>

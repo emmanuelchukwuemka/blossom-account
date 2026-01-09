@@ -34,7 +34,7 @@ export default function RootLayout() {
     <>
       <View style={{ height: h, backgroundColor: GENERAL }} />
       <View style={{ backgroundColor: GENERAL, padding: 10 }}>
-        <SearchInputDefault />
+        <SearchInputDefault allowBack/>
       </View>
 
       <View style={styles.container}>

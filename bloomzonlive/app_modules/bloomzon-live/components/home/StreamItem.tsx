@@ -3,6 +3,7 @@ import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { bloomzon_live_stream } from "../../types/bloomzonlive.types";
 import { height, width } from "../../../../glob/style";
 import { router } from "expo-router";
+import { AntDesign } from "@expo/vector-icons";
 
 interface Props {
   item: bloomzon_live_stream;
@@ -31,7 +32,12 @@ router.push({
 
       {/* Bottom Overlay */}
       <View style={styles.overlay}>
-        <View style={styles.userRow}>
+        <View style={{
+          display:"flex",
+          alignItems:"center",
+        justifyContent:"space-between",
+        flexDirection:"row"
+        }}>        <View style={styles.userRow}>
           <Image
             source={{
               uri:
@@ -49,6 +55,15 @@ router.push({
             </Text>
           </View>
         </View>
+
+
+        <View style={styles.playButton}>
+          <AntDesign name="caretright" size={25} color="white" />
+        </View>
+
+        </View>
+
+
       </View>
     </TouchableOpacity>
   );
@@ -111,6 +126,15 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 12,
     color: "#ccc",
+  },
+  playButton:{
+    width:50,
+    height:50,
+    borderRadius:25,
+    backgroundColor:'#000000a9',
+    display:'flex',
+    alignItems:'center',
+    justifyContent:"center"
   },
 });
 

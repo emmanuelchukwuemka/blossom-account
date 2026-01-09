@@ -101,7 +101,7 @@ useEffect(()=>{
           // Runs when the screen is focused
           autoScroll();
           return () => {
-            console.log("component should stop re-rendering now")
+            // console.log("component should stop re-rendering now")
             if (intervalId.current) clearInterval(intervalId.current);
           };
         }, [])

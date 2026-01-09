@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { api } from "../../../configs/api";
 import { token } from "../../../configs/auth/token";
-// import { Product } from "../staticData/products.interface";
+import { Product } from "../staticData/products.interface";
 import { blozomSearchState } from '../../../redux/slices/blozomSearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Product } from '../../app.interface';
+// import { Product } from '../../app.interface';
 
 // Define the interface for product data
 
@@ -88,7 +88,7 @@ else if(searchKeywordsOriginal==''){
 
 
   useEffect(()=>{
-    console.log({fireSearch})
+    // console.log({fireSearch})
     if(!searching){
       fetchProducts(true)
       setSearching(true)

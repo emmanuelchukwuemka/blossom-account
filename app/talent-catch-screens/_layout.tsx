@@ -30,13 +30,14 @@ export default function RootLayout() {
   // ✅ Default layout for all other screens
   return (
     <>
-      <View style={{ height: h }} />
+        <StatusBar barStyle="dark-content" backgroundColor={GENERAL} />
+
+      <View style={{ height: h, backgroundColor: GENERAL }} />
       <View style={{ backgroundColor: GENERAL, padding: 10 }}>
-        <SearchInputDefault />
+        <SearchInputDefault  allowBack/>
       </View>
 
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={GENERAL} />
 
         <Stack
           screenOptions={{

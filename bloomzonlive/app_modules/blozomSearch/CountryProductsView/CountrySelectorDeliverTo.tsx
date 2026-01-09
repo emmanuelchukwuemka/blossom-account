@@ -9,6 +9,7 @@ import { Image, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedbac
 import { ScrollView } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { fireAfterStop } from '../../../logics/lib';
+import { SetAddress } from 'Redux/Stores/appSettings';
 
 const CountrySelectorDeliverTo = () => {
 
@@ -28,6 +29,7 @@ const CountrySelectorDeliverTo = () => {
         dispatch(setBottomSheetComponent('deliver-to'))
         dispatch(setBottomSheet(true));
     }, 10);
+    // if(country?.name && country?.name?.toLowerCase()!="global")dispatch(SetAddress(country?.name||""));
   };
 
   const [filteredCountry,setFilteredCountry]=useState<Country[]>([])
@@ -60,7 +62,7 @@ const CountrySelectorDeliverTo = () => {
 </View>
         <ScrollView style={{height:height-(height/4)}} >
           {(filteredCountry?.length  > 0 ?filteredCountry:countries) .map((country: Country,i:number) =>{
-          const img=country?.image
+          const img=`https://flagcdn.com/48x36/${country?.iso2?.toLowerCase()}.png`
      
           return  (
             <TouchableWithoutFeedback key={i} onPress={()=>handleSelectCountry(country)}>

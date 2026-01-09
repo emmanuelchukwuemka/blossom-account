@@ -43,9 +43,8 @@ export default function RootLayout() {
               <SelectedProductListener />
               <VoiceSearchListener />
               {/* {Platform.OS !== 'ios' ? <Sheet /> : <SheetIos />} */}
-              <SheetIos/>
+              <SheetIos />
               {/* end global listeners */}
-
             </PersistGate>
           </Provider>
         </GestureHandlerRootView>

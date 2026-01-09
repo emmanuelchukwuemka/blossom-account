@@ -23,6 +23,7 @@ import SheduleCall from './app_modules/voice-call/screens/ShceduleCall';
 import BidShowHome from './app_modules/bidshow/screens/bidShowHome';
 import BidShowLiveScreen from './app_modules/bidshow/screens/BidShowLiveScreen';
 import { useRouter } from 'expo-router';
+/**@deprecated BloomzonLiveHomeRoutes */
 export const BloomzonLiveHomeRoutes=()=>{
 const router = useRouter();
   const { user } = useUser();

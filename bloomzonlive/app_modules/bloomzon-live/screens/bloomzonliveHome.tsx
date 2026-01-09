@@ -18,6 +18,7 @@ import globStyle, { height, width } from '../../../glob/style';
 import StreamItem from '../components/home/StreamItem';
 import SearchStreamScreen from './SearchStream';
 import { router } from 'expo-router';
+import HeaderWithIcon from 'bloomzonlive/utils/headerWithIcon';
 
 const BloomzonliveHome = () => {
     const navHeight=useNavHeight();
@@ -140,20 +141,20 @@ return <View style={{backgroundColor:"#fff",flex:1,minHeight:height}}>
       renderItem={({ item }) => <StreamItem item={item} />}
       showsVerticalScrollIndicator={false}
       scrollEnabled={false}
-      contentContainerStyle={{ padding: 10 }}
+      contentContainerStyle={{ padding: 10,width:"100%" }}
     />
 <BR height={20}/>
-<View style={{}}>
-<Text style={{fontWeight:"bold",fontSize:16}}>Upcomming livestreams for you</Text>
+<HeaderWithIcon text='Upcomming live streams' />
+
+
 <FlatList
       data={upcomnig}
       horizontal
       keyExtractor={(item, index) => item.id?.toString() || index.toString()}
-      renderItem={({ item,index }) => <View style={{width:width-(width/5),marginLeft:index!=0 ? 10:undefined}}><StreamItem item={item} /></View>}
+      renderItem={({ item,index }) => <StreamItem item={item} />}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ padding: 10 }}
+      contentContainerStyle={{ padding: 10,width:"100%" }}
     />
-</View>
     
 
 

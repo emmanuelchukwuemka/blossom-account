@@ -136,7 +136,7 @@ const AddressBarDisplay = ({ bg, color }: AddressBarDisplayProps) => {
                     : windowWidth * 0.038,
               }}
             >
-              Delivered to{" "}
+              Deliver to{" "}
             </Text>
             <Text
               style={{
@@ -148,7 +148,7 @@ const AddressBarDisplay = ({ bg, color }: AddressBarDisplayProps) => {
                     : windowWidth * 0.035,
               }}
             >
-              - {Address}
+              - {Address || "No address set"}
             </Text>
           </View>
         </Pressable>

@@ -13,6 +13,7 @@ import { bloomzonlive_api } from '../../../configs/api';
 import { Colors } from '../../../constants/Colors';
 import ListingFeed from '../../Posts/feedsDemo';
 import { useFocusEffect } from 'expo-router';
+import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault';
 const BidShowHome:React.FC = () => {
     const h=useNavHeight();
     const [bidShows,setBidShows]=useState<BidShow[]>([]);
@@ -58,7 +59,9 @@ useFocusEffect(useCallback(()=>{
     <View style={{flex:1,backgroundColor:GENERAL}}>
       <StatusBar backgroundColor={GENERAL} barStyle="light-content" />
       <View style={{height:h}}/>
-        <Header/>
+        <View style={{padding:10}}>
+        <SearchInputDefault allowBack/>
+</View>
         <FlatList data={[{}]}
         showsVerticalScrollIndicator={false}
           showsHorizontalScrollIndicator={false}

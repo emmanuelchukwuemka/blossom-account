@@ -7,7 +7,7 @@ import React from "react"
 export default function TabLayout() {
   const iconSize = 20
 
- 
+
   const userID = useSelector((state: any) => state.appState.userID)
   const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
 
@@ -25,41 +25,41 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: 'rgb(255,145,0)', // iOS blue
       }} >
-        <Tabs.Screen
-          name="home"
-          options={{
-            title: 'Home',
-            tabBarIcon: ({ color }) => (
-                <Feather name="home" size={iconSize} color={color} />
-            ),
-          }}
-  
-        />
-    
+      <Tabs.Screen
+        name="home"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ color }) => (
+            <Feather name="home" size={iconSize} color={color} />
+          ),
+        }}
 
-          <Tabs.Screen
-          name="trueview"
-          
-          options={{
-            title: 'TrueView', 
-            tabBarIcon: ({ color }) => (
-               <AntDesign name="eyeo" size={iconSize} color={color} />
-            ),
-          }}
-        />
+      />
 
 
-          <Tabs.Screen
-      name="messages"
-    
-      options={{
-        title: 'Messages',
-        //tabBarBadge: 3,
-        tabBarIcon: ({ color, size, focused }) => (
-          <AntDesign name="message1" size={iconSize} color={color} />
-        ),
-      }}
-    />
+      <Tabs.Screen
+        name="trueview"
+
+        options={{
+          title: 'TrueView',
+          tabBarIcon: ({ color }) => (
+            <AntDesign name="eyeo" size={iconSize} color={color} />
+          ),
+        }}
+      />
+
+
+      <Tabs.Screen
+        name="messages"
+
+        options={{
+          title: 'Messages',
+          //tabBarBadge: 3,
+          tabBarIcon: ({ color, size, focused }) => (
+            <AntDesign name="message1" size={iconSize} color={color} />
+          ),
+        }}
+      />
 
       <Tabs.Screen
         name="category"
@@ -96,6 +96,15 @@ export default function TabLayout() {
           ),
         }}
       />
+
+
+      <Tabs.Screen
+        name="source-by-region"
+        options={{ 
+         href:null
+    }}
+      />
+
     </Tabs>
   )
 }

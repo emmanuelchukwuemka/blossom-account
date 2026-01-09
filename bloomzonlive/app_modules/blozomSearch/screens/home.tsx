@@ -27,6 +27,8 @@ import { useFocusEffect } from "expo-router";
 import CoutriesListVertical from "bloomzonlive/utils/CoutriesListVertical";
 import { useNavigation } from "expo-router";
 import { GENERAL } from "bloomzonlive/app_modules/bloomzon-trueview/constant/colors";
+import { Product } from "../staticData/products.interface";
+import { FlatList } from "react-native";
 
 export default function SourceByRegionHome() {
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function SourceByRegionHome() {
 
   const [PassedHomeBanner, setPassedHomeBanner] = useState<boolean>(false);
   const navigation = useNavigation();
-  const scrollableContainerRef=useRef<ScrollView>(null)
+  const scrollableContainerRef=useRef<FlatList>(null)
   const [notInitState,setNotInitState]=useState<boolean |number >(false)
   useEffect(()=>{
 setNotInitState((products||[])?.length);
@@ -66,11 +68,19 @@ setNotInitState((products||[])?.length);
   }, []);
 
 
-  useEffect(()=>{
-if((searching && !PassedHomeBanner) && searchKeywords!=='' ||  (loading && !PassedHomeBanner && notInitState)){
-  scrollableContainerRef.current?.scrollTo({y:height-(height/4)})
-}
-  },[searching,loading])
+ useEffect(() => {
+  if (
+    ((searching && !PassedHomeBanner && searchKeywords !== '') ||
+      (loading && !PassedHomeBanner && notInitState)) &&
+    scrollableContainerRef.current
+  ) {
+    // scroll to a specific vertical offset
+    scrollableContainerRef.current.scrollToOffset({
+      offset: height - height / 4,
+      animated: true,
+    });
+  }
+}, [searching, loading, searchKeywords, PassedHomeBanner, notInitState]);
 
   // console.log(selectedCountry?.image)
         const [screenIsFocused,setScreenIsFocused]=useState<boolean>(false);
@@ -83,17 +93,25 @@ if((searching && !PassedHomeBanner) && searchKeywords!=='' ||  (loading && !Pass
                   };
                 }, [])
               );
+
               if(!screenIsFocused)return <View style={{flex:1}}></View>
   return (
     <>
    <HomeNav />
          <StatusBar barStyle="dark-content" backgroundColor={GENERAL} />
-   
-    <ScrollView keyboardShouldPersistTaps='handled' ref={scrollableContainerRef} onScroll={(event:any)=>{
-     const scrollY= event.nativeEvent.contentOffset.y;
-     if(scrollY > 800 && !PassedHomeBanner)setPassedHomeBanner(true);
-     if(scrollY<800 && PassedHomeBanner)setPassedHomeBanner(false)
-    }}>   
+    <FlatList
+      data={[{}]}
+      keyExtractor={(_, index) => index.toString()}
+      onScroll={(event:any)=>{  
+        const scrollY= event.nativeEvent.contentOffset.y;
+        if(scrollY > 800 && !PassedHomeBanner)setPassedHomeBanner(true);
+        if(scrollY<800 && PassedHomeBanner)setPassedHomeBanner(false)
+      }}
+      ref={scrollableContainerRef}
+      renderItem={() => <>
+      
+      
+  
     <SafeAreaView style={{backgroundColor:Colors.white}}>
       <View>
         <HomeHeadingNav />
@@ -134,8 +152,8 @@ if((searching && !PassedHomeBanner) && searchKeywords!=='' ||  (loading && !Pass
                     },
                   ]}
                   source={
-                    selectedCountry?.name!=='Global'
-                      ? { uri: `https://flagsapi.com/${selectedCountry?.code?.toUpperCase()||"ngn"}/flat/64.png` }
+                    selectedCountry &&  selectedCountry?.name!='Global' 
+                      ? { uri: `https://flagcdn.com/48x36/${selectedCountry?.iso2?.toLowerCase()}.png` }
                       : require("../assets/globe.png")
                   }
                 />
@@ -150,12 +168,15 @@ if((searching && !PassedHomeBanner) && searchKeywords!=='' ||  (loading && !Pass
           <CountryCulturePresenterList />
         </View>
         <BR height={20} />
-         <ProductList  {...{ loading, error,searching }} products={products as any} />
+         <ProductList  {...{ loading, error,searching }} products={products as Product[]} />
+         
         <BR height={50} /> 
 
       </View>
     </SafeAreaView>
-    </ScrollView>
+        </>}
+
+    />
 </>
   );
 }

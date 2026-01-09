@@ -41,7 +41,6 @@ setSearch(searchKeywordsOriginal);
     };
   }, []);
   
-  
   return (
     <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap10]}>
 {allowBack && <TouchableOpacity onPress={()=>router.back()}><ArrowBackIcon color={Colors.darkGray} /></TouchableOpacity>}

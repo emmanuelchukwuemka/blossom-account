@@ -37,7 +37,7 @@ const size=Math.floor(width/5)-5;
         
         
         
- {imageSource.uri && <Image source={imageSource} style={styles.iconImage} resizeMode="cover" />}
+ {imageSource.uri && <Image source={imageSource} style={styles.iconImage} resizeMode="contain" />}
 
       </TouchableOpacity>
 

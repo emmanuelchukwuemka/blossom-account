@@ -10,6 +10,7 @@ import { CategoryItemSkeleton } from '../app_modules/blozomSearch/components/cat
 const CoutriesListVertical = () => {
   const { countries, error, loading, fetchCountries } = useCountries('/Countries');
   const selectedCountry = useSelector((root: { blozomSearch: blozomSearchState }) => root.blozomSearch.selectedCountry);
+// console.log({t:countries?.[1]});
 
   const dispatch = useDispatch();
   const scrollViewRef = useRef<ScrollView>(null);
@@ -49,7 +50,7 @@ const CoutriesListVertical = () => {
                 return (
                   <CountryItem
                     key={i}
-                    imageSource={e?.image ? { uri: e.image } : require('../app_modules/blozomSearch/assets/globe.png')}
+                    imageSource={e?.name!=='Global' ? { uri: `https://flagcdn.com/48x36/${e?.iso2?.toLowerCase()}.png` } : require('../app_modules/blozomSearch/assets/globe.png')}
                     selected={e.id === selectedCountry?.id || (!selectedCountry && e.name === 'Global')}
                     name={e.name}
                     click={() => {

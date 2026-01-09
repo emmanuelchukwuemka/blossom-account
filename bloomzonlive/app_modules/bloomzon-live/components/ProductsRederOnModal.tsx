@@ -14,6 +14,10 @@ import { Product } from "../../types/product.interface";
 import { Colors } from "../../../constants/Colors";
 import BottomNavHeading from "../../../utils/bottomNavHeading2";
 
+import ModalProductCard from "./ModalProductCards";
+import ProductCard from "Home/Products/ProductCard";
+import { SwapSearchProductsToRetailType } from "bloomzonlive/app_modules/blozomSearch/funcs/SwapSearchProductsToRetailType";
+
 interface ProductSelectModalProps {
   open: boolean;
   onClose: () => void;
@@ -28,30 +32,9 @@ const ProductsRenderOnModal: React.FC<ProductSelectModalProps> = ({
   onClose,
   products,
 }) => {
+ 
   const renderItem = ({ item }: { item: Product }) => (
-    <View style={styles.card}>
-      {item.images ? (
-        <Image source={{ uri: (item.images as any).split(",")[0] }} style={styles.image} />
-      ) : (
-        <View
-          style={[styles.image, { justifyContent: "center", alignItems: "center" }]}
-        >
-          <Text>No Image</Text>
-        </View>
-      )}
-      <Text style={styles.title} numberOfLines={1}>
-        {item.title ?? "Untitled"}
-      </Text>
-      <Text style={styles.price}>${item.price}</Text>
-      <TouchableOpacity
-        style={styles.button}
-        onPress={() => {
-          console.log("add to cert", item.title);
-        }}
-      >
-        <Text style={styles.buttonText}>Add to Cert</Text>
-      </TouchableOpacity>
-    </View>
+    <ModalProductCard item={item} />
   );
 
   return (

@@ -13,6 +13,14 @@ export interface Country {
   label: string;       // Display label
   name: string;        // Country name
   value: string;       // Country value
+    created_at: string;
+  currency_id: number;
+  flag: string;
+  iso2: string;
+  iso3: string;
+  region_id: number;
+  status: number;
+  updated_at: string;
 }
 
 const LOCAL_STORAGE_KEY = 'countries_list';
@@ -48,7 +56,7 @@ const [countryName, setCountryName] = useState<string | null>(null);
 
       if (reverseGeocode?.length > 0) {
         const country = reverseGeocode[0]?.country || 'Unknown';
-        console.log("country name got:",country)
+        // console.log("country name got:",country)
         setCountryName(country);
         return country
       }
