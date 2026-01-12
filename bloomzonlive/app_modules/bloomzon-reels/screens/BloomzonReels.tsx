@@ -8,7 +8,6 @@ import CommentSectionOverlay from '../components/CommentSectionOverlay'
 import MoreOptions from '../components/MoreOptions'
 import ClickableIcon from '../components/ClickableIcon'
 import { AntDesign, FontAwesome, FontAwesome5, Ionicons } from '@expo/vector-icons'
-import { Colors } from 'react-native/Libraries/NewAppScreen'
 import { createVideoPlayer, VideoView } from 'expo-video'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Product } from '../../types/product.interface'
@@ -27,6 +26,7 @@ import { getErrorMessage, parse } from '../../../logics/date'
 import { useDispatch, useSelector } from 'react-redux'
 import { BloomzonTvAppState, setReplyComment } from '../../bloomzon-tv/redux-store/bloomzon-tv.slice'
 import ProductModal from '../components/ProductModal'
+import { Colors } from 'bloomzonlive/constants/Colors'
 export const SAMPLE_VIDEO_URL = ['https://res.cloudinary.com/dms52tipw/video/upload/v1738838462/ydacuejqtfaarmbg2o29.mp4',"https://www.w3schools.com/html/mov_bbb.mp4","https://www.appsloveworld.com/wp-content/uploads/2018/10/640.mp4",'https://res.cloudinary.com/dms52tipw/video/upload/v1746731938/tartqvhiyvttgv8ltcko.mp4','https://res.cloudinary.com/dms52tipw/video/upload/v1739192283/ssodgkybcxukhp9fhv6c.mp4']
 export const avater="https://res.cloudinary.com/dms52tipw/image/upload/v1756304073/images_rcaw3p.png"
 const BloomzonReelComponent:React.FC<{isActive:boolean,item:BloomzonReels}> = ({isActive,item}) => {
@@ -327,7 +327,7 @@ setCommentModal(true);
         },
         {
             value: "All",
-            icon: <AntDesign name="shoppingcart" size={24} color={Colors.white} />
+            icon: <AntDesign name="shopping-cart" size={24} color={Colors.white} />
         },
         {
           onPress:()=>{

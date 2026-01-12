@@ -1,8 +1,8 @@
 import React from 'react'
 import { Text, View } from 'react-native'
 import globStyle, { screenPadding } from '../../../../glob/style'
-import { Colors } from 'react-native/Libraries/NewAppScreen'
 import { BR } from '../../../../utils/height'
+import { Colors } from 'bloomzonlive/constants/Colors'
 
 interface props{
     heading:string,

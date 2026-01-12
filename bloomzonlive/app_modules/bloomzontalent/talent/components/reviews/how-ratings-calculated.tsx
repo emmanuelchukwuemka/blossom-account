@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Text, TouchableOpacity, View, StyleSheet, Pressable, TouchableHighlight } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import globStyle from '../../../../../glob/style';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
+import { Colors } from 'bloomzonlive/constants/Colors';
 
 const HowRatingsCalculated = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -20,7 +20,7 @@ const HowRatingsCalculated = () => {
       <TouchableOpacity
       
         onPress={toggleExplanation}
-        style={[styles.toggleButton, isExpanded && styles.expandedButton]}>
+        style={[styles.toggleButton, isExpanded && styles.expandedButton] as any}>
         <Feather size={20} name={isExpanded ? 'chevron-up' : 'chevron-down'} />
       </TouchableOpacity>
 
@@ -37,7 +37,6 @@ const HowRatingsCalculated = () => {
 const styles = StyleSheet.create({
   container: {
     alignItems: 'flex-start',
-    gap:10
   },
   toggleButton: {
     width: 30,
@@ -49,7 +48,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   expandedButton: {
-    backgroundColor: Colors.light,
+    backgroundColor: Colors.white,
   },
   label: {
     fontSize: 16,
@@ -58,8 +57,6 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   description: {
-    fontSize: 14,
-    color: Colors.dark,
     marginTop: 4,
     maxWidth:"95%"
   },

@@ -10,10 +10,10 @@ import { BR } from '../../../../../utils/height'
 import globStyle, { height } from '../../../../../glob/style'
 import Product from '../../product'
 import { Spinner } from 'native-base'
-import { Colors } from 'react-native/Libraries/NewAppScreen'
 import SlideLeftComponent from '../BrandDetails-Components/SlideLeftComponet'
 import { useNavigation } from 'expo-router'
 import { useFocusEffect } from 'expo-router'
+import { Colors } from 'bloomzonlive/constants/Colors'
 
 const BrandDetails = () => {
   const navigation=useNavigation();
