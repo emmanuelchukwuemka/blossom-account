@@ -246,8 +246,10 @@ locateFile(url  as string);
 </View>
 </View>
 <BR height={10}/>
-<View style={{minHeight:height*2}}>
+<View>
 <SwipableTaps/>
+<BR height={50}/>
+
 </View>
 <BR height={50}/>
     </ScrollView>

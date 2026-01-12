@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Modal,
   View,
@@ -9,11 +9,15 @@ import {
   TouchableOpacity,
   Image,
   ScrollView,
+  Alert,
+  ActivityIndicator,
 } from "react-native";
 import { Product } from "../../types/product.interface";
 import { Ionicons } from "@expo/vector-icons";
 import { AntDesign } from "@expo/vector-icons";
 import { formatToDollars } from "../../../logics/format";
+import { useCartActions } from "global-hooks/useCartsProductsActions";
+import useUser from "bloomzonlive/hooks/useUser";
 
 interface Props {
   visible: boolean;
@@ -21,8 +25,44 @@ interface Props {
   product: Product;
 }
 
-const ProductModal: React.FC<Props> = ({ visible, onClose, product }) => {
-if(!product)return <></>
+
+export const ProductModal: React.FC<Props> = ({ visible, onClose, product }) => {
+  const { user } = useUser();
+  const { addProduct, removeProduct, productIdsInCart } = useCartActions(
+    Number(user?.id || 0)
+  );
+
+  const [loadingAdd, setLoadingAdd] = useState(false);
+  const [loadingRemove, setLoadingRemove] = useState(false);
+
+  if (!product) return null;
+
+  const inCart = productIdsInCart.includes(product.id);
+
+  const handleAddToCart = async () => {
+    try {
+      setLoadingAdd(true);
+      await addProduct(product);
+    } catch (error) {
+      console.error("Add to cart error:", error);
+      Alert.alert("Error", "Failed to add product to cart.");
+    } finally {
+      setLoadingAdd(false);
+    }
+  };
+
+  const handleRemoveFromCart = async () => {
+    try {
+      setLoadingRemove(true);
+      await removeProduct(product.id);
+    } catch (error) {
+      console.error("Remove from cart error:", error);
+      Alert.alert("Error", "Failed to remove product from cart.");
+    } finally {
+      setLoadingRemove(false);
+    }
+  };
+
   return (
     <Modal visible={visible} transparent animationType="slide">
       <View style={styles.overlay}>
@@ -37,10 +77,15 @@ if(!product)return <></>
               <Ionicons name="close" size={22} color="#333" />
             </TouchableOpacity>
 
-            <ScrollView contentContainerStyle={{ paddingBottom: 80 }}>
+            <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
               {/* Product Image */}
               <Image
-                source={{ uri: typeof product.images==="string" ? (product.images as any).split(",")?.[0]: product.images?.[0]}}
+                source={{
+                  uri:
+                    typeof product.images === "string"
+                      ? (product.images as string).split(",")[0]
+                      : product.images?.[0],
+                }}
                 style={styles.productImage}
                 resizeMode="contain"
               />
@@ -52,14 +97,16 @@ if(!product)return <></>
 
               {/* Price Row */}
               <View style={styles.priceRow}>
-                <Text style={styles.price}>{formatToDollars(product?.price||0)}</Text>
+                <Text style={styles.price}>
+                  {formatToDollars(product?.price || 0)}
+                </Text>
                 {product.slashPrice && (
-                  <Text style={styles.slashPrice}>${product.slashPrice}</Text>
+                  <Text style={styles.slashPrice}>
+                    {formatToDollars(product.slashPrice)}
+                  </Text>
                 )}
                 {product.percentageOff && (
-                  <Text style={styles.discount}>
-                    {product.percentageOff}% OFF
-                  </Text>
+                  <Text style={styles.discount}>{product.percentageOff}% OFF</Text>
                 )}
               </View>
 
@@ -71,7 +118,7 @@ if(!product)return <></>
                 </Text>
               </View>
 
-              {/* Info Text (like bonus note) */}
+              {/* Bonus / Info Text */}
               <Text style={styles.bonusText}>
                 Get a{" "}
                 <Text style={{ fontWeight: "bold", color: "#00a650" }}>
@@ -85,11 +132,19 @@ if(!product)return <></>
 
             {/* Bottom Buttons */}
             <View style={styles.bottomRow}>
-              <TouchableOpacity style={styles.cartBtn}>
-                <Text style={styles.cartBtnText}>Add to Cart</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.buyBtn}>
-                <Text style={styles.buyBtnText}>Buy Now</Text>
+              {/* Add to Cart */}
+              <TouchableOpacity
+                style={[styles.cartBtn, inCart && styles.inCartBtn]}
+                onPress={inCart ? handleRemoveFromCart : handleAddToCart}
+                disabled={loadingAdd || loadingRemove}
+              >
+                {loadingAdd || loadingRemove ? (
+                  <ActivityIndicator size="small" color="#fff" />
+                ) : (
+                  <Text style={styles.cartBtnText}>
+                    {inCart ? "Remove from Cart" : "Add to Cart"}
+                  </Text>
+                )}
               </TouchableOpacity>
             </View>
           </View>
@@ -100,6 +155,9 @@ if(!product)return <></>
 };
 
 const styles = StyleSheet.create({
+
+
+
   overlay: {
     flex: 1,
     justifyContent: "flex-end",
@@ -208,6 +266,10 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "600",
   },
+   inCartBtn: {
+    backgroundColor: "#ff4d4f",
+  },
+
 });
 
 export default ProductModal;

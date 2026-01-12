@@ -77,7 +77,10 @@
       "expo-secure-store",
       "react-native-video",
       "expo-audio",
-      "expo-video"
+      "expo-video",
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

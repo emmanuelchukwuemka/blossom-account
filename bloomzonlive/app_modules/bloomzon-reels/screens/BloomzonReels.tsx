@@ -23,7 +23,7 @@ import numberToSocialMediaFormat from '../../../utils/NumberToSocialMidiaFormat'
 import useUser from '../../../hooks/useUser'
 import { generateRequestId, getCurrentDateString, getMySqlTimestamp } from '../../../logics/lib'
 import { bloomzonSellerAppApi } from '../../../configs/sellerAppApi'
-import { getErrorMessage } from '../../../logics/date'
+import { getErrorMessage, parse } from '../../../logics/date'
 import { useDispatch, useSelector } from 'react-redux'
 import { BloomzonTvAppState, setReplyComment } from '../../bloomzon-tv/redux-store/bloomzon-tv.slice'
 import ProductModal from '../components/ProductModal'
@@ -342,16 +342,16 @@ const [fetchingProduct,setFetchingProduct]=useState<boolean>(true);
 const fetchProducts=async ()=>{
   try{
     setFetchingProduct(true);
-    const data=(typeof item.moreOptions.productIds=='string'?item.moreOptions.productIds:JSON.stringify(item.moreOptions.productIds));
-// console.log({data});
-if(data?.length==0)return setFetchingProduct(false);
+    const data=(typeof parse(item.moreOptions).productIds=='string'?parse(item.moreOptions).productIds:JSON.stringify(parse(item.moreOptions).productIds));
+
+if(data && data?.length==0 && !data)return setFetchingProduct(false);
 const res=await bloomzonlive_api.get("/product-ids/"+data);
 // setProducts(res.data.data);
 // console.log(res.data)
 if(res?.data?.data && res?.data?.data?.length>0)setProducts(res.data.data);
   }
   catch(err:any){
-// console.error({err});
+//  console.error('error fetching reels products',{err});
   }
   finally{
     setFetchingProduct(false)
@@ -405,9 +405,7 @@ return (<>
                             <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap10,{
                               paddingVertical:15
                             }]}>
-{fetchingProduct ? [1,2,3,4].map((e,i:number)=>{
-return <Skeleton width={60} height={60} style={{borderRadius:5}}  key={i}/>
-}):products.map((e:any,i:number)=>{
+{!fetchingProduct && products.map((e:any,i:number)=>{
 if(!e?.images)return <></>
  return <ReelProductImage onPress={()=>{
   setSelectedProduct(e);

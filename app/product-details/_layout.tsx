@@ -28,7 +28,7 @@ export default function RootLayout() {
   // ✅ Default layout for all other screens
   return (
     <>
-      <View style={{ height: h }} />
+      <View style={{ height: h,backgroundColor: GENERAL }} />
       <View style={{ backgroundColor: GENERAL, padding: 10 }}>
         <SearchInputDefault allowBack/>
       </View>
