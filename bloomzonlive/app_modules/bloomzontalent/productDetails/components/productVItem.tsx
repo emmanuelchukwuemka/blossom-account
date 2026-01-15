@@ -11,9 +11,9 @@ import MyButton from '../../../../utils/button';
 import { styles } from '../../../blozomSearch/components/product-components/productItem';
 import { calculateRatingScore } from '../../logicFuncs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Spinner } from 'native-base';
 import { BR } from '../../../../utils/height';
 import { useFocusEffect, useNavigation } from 'expo-router';
+import Spinner from 'util/custom/Spinner';
 
 // Sample Product Data Interface
 const ProductVItem = ({ product }: { product:WinnersProduct }) => {

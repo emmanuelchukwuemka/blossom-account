@@ -14,7 +14,7 @@ import UserNameAndAddressTop from '../../ManageMyRegsitry/userNameAndAddressTop'
 import CategoryButton from '../../../bloomzontalent/store/filters/categoryButton'
 import Product from '../../ManageMyRegsitry/product'
 import useProducts from '../../../blozomSearch/Hooks/useProducts'
-import { Button, Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { Product  as ProductProps} from '../../../app.interface'
 import RenderError from '../../../../utils/renderError'
 import Step1 from '../../Create-Registry/steps/step1'
@@ -133,12 +133,12 @@ return <View style={{flex:1,minHeight:700}}><View style={{padding:screenPadding,
 </View>
 <MyButton onPress={SaveChanges} style={{
     backgroundColor:saved || working ? Colors.lightGray:Colors.yellow
-}}><Text style={{color:Colors.white}}>{working ? <><Spinner color={Colors.white} size={18}/> Saving Changes</>:"Save Changes"}</Text></MyButton>
+}}><Text style={{color:Colors.white}}>{working ? <><Spinner color={Colors.white} size={"18px"}/> Saving Changes</>:"Save Changes"}</Text></MyButton>
 <BR height={10}/>
 <MyButton onPress={()=>{
   setShowModal(true)
   console.log("fired")
-}} style={{backgroundColor:Colors.red}}><Text style={{color:Colors.white}}>{deleting ? <><Spinner color={Colors.white} size={18}/> Deleting</>:"Delete Registry"}</Text></MyButton>
+}} style={{backgroundColor:Colors.red}}><Text style={{color:Colors.white}}>{deleting ? <><Spinner color={Colors.white} size={"18px"}/> Deleting</>:"Delete Registry"}</Text></MyButton>
     </View>
 
 
@@ -149,12 +149,12 @@ return <View style={{flex:1,minHeight:700}}><View style={{padding:screenPadding,
   <View style={styles.modalContent}>
     <Text style={styles.modalText}>Are you sure you want to delete this registry?</Text>
     <View style={styles.modalButtons}>
-      <Button onPress={() => setShowModal(false)} colorScheme="gray">
+      <MyButton  onPress={() => setShowModal(false)} >
         Cancel
-      </Button>
-      <Button onPress={deleteData} colorScheme="red" isLoading={isDeleting}>
+      </MyButton>
+      <MyButton onPress={deleteData} style={{backgroundColor:"red"}}>
         Delete
-      </Button>
+      </MyButton>
     </View>
   </View>
 </View>

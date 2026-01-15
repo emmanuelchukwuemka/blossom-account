@@ -1,6 +1,5 @@
-import { Divider, Text } from 'native-base';
 import React, { useState } from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Text } from 'react-native';
 import sizes from '../../StaticData/sizes';
 import { numberToRoman } from '../../../../logics/date';
 import globStyle, { iconButtonStyle } from '../../../../glob/style';
@@ -8,6 +7,7 @@ import { Colors } from '../../../../constants/Colors';
 import { setBottomSheet } from '../../../../redux/slices/blozomSearchSlice';
 import { useDispatch } from 'react-redux';
 import { BR } from '../../../../utils/height';
+import { Divider } from 'react-native-elements';
 
 
 const SizeGuide = () => {

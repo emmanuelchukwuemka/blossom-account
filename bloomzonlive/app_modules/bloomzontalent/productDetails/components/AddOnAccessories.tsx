@@ -7,7 +7,7 @@ import MyButton from '../../../../utils/button'
 import { Colors } from '../../../../constants/Colors'
 import { BR } from '../../../../utils/height'
 import DecodeUnicode from '../../../../utils/decodeUnicode'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner'
 
 interface props{
     heading:string,

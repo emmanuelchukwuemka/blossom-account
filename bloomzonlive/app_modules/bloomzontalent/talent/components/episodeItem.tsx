@@ -10,7 +10,7 @@ import { truncateString } from '../../../../logics/date'
 import { downloadFile } from '../logics/downloadFiles'
 import { E } from '@faker-js/faker/dist/airline-BnpeTvY9'
 import { fireAfterStop } from '../../../../logics/lib'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { setBottomSheet, setBottomSheetComponent } from '../../../../redux/slices/blozomSearchSlice'
 
 interface props{

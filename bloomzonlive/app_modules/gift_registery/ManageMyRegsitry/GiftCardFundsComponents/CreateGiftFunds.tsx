@@ -8,7 +8,7 @@ import { Colors } from '../../../../constants/Colors';
 import { BR } from '../../../../utils/height';
 import { formatToDollars } from '../../../../logics/format';
 import MyButton from '../../../../utils/button';
-import { Spinner, useToast } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { uploadImage } from '../../../../logics/uploadImage';
 import { api } from '../../../../configs/api';
 import useUser from '../../../blozomSearch/Hooks/useUser';
@@ -50,7 +50,6 @@ const CreateGiftFunds: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const toast=useToast()
   // Function to handle image selection
   const selectImage = async () => {
 
@@ -103,8 +102,7 @@ if(editGiftFund){//updated now shopping list should remove the existing from use
 console.log("update existed");
 }
 
- router.back();
-toast.show({title:response?.data?.message||"Gift Card Created successfully"})
+Alert.alert("Success",response?.data?.message||"Gift Card Created successfully");
     }
     catch(err:any){
       console.log("Error",err.response.data,err.message);
@@ -124,7 +122,7 @@ setUpdating(true);
       const res=await api.post("/registry/buyforme/",{
           registryId:currentRegistryData?.id, ownerId:user?.user?.id, list:JSON.stringify(data_)
       });
-      toast.show({title:"Operation successfully"})
+      Alert.alert("Success","Product deleted successfully")
 //  navigation.goBack();
  router.back();
       dispatch(setEditableGiftFund(null));
@@ -196,11 +194,11 @@ setUpdating(false)
       <BR height={20} />
 
       <MyButton onPress={handleSubmit} style={{ backgroundColor: Colors.yellow, padding: 10, borderRadius: 5, alignItems: 'center' }}>
-        <Text style={{ color: Colors.white, fontSize: 16, fontWeight: '600' }}>{loading ? <>Creating... <Spinner style={{transform:[{translateY:5}]}} color={Colors.white} size={18}/></>:editGiftFund ? "Update":"Create"}</Text>
+        <Text style={{ color: Colors.white, fontSize: 16, fontWeight: '600' }}>{loading ? <>Creating... <Spinner  color={Colors.white} size={"18px"}/></>:editGiftFund ? "Update":"Create"}</Text>
       </MyButton>
       <BR height={20}/>
       {editGiftFund && <MyButton onPress={updateCreateFunds} style={{ borderColor:Colors.red,borderWidth:2,backgroundColor:Colors.white, padding: 10, borderRadius: 5, alignItems: 'center' }}>
-        {updating ? <Text style={{}}>Removing...<Spinner size={20}/></Text>:<Text style={{ fontSize: 16, fontWeight: '800',color:Colors.red }}> <Feather size={20} name="trash"/> {"Remove from list"}</Text>}
+        {updating ? <Text style={{}}>Removing...<Spinner size={"20px"}/></Text>:<Text style={{ fontSize: 16, fontWeight: '800',color:Colors.red }}> <Feather size={20} name="trash"/> {"Remove from list"}</Text>}
 
       </MyButton>}
       <BR height={50}/>

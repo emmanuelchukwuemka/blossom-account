@@ -1,13 +1,13 @@
 import { Colors } from '../../../../constants/Colors';
-import { Image, Text } from 'native-base';
 import React, { memo, useMemo } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { Category } from '../../Hooks/useCategories';
 import { Pressable } from 'react-native-gesture-handler';
 import { blozomSearchState, setSelectedCategory } from '../../../../redux/slices/blozomSearchSlice';
 import {useSelector,useDispatch} from 'react-redux'
 import { truncateString } from '../../../../logics/date';
 import { width } from '../../../../glob/style';
+import { Image } from 'react-native';
 
 interface props{
   imageSource:any,

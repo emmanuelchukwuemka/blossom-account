@@ -2,8 +2,7 @@ import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from '
 import Nav from '../CountryProductsView/nav';
 import { Colors } from '../../../constants/Colors';
 import HomeNav from '../components/homeNav';
-import {  Divider, Heading, IconButton, Skeleton, Text, VStack } from 'native-base';
-import {ScrollView, Button, StyleSheet, TouchableHighlight, TouchableWithoutFeedback, View } from 'react-native';
+import {ScrollView, Button, StyleSheet, TouchableHighlight, TouchableWithoutFeedback, View, Text, Pressable } from 'react-native';
 import { CategoryItem } from '../components/categories-component/category-item';
 import globStyle, { width } from '../../../glob/style';
 import useCountries, { Country } from '../Hooks/useCountries';
@@ -25,6 +24,10 @@ import useCountriesBanners from '../Hooks/useCountriesBanners';
 import { random } from '../../../logics/date';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect, useNavigation } from 'expo-router';
+import { Divider } from 'react-native-elements';
+import Heading from 'util/custom/heading';
+import Skeleton from 'bloomzonlive/utils/skeleton';
+import VStack from 'util/custom/vstack';
 const CountryProductsViewScreen = () => {
 const {selectedCountry,selectedCategory}=useSelector((root:{blozomSearch:blozomSearchState})=>root.blozomSearch)
     const navigation=useNavigation()
@@ -36,7 +39,7 @@ const {selectedCountry,selectedCategory}=useSelector((root:{blozomSearch:blozomS
 backgroundColor:Colors.color
             },
             headerLeft: () => {
-              return  <IconButton style={{borderRadius:30}} onPress={() => navigation.canGoBack() ? navigation.goBack():null}><Feather size={20} name='arrow-left'/></IconButton>
+              return  <Pressable style={{borderRadius:30}} onPress={() => navigation.canGoBack() ? navigation.goBack():null}><Feather size={20} name='arrow-left'/></Pressable>
              },
             // title:selectedCountry ? `Products in ${selectedCountry.name}`: 'Blozom Products',//should be country name
             headerTitle:()=><SearchInputDefault maxWidth={width-80}/>,
@@ -163,20 +166,13 @@ if(selectedCountry){
     <ScrollView keyboardShouldPersistTaps='handled' horizontal contentContainerStyle={[styles.scrollViewContainer,{height:140}]}>
       <View style={[globStyle.flex, globStyle.flexStart, globStyle.flexGap5]}>
         {catgoriesMethods.loading? [1,2,3,4,5,6].map((index:number)=> <VStack key={index} style={{maxWidth:80,width:80,marginLeft:5}} width={80} space={2} alignItems="center">
-          <Skeleton.Text
-            lines={1}
+          <Skeleton
             width="90%"
-            alignSelf="center"
-            startColor={Colors.grayBg}
-            endColor={Colors.lightGray}
           />
             <Skeleton
             style={{width:80,maxWidth:80,height:100}}
             width={80}
             // height={37}
-            borderRadius={8}
-            startColor={Colors.grayBg}
-            endColor={Colors.lightGray}
           />
         </VStack>):<>
         <CategoryItemUp

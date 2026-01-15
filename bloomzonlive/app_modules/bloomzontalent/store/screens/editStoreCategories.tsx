@@ -6,7 +6,7 @@ import { Colors } from "../../../../constants/Colors";
 import { BR } from "../../../../utils/height";
 import { Feather } from "@expo/vector-icons";
 import useStoreCategories from "../../hooks/useStoreCategories";
-import { Spinner } from "native-base";
+import Spinner from 'util/custom/Spinner';
 import { api } from "../../../../configs/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ProductListCategoriesName } from "../categoryList.interface";

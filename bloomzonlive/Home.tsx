@@ -15,7 +15,6 @@ import LiveStream from './app_modules/bloomzon-live/components/LiveStream';
 import BloomzonliveHome from './app_modules/bloomzon-live/screens/bloomzonliveHome';
 import FaqAskQuestions from './app_modules/bloomzon-live/components/home/FaqAskQuestions';
 import { SECONDARY_COLOR } from './app_modules/bloomzon-trueview/constant/colors';
-import { NativeBaseProvider } from 'native-base';
 import IncomingCall from './app_modules/voice-call/screens/IncommingCall';
 import CallScreen from './app_modules/voice-call/screens/CallScreen';
 import CallLogsScreen from './app_modules/voice-call/screens/CallLogs';

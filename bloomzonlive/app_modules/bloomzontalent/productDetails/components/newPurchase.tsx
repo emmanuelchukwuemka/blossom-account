@@ -14,8 +14,8 @@ import { formatToDollars } from "../../../../logics/format";
 import moment from "moment";
 import { BackgroundImage } from "react-native-elements/dist/config";
 import { blozomTalentState, setCurrentListSelectorList, setSelectionHeading } from "../../../../redux/slices/bloomzonTalentSlice";
-import { Spinner } from "native-base";
 import { router } from "expo-router";
+import Spinner from "util/custom/Spinner";
 interface props {
   selected?: boolean;
   onSelectClick: () => void;

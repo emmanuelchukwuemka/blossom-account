@@ -1,4 +1,3 @@
-import { IconButton, Select } from "native-base";
 import React from "react";
 import { Button, StyleSheet, Text, TouchableHighlight, TouchableOpacity, View } from "react-native";
 import { useDispatch } from "react-redux";
@@ -25,8 +24,7 @@ const StateSelector = () => {
 
 <View>
     <Text>State</Text>
-    <Select>
-    </Select>
+ 
 </View>
 <BR height={10}/>
 <Button onPress={()=>{

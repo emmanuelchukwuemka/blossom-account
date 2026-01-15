@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { blozomRegistryState, setMyShoppingList, setMyShoppingSelection } from '../../../redux/slices/giftRegistrySlice'
 import AddReduceNumInProducts from '../../../utils/AddReduceNumInProducts'
 import { AntDesign, Feather, FontAwesome } from '@expo/vector-icons'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 interface props{
     product:WinnersProduct | ProductProps
 }

@@ -2,7 +2,7 @@ import React from 'react'
 import { FlatList, Text, TouchableHighlight, View } from 'react-native'
 import useEndpointData from '../../../../blozomSearch/Hooks/useEndpointData'
 import globStyle, { height, screenPadding } from '../../../../../glob/style'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import RenderError from '../../../../../utils/renderError'
 import CardLoveNotes from './Card.LoveNotes'
 import { BR } from '../../../../../utils/height'

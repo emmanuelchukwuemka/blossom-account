@@ -7,7 +7,7 @@ import { getErrorMessage } from '../../logics/date';
 import globStyle, { height, screenPadding } from '../../glob/style';
 import { Colors } from '../../constants/Colors';
 import RenderError from '../../utils/renderError';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { BR } from '../../utils/height';
 import ProductItem from '../blozomSearch/components/product-components/productItem';
 import ProductItemSkeleton from '../blozomSearch/components/product-components/productItemSkeleton';

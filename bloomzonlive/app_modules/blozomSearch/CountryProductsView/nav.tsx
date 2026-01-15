@@ -1,6 +1,5 @@
-import { ScrollView, Text } from 'native-base';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, TouchableHighlight, TouchableOpacity, View } from 'react-native';
+import { Animated, ScrollView, TouchableHighlight, TouchableOpacity, View } from 'react-native';
 import Input from './SearchInput/input';
 import globStyle from '../../../glob/style';
 import { Category } from '../Hooks/useCategories';
@@ -9,6 +8,7 @@ import { Colors } from '../../../constants/Colors';
 import { blozomSearchState, setBottomSheet, setBottomSheetComponent, setSelectedCategory } from '../../../redux/slices/blozomSearchSlice';
 import { Pressable } from 'react-native-gesture-handler';
 import { Feather } from '@expo/vector-icons';
+import { Text } from 'react-native';
 interface props{
     showCategories:boolean,
     categories:Category[]

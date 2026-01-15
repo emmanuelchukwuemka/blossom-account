@@ -1,6 +1,5 @@
-import { Text, View } from 'native-base';
 import React, { useState } from 'react'
-import { Alert, StyleSheet, TouchableHighlight, TouchableOpacity } from 'react-native';
+import { Alert, StyleSheet, TouchableHighlight, TouchableOpacity, View } from 'react-native';
 import globStyle from '../../../glob/style';
 import { Colors } from '../../../constants/Colors';
 import { Image } from 'react-native';
@@ -11,6 +10,7 @@ import {useDispatch, useSelector} from 'react-redux'
 import { blozomSearchState, setBottomSheet, setBottomSheetComponent } from '../../../redux/slices/blozomSearchSlice';
 import { api } from '../../../configs/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Text } from 'react-native';
 interface props{
   countryClicked?:()=>void
 }

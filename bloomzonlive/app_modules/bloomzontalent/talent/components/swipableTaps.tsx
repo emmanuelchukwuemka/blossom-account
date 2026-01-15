@@ -1,12 +1,12 @@
 import { TouchableOpacity, Animated } from "react-native";
 import { memo, useMemo, useState } from "react";
-import { Box } from "native-base";
 import { Colors } from "../../../../constants/Colors";
 import { useSelector } from "react-redux";
 import { blozomTalentState } from "../../../../redux/slices/bloomzonTalentSlice";
 
 import EpisodesList from "./episodesList";
 import SeasonDetails from "./sessonDetails";
+import Box from "util/custom/box";
 
 const SwipableTaps = () => {
   const { CurrentSession, currentVideosList } = useSelector(

@@ -16,7 +16,7 @@ import DisplayTitleAndDate from '../ManageMyRegsitry/DisplayTitleAndDate'
 import ShareMoreDetails from '../ManageMyRegsitry/ShareMoreDetails'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { api } from '../../../configs/api'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { getErrorMessage, parse, parseJSONStringValues } from '../../../logics/date'
 import SwipableTaps from '../ManageMyRegsitry/swipableTaps'
 import SheetIos from '../../blozomSearch/CountryProductsView/SheetIos'

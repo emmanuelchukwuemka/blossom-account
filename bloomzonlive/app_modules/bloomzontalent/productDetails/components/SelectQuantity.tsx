@@ -3,7 +3,6 @@ import {ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View} from "r
 import { useDispatch, useSelector } from 'react-redux'
 import { setBottomSheet } from '../../../../redux/slices/blozomSearchSlice'
 import globStyle, { height, iconButtonStyle } from '../../../../glob/style'
-import { Divider, TextField } from 'native-base'
 import { Colors } from '../../../../constants/Colors'
 import { blozomTalentState, setCurrentListSelectorValue, setCurrentPurchaseQuantity, setProductQuantity } from '../../../../redux/slices/bloomzonTalentSlice'
 import { fireAfterStop } from '../../../../logics/lib'

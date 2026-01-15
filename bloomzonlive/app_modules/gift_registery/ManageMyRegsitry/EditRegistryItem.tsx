@@ -16,10 +16,10 @@ import InputWithTitle from '../Create-Registry/steps/inputWithTitle'
 import MyButton from '../../../utils/button'
 import { useDispatch, useSelector } from 'react-redux'
 import { blozomRegistryState, setMyShoppingList } from '../../../redux/slices/giftRegistrySlice'
-import { Spinner, useToast } from 'native-base'
 import useUser from '../../blozomSearch/Hooks/useUser'
 import { Feather } from '@expo/vector-icons'
 import { router, useFocusEffect } from 'expo-router'
+import Spinner from 'util/custom/Spinner'
 export interface myShoppingList{
     id:number | string,
     type:string |"giftCard" | "product",
@@ -86,7 +86,6 @@ const dispatch=useDispatch();
     
       const [updating,setUpdating]=useState<boolean>(false);
       
-      const toast=useToast();
       const {user}=useUser();
       const deleteProductRegistry=async ()=>{
         if(shoppingUserType!="me"){
@@ -103,7 +102,7 @@ const dispatch=useDispatch();
           const res=await api.post("/registry/buyforme/",{
               registryId:currentRegistryData?.id, ownerId:user?.id, list:JSON.stringify(data_)
           });
-          toast.show({title:"Operation successfully"})
+    
           Alert.alert("Success","Product deleted successfully")
      router.back()
         } catch (error:any) {
@@ -118,7 +117,7 @@ const dispatch=useDispatch();
       const [saving,setSaving]=useState<boolean>(false);
 const [saved,setSaved]=useState<boolean>(false);
     const SaveChanges=async ()=>{
-        if(saved)return toast.show({title:"No Changes to save!"})
+        if(saved)return Alert.alert("No changes to save");
 try{
     setSaving(true);
     if(shoppingUserType=="me"){
@@ -143,7 +142,7 @@ setSaved(true)
     else{
     await new Promise((e,j)=>{
         setTimeout(() => {
-            toast.show({title:"Gift sent successfully"})
+            Alert.alert("Gift sent successflly")
         }, 3000);
     })
     }

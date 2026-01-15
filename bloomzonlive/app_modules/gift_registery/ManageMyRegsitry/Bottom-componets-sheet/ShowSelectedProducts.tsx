@@ -26,7 +26,7 @@ import { BR } from '../../../../utils/height';
 import RenderError from '../../../../utils/renderError';
 import MyButton from '../../../../utils/button';
 import { setBottomSheet } from '../../../../redux/slices/blozomSearchSlice';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { myShoppingList } from '../EditRegistryItem';
 import { getErrorText } from 'bloomzonlive/app_modules/blozomSearch/Hooks/useEndpointData';
 

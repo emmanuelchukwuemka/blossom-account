@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { Product as ProductProps } from '../../app.interface';
 import { WinnersProduct } from '../../bloomzontalent/productDetails/interface';
 import { blozomRegistryState } from '../../../redux/slices/giftRegistrySlice';

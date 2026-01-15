@@ -1,9 +1,9 @@
 import { TouchableOpacity, Animated } from "react-native";
 import { memo, useMemo, useState } from "react";
-import { Box } from "native-base";
 import RegistryList from "./RegistryList";
 import FriendsRegistryList from "./FriendsRegistryList";
 import { Colors } from "../../../constants/Colors";
+import Box from "util/custom/box";
 
 const SwipableHomeHeadingTaps = () => {
   const [index, setIndex] = useState(0);

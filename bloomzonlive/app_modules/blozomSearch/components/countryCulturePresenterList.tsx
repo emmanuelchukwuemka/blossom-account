@@ -6,7 +6,7 @@ import useCountriesBanners from '../Hooks/useCountriesBanners';
 import { random } from '../../../logics/date';
 import { blozomSearchState } from '../../../redux/slices/blozomSearchSlice';
 import CountryCulturePresenter from './countryCulturePresenter';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import globStyle from '../../../glob/style';
 import { useFocusEffect } from 'expo-router';
 import CustomPager from './CustomPager';

@@ -1,6 +1,5 @@
 import React, { memo, useCallback, useEffect } from 'react';
 import { Modal, Text, View, StyleSheet, TouchableWithoutFeedback } from 'react-native';
-import { Actionsheet} from 'native-base';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { blozomSearchState, setBottomSheet } from '../../../redux/slices/blozomSearchSlice';
 import CountrySelector from './CountrySelector';
@@ -36,6 +35,7 @@ import BarcodeSearchResult from '../../SearchBar-Audio-Image/BarcodeSearchResult
 import AddToRegistry from '../../gift_registery/components/AddToRegistry';
 import CollectCardDetails from '../../payments/screens/collectCardDetails';
 import RegistryProductsFilter from '../components/ProductsFilter';
+import BottomSheet from 'util/custom/BottomSheet';
 export type sheetComponentNamesProps='state-selector'|'category-selector'| 'country-selector' | 'LearnMoreAboutGlobalSupplyNetwork' | 'others' | string | 'sourcing-preference' | 'sourcing-preference-industry' | 'deliver-to' | 'country-selector-deliver-to' | 'ViewControls' | "add-review" | "video-reviews" |"episode-item-options" | 'select-quantify' | 'size-guide' | 'date-picker' |'registry-categories-selector'|'get-user-full-address'|'create-thankyou-message' | 'create-customized-registry' | 'show-selected-products' | "image-search-result" | 'barcode-search-result' | "add-to-registry" | 'collect-dard-details' |'registry-products-filter';
 export const sheetComponentNames:sheetComponentNamesProps= 'country-selector';
 
@@ -151,14 +151,16 @@ return <ChangeVisibility/>
 
   return (
     <GestureHandlerRootView style={{position:"absolute",bottom:0,left:0,width:"100%"}}>
-    <Actionsheet  isOpen={bottomSheet} key={bottomSheet ? 'open' : 'closed'}   onClose={()=>{
-      dispatch(setBottomSheet(false))
-    }}>
-      <Actionsheet.Content >
-        
-<Content/>
-      </Actionsheet.Content>
-    </Actionsheet>
+   <GestureHandlerRootView
+      style={{ position: "absolute", bottom: 0, left: 0, width: "100%" }}
+    >
+      <BottomSheet
+        visible={bottomSheet}
+        onClose={() => dispatch(setBottomSheet(false))}
+      >
+        <Content />
+      </BottomSheet>
+    </GestureHandlerRootView>
     </GestureHandlerRootView>
   );
 };

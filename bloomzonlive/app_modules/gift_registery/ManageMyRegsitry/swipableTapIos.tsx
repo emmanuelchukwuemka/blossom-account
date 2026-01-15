@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { View, Text, TouchableOpacity, ScrollView } from "react-native";
-import { Box } from "native-base";
 import { Colors } from "../../../constants/Colors";
 import Home from "./swipableScreens/home";
 import AddGift from "./swipableScreens/addGifts";
@@ -10,6 +9,7 @@ import AddedGifts from "./swipableScreens/addedGifts";
 import { useSelector } from "react-redux";
 import { blozomRegistryState } from "../../../redux/slices/giftRegistrySlice";
 import Settings from "./swipableScreens/Settings";
+import Box from "util/custom/box";
 
 const SwipableTabsIos = () => {
   const [activeTab, setActiveTab] = useState("home");

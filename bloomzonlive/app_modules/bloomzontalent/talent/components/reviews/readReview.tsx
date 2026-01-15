@@ -5,7 +5,7 @@ import { random } from '../../../../../logics/date';
 import globStyle, { iconButtonStyle, width } from '../../../../../glob/style';
 import { setBottomSheet } from '../../../../../redux/slices/blozomSearchSlice';
 import { useDispatch } from 'react-redux';
-import { Divider } from 'native-base';
+import { Divider } from 'react-native-elements';
 
 interface props{
     review:any

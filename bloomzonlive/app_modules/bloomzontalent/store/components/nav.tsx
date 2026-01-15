@@ -1,7 +1,7 @@
 import React from 'react'
 import { Alert, StyleSheet, Text, TouchableHighlight, TouchableOpacity, View } from 'react-native'
 import globStyle, { screenPadding } from '../../../../glob/style'
-import { IconButton } from 'native-base'
+
 import { Feather, FontAwesome } from '@expo/vector-icons'
 import useUser from '../../../blozomSearch/Hooks/useUser'
 import { useSelector } from 'react-redux'
@@ -15,9 +15,9 @@ const StoreNav:React.FC= () => {
   const props=useSelector((root:{bloomzonSearch:blozomSearchState})=>root.bloomzonSearch)
   return (
    <View style={[globStyle.alignCenter,globStyle.flexGap5,globStyle.flexItem,{backgroundColor:Colors.color}]}>
-    <IconButton style={{borderRadius:30,marginLeft:5}}>
+    <View style={{borderRadius:30,marginLeft:5}}>
     <FontAwesome size={20} name='map-marker'/>
-    </IconButton>
+    </View>
     {!user?.name ? <TouchableHighlight style={{}} onPress={()=>{
 Login()
     }}>

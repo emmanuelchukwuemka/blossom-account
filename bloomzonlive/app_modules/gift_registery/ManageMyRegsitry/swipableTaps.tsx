@@ -1,6 +1,5 @@
-import { ScrollView, Text, TouchableOpacity } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { memo, useEffect, useMemo, useState } from "react";
-import { View } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
 import { height, width } from "../../../glob/style";
 import Home from "./swipableScreens/home";
@@ -63,15 +62,17 @@ const SwipableTaps = () => {
   };
 
   return (
-    <View flex={1}>
+    <View style={{flex:1}}>
       {/* ======= TAB BAR ======= */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{height:60,maxHeight:60}}>
         <View
-          flexDirection="row"
+      
           style={{
             gap: 4,
             borderBottomColor: Colors.lightGray,
             borderBottomWidth: 2,
+            flexDirection:"row",
+            display:"flex",
             height: 50,
           }}
         >

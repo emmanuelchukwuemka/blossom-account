@@ -2,7 +2,6 @@ import React, {useCallback, useEffect, useState} from 'react'
 import {  ScrollView, StyleSheet, Text, TouchableOpacity, View, Linking,Alert } from 'react-native'
 import globStyle, { height, screenPadding, width } from '../../../../glob/style'
 import { Colors } from '../../../../constants/Colors'
-import { Button, Menu, Spinner } from 'native-base'
 import { Feather, FontAwesome, FontAwesome5,EvilIcons } from '@expo/vector-icons'
 import { talentCatchStyles } from '../style'
 import { BR } from '../../../../utils/height'
@@ -25,6 +24,8 @@ import useSession from '../../hooks/useSessions'
 import { useFocusEffect } from 'expo-router'
 import { StatusBar } from 'react-native'
 import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors'
+import { CustomMenu } from 'util/custom/custom-menu'
+import Spinner from 'util/custom/Spinner'
 
 const SeasonVideos = () => {
     
@@ -160,18 +161,45 @@ Alert.alert("Fail to open url",err.message)
     </>}
 <BR height={5}/>
 <View>
-    <Menu trigger={(triggerProps:any)=>{
-
-        return <TouchableOpacity {...triggerProps} style={[talentCatchStyles.badge,{backgroundColor:"rgb(229, 238, 241)"}]}><Text>Session - {truncateString(CurrentSession?.heading||"",16)}<FontAwesome size={18} name='angle-down'/></Text></TouchableOpacity>
-    }}>
-        {sessionsListMethods.loading ? <Menu.Item><Text>Loading...<Spinner size={16}/></Text></Menu.Item>: sessionsListMethods.data.map((e,i:number)=>{
-           return <Menu.Item onPress={()=>{
-            dispatch(setCurrentSession(e))
-            dispatch(setCurrentVideo(e.videos[0]));
-            dispatch(setCurrentVideosList("videos"));
-           }} key={i}><Text>Season - {e.heading}</Text></Menu.Item>
-        })}
-    </Menu>
+ <CustomMenu
+  trigger={({ onPress }) => {
+    return (
+      <TouchableOpacity
+        onPress={onPress}
+        style={[
+          talentCatchStyles.badge,
+          { backgroundColor: "rgb(229, 238, 241)" },
+        ]}
+      >
+        <Text>
+          Session - {truncateString(CurrentSession?.heading || "", 16)}{" "}
+          <FontAwesome size={18} name="angle-down" />
+        </Text>
+      </TouchableOpacity>
+    );
+  }}
+>
+  {sessionsListMethods.loading ? (
+    <CustomMenu.Item>
+      <Text>
+        Loading... <Spinner size={16} />
+      </Text>
+    </CustomMenu.Item>
+  ) : (
+    sessionsListMethods.data.map((e, i: number) => (
+      <CustomMenu.Item
+        key={i}
+        onPress={() => {
+          dispatch(setCurrentSession(e));
+          dispatch(setCurrentVideo(e.videos[0]));
+          dispatch(setCurrentVideosList("videos"));
+        }}
+      >
+        <Text>Season - {e.heading}</Text>
+      </CustomMenu.Item>
+    ))
+  )}
+</CustomMenu>
 </View>
 <BR height={10}/>
 <View>

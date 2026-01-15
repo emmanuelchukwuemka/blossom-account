@@ -6,7 +6,7 @@ import { BR } from '../../../utils/height';
 import { formatToDollars } from '../../../logics/format';
 import { useDispatch, useSelector } from 'react-redux';
 import { bloomzonTalentState, setSelectedShippingCompany} from '../../../redux/slices/bloomzonTalentSlice'; // Assume this action is in your slice
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { Colors } from '../../../constants/Colors';
 import { setBottomSheet } from '../../../redux/slices/blozomSearchSlice';
 

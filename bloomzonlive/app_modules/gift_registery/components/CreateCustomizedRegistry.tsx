@@ -9,7 +9,7 @@ import MyButton from '../../../utils/button'
 import { api } from '../../../configs/api'
 import { Colors } from '../../../constants/Colors'
 import { uploadImage } from '../../../logics/uploadImage'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { getErrorMessage } from '../../../logics/date'
 import { Feather } from '@expo/vector-icons'
 import { useDispatch } from 'react-redux'

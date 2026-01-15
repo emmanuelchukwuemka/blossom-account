@@ -14,7 +14,7 @@ import UserNameAndAddressTop from '../../ManageMyRegsitry/userNameAndAddressTop'
 import CategoryButton from '../../../bloomzontalent/store/filters/categoryButton'
 import Product from '../../ManageMyRegsitry/product'
 import useProducts from '../../../blozomSearch/Hooks/useProducts'
-import { Spinner, useToast } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { Product  as ProductProps} from '../../../app.interface'
 import { WinnersProduct } from '../../../bloomzontalent/productDetails/interface'
 import { api } from '../../../../configs/api'
@@ -266,7 +266,6 @@ const arrangeData=useMemo(()=>{
 
     },[myShoppingList,products,giftCards,activeTap]);
 
-const toast=useToast();
     const SaveChanges=async ()=>{
 try{
     setSaving(true);
@@ -275,7 +274,7 @@ const res=await api.post("/registry/buyforme/",{
     registryId:currentRegistryData?.id, ownerId:user?.id, list:JSON.stringify(myShoppingList)
 })
 console.log(res.data);
-toast.show({title:res.data?.message||"Operation successful"});
+
 Alert.alert("Success",res.data?.message||"Operation successful");
 
     }
@@ -358,7 +357,7 @@ retryButton={()=>getProducts(myShoppingList)} title="Something went wrong" text=
 {!error&&!loading && products.length==0 && giftCards.length===0 && <View style={{padding:10}}><RenderError title="No data found" text={"Product you added will appear here"}/></View>}
 
 
-        {(loading || stillWantedLoading) && <View style={[globStyle.flexItem,globStyle.justifyCenter,{padding:30}]}><Spinner size={35}/></View>}
+        {(loading || stillWantedLoading) && <View style={[globStyle.flexItem,globStyle.justifyCenter,{padding:30}]}><Spinner size={"35px"}/></View>}
         <FlatList
       data={productsData as ProductProps[]}
       numColumns={2} // Display 2 items per row
@@ -372,9 +371,9 @@ retryButton={()=>getProducts(myShoppingList)} title="Something went wrong" text=
     <BR height={20}/>
     <View style={{padding:screenPadding}}>
         {shoppingUserType=="me"? <MyButton onPress={SaveChanges} style={{width:"100%",backgroundColor:saved ? Colors.gray:Colors?.yellow}}>
-            <Text style={{color:Colors.white,fontWeight:"bold"}}>{saving ?<>Saving <Spinner  color={Colors.white} size={15}/></>:saved ? "Changes Saved":"Save List"}</Text>
+            <Text style={{color:Colors.white,fontWeight:"bold"}}>{saving ?<>Saving <Spinner  color={Colors.white} size={"15px"}/></>:saved ? "Changes Saved":"Save List"}</Text>
         </MyButton>:<MyButton onPress={SaveChanges} style={{width:"100%",backgroundColor:saved||saving ? Colors.gray:Colors?.yellow}}>
-            <Text style={{color:Colors.white,fontWeight:"bold"}}>{saving ?<>Processing <Spinner  color={Colors.white} size={15}/></>:saved ? "Order sent":"Submit Order"}</Text>
+            <Text style={{color:Colors.white,fontWeight:"bold"}}>{saving ?<>Processing <Spinner  color={Colors.white} size={"15px"}/></>:saved ? "Order sent":"Submit Order"}</Text>
         </MyButton>}
     </View>
       <BR height={100}/>

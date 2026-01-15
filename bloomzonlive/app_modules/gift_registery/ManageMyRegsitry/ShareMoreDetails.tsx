@@ -1,14 +1,14 @@
 import { Feather } from '@expo/vector-icons'
 import React, { useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Switch, Text, TouchableOpacity, View } from 'react-native'
 import { Colors } from '../../../constants/Colors';
 import { registry } from '../registery.interface';
 import globStyle from '../../../glob/style';
-import { Divider, Switch } from 'native-base';
 import { BR } from '../../../utils/height';
 import { useDispatch, useSelector } from 'react-redux';
 import { blozomRegistryState, setCurrentRegistryCategory, setCurrentRegistryData } from '../../../redux/slices/giftRegistrySlice';
 import { router } from 'expo-router';
+import { Divider } from 'react-native-elements';
 interface props{
     registry?:registry//optional for test
 }
@@ -56,9 +56,8 @@ if(currentRegistryData?.showWhatPeopleHavePurchasedForMe){
 <Text>Show what's been purchased</Text>
 <Switch value={currentRegistryData?.showWhatPeopleHavePurchasedForMe} onValueChange={(e)=>{
     dispatch(setCurrentRegistryData({...(currentRegistryData as registry),showWhatPeopleHavePurchasedForMe:e}));
-}} color={Colors.yellow} size="lg" 
-onTrackColor={Colors.color2} 
-onThumbColor={Colors.yellow} 
+}} 
+
 // offThumbColor={Colors.yellow} 
 />
 </View>

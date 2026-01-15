@@ -1,21 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { FlatList, KeyboardAvoidingView, Text, View } from 'react-native'
-import { Product as ProductProps } from '../app.interface';
-import { WinnersProduct } from '../bloomzontalent/productDetails/interface';
-import { api } from '../../configs/api';
-import { getErrorMessage } from '../../logics/date';
-import globStyle, { height, screenPadding } from '../../glob/style';
-import { Colors } from '../../constants/Colors';
-import RenderError from '../../utils/renderError';
-import { Spinner } from 'native-base';
-import { BR } from '../../utils/height';
-import ProductItem from '../blozomSearch/components/product-components/productItem';
-import ProductItemSkeleton from '../blozomSearch/components/product-components/productItemSkeleton';
-import { blozomRegistryState } from '../../redux/slices/giftRegistrySlice';
+import { Product as ProductProps } from './app.interface';
+import { WinnersProduct } from './bloomzontalent/productDetails/interface';
+import { api } from '../configs/api';
+import { getErrorMessage } from '../logics/date';
+import globStyle, { height, screenPadding } from '../glob/style';
+import RenderError from '../utils/renderError';
+import { BR } from '../utils/height';
+import ProductItemSkeleton from './blozomSearch/components/product-components/productItemSkeleton';
+import { blozomRegistryState } from '../redux/slices/giftRegistrySlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { setBottomSheet } from '../../redux/slices/blozomSearchSlice';
-import Product2 from '../gift_registery/ManageMyRegsitry/product2';
-import BottomNavHeading from '../../utils/bottomNavHeading';
+import { setBottomSheet } from '../redux/slices/blozomSearchSlice';
+import Product2 from './gift_registery/ManageMyRegsitry/product2';
+import BottomNavHeading from '../utils/bottomNavHeading';
+import Spinner from 'util/custom/Spinner';
+import { Colors } from 'bloomzonlive/constants/Colors';
 
 const BarcodeSearchResult:React.FC = () => {
   const {currentBarCode} = useSelector((state: {blozomRegistry:blozomRegistryState}) => state.blozomRegistry);

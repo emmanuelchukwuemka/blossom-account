@@ -1,4 +1,4 @@
-import { Divider } from 'native-base'
+import { Divider } from 'react-native-elements'
 import React from 'react'
 import { Image, ImageBackground, StyleSheet, View } from 'react-native'
 import { Text } from 'react-native-elements'

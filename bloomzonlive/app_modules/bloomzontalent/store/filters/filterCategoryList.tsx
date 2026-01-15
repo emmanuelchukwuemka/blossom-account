@@ -2,9 +2,9 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { Colors } from "../../../../constants/Colors";
 import { Feather } from "@expo/vector-icons";
-import { Menu } from "native-base";
 import { useSelector } from "react-redux";
 import { blozomTalentState } from "../../../../redux/slices/bloomzonTalentSlice";
+import { Menu } from "util/custom/custom-menu";
 export interface FilterCategoryListProps {
   name: string;
   dropdownList:
@@ -24,7 +24,6 @@ const FilterCategoryList: React.FC<FilterCategoryListProps> = ({
   // console.log({dropdownList,len:dropdownList?.length})
   return (
     <Menu
-    style={{minWidth:200}}
     
       trigger={(props:any) => {
         return (

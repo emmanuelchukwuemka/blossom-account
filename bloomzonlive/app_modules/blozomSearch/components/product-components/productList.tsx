@@ -2,7 +2,6 @@ import React, { memo } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import ProductItem from './productItem';
 import { Product } from '../../staticData/products.interface';
-import { Spinner, Text, View } from 'native-base';
 import globStyle from '../../../../glob/style';
 import ProductItemSkeleton from './productItemSkeleton';
 import { useSelector } from 'react-redux';
@@ -10,6 +9,9 @@ import { blozomSearchState } from '../../../../redux/slices/blozomSearchSlice';
 import NotFound from './notFound';
 import List from 'Home/Explore/List';
 import { SwapSearchProductsToRetailType } from '../../funcs/SwapSearchProductsToRetailType';
+import { View } from 'react-native';
+import Spinner from 'util/custom/Spinner';
+import { Text } from 'react-native';
 interface Props {
   products: Product[];
   error?: string | null;

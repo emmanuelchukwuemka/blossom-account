@@ -17,7 +17,7 @@ import { api } from '../../../../configs/api'
 import useUser from '../../../blozomSearch/Hooks/useUser'
 import { useSelector } from 'react-redux'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 interface props{
   product:WinnersProduct
 }
@@ -131,7 +131,7 @@ console.log(err);
   //   Haptics.NotificationFeedbackType.Success
   // )
 }}>
-  {loveLoading?<><Spinner size={13}/></>:<>  {loved ?  <AntDesign name='heart' color={Colors.red} size={28}/>:<AntDesign name="hearto" size={28} />}</>}
+  {loveLoading?<><Spinner size={"13px"}/></>:<>  {loved ?  <AntDesign name='heart' color={Colors.red} size={28}/>:<AntDesign name="heart" size={28} />}</>}
     </TouchableOpacity>
 </View>
 </View>

@@ -1,12 +1,12 @@
 import { Animated, TouchableOpacity } from "react-native";
 import { memo, useMemo, useState } from "react";
-import { Box } from "native-base";
 import { useSelector } from "react-redux";
 import { blozomTalentState } from "../../../../../redux/slices/bloomzonTalentSlice";
 import { Colors } from "../../../../../constants/Colors";
 
 import LoveNotesReceived from "./LoveNotesReceived";
 import LoveNotesGiven from "./LoveNotesGiven";
+import Box from "util/custom/box";
 
 const LoveNotesTaps = () => {
   const { CurrentSession, currentVideosList } = useSelector(

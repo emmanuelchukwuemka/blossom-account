@@ -2,15 +2,15 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Animated, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import globStyle from '../glob/style';
 import { useSpeechDetection } from './hooks/useSpeechDetection';
-import { Colors } from '../../constants/Colors';
 import { useDispatch, useSelector } from 'react-redux';
 import { blozomRegistryState, setBrandSearchKeyword, setShowVoiceSearch } from '../redux/slices/giftRegistrySlice';
 import { TouchableHighlight } from 'react-native-gesture-handler';
 import { fireAfterStop } from '../logics/lib';
-import { Spinner } from 'native-base';
 import { setSearchKeywords } from '../redux/slices/blozomSearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
+import Spinner from 'util/custom/Spinner';
+import { Colors } from 'bloomzonlive/constants/Colors';
 
 const VoiceSearch: React.FC = () => {
   const { isSpeaking, loudness, startRecording, stopRecording, recording } = useSpeechDetection();

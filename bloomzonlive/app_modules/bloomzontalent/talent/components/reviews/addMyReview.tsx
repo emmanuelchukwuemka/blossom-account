@@ -9,7 +9,7 @@ import MyButton from '../../../../../utils/button';
 import { Colors } from '../../../../../constants/Colors';
 import { blozomTalentState } from '../../../../../redux/slices/bloomzonTalentSlice';
 import { api } from '../../../../../configs/api';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { AntDesign } from '@expo/vector-icons';
 import useUser from '../../../../blozomSearch/Hooks/useUser';
 

@@ -6,7 +6,7 @@ import { Colors } from '../../constants/Colors';
 import { useDispatch, useSelector } from 'react-redux';
 import { blozomRegistryState, setBrandSearchKeyword, setShowVoiceSearch } from '../../redux/slices/giftRegistrySlice';
 import { fireAfterStop } from '../../logics/lib';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { serverAddress } from '../../configs/api';
 import { setSearchKeywords } from '../../redux/slices/blozomSearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';

@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { blozomRegistryState, setSwipableTapHeight } from '../../../../redux/slices/giftRegistrySlice'
 import { BR } from '../../../../utils/height'
 import useProducts from '../../../blozomSearch/Hooks/useProducts'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import {    Product  as ProductProps} from '../../../app.interface'
 import RenderError from '../../../../utils/renderError'
 import RegistryTags from '../../components/RegistryTags'

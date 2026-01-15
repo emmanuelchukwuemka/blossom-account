@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Button,
   Image,
+  KeyboardAvoidingView,
   Platform,
   StyleSheet,
   Text,
@@ -10,7 +11,6 @@ import {
   View,
 } from "react-native";
 // import RNPickerSelect from 'react-native-picker-select';
-import { PlayIcon, Select } from "native-base";
 
 import globStyle, {
   height,
@@ -30,7 +30,7 @@ import { Feather } from "@expo/vector-icons";
 import useCountries, { Country } from "../../Hooks/useCountries";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { fireAfterStop } from "../../../../logics/lib";
-import { KeyboardAvoidingView, Spinner } from "native-base";
+import Spinner from "util/custom/Spinner";
 
 const DeliverTo = () => {
   const deliverTo = useSelector(

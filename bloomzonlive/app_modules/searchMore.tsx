@@ -3,19 +3,19 @@ import { FlatList, Image, KeyboardAvoidingView, Text, TextInput, View } from 're
 import { useDispatch, useSelector } from 'react-redux'
 import { Product as ProductProps } from './app.interface';
 
-import { Spinner } from 'native-base'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { blozomRegistryState } from '../redux/slices/giftRegistrySlice'
 import { WinnersProduct } from './bloomzontalent/productDetails/interface';
 import { api } from '../configs/api';
 import { getErrorMessage } from '../logics/date';
 import RenderError from '../utils/renderError';
-import { Colors } from '../../constants/Colors';
 import globStyle, { height, screenPadding } from '../glob/style';
 import { setSearchKeywords } from '../redux/slices/blozomSearchSlice';
 import { BR } from '../utils/height';
 import Product2 from './gift_registery/ManageMyRegsitry/product2';
 import { useFocusEffect } from 'expo-router';
+import { Colors } from 'bloomzonlive/constants/Colors';
+import Spinner from 'util/custom/Spinner';
 
 const SearchMore= () => {
    
@@ -101,7 +101,7 @@ filter(brandSearchKeyword,products)
 
 
 {loading &&<View style={[globStyle.flexItem, globStyle.justifyCenter, { padding: 10 }]}>
-        <Spinner size={35} />
+        <Spinner size={"35px"} />
       </View>}
       <FlatList
       keyboardShouldPersistTaps="always"

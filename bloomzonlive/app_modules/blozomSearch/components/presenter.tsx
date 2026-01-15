@@ -1,10 +1,12 @@
 import React, { memo, useMemo } from 'react';
-import { ImageBackground, StyleSheet } from 'react-native';
+import { ImageBackground, StyleSheet ,
+  Button, Text, View
+} from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
-import { Button, IconButton, Text, View } from 'native-base';
 import { Colors } from '../../../constants/Colors';
 import { useDispatch } from 'react-redux';
 import { setBottomSheet, setBottomSheetComponent } from '../../../redux/slices/blozomSearchSlice';
+import { TouchableOpacity } from 'react-native';
 function Presenter() {
   const dispatch=useDispatch()
   
@@ -33,20 +35,23 @@ function Presenter() {
 
           {/* Button Section */}
           <View style={styles.buttonContainer}>
-            <IconButton
-              icon={<Feather name="play" size={20} color="white" />}
+            <View
+        
               style={styles.iconButton}
-            />
-            <Button  onPress={()=>{
+            >
+
+<Feather name="play" size={20} color="white" />
+              </View>
+            <TouchableOpacity  onPress={()=>{
               console.log("pressed")
               const t = performance.now();
              dispatch(setBottomSheetComponent('LearnMoreAboutGlobalSupplyNetwork'))
              dispatch(setBottomSheet(true));
              console.log('Time for dispatch: ', (performance.now() - t) + " ms"); 
 
-            }} style={styles.button} variant="unstyled">
+            }} style={styles.button}>
               <Text style={styles.buttonText}>Learn more</Text>
-            </Button>
+            </TouchableOpacity>
           </View>
         </View>
       </ImageBackground>

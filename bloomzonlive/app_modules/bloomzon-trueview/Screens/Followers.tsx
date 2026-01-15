@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome";
 import { GENERAL, PRIMARY_COLOR, TEAL } from "../constant/colors";
-import { Ionicons } from "@expo/vector-icons";
+import { Feather, Ionicons } from "@expo/vector-icons";
 
 const personalitiesData = [
   { id: "1", name: "Janalam", followers: 90, followed: false },
@@ -101,9 +101,9 @@ export default function Followers({ navigation }:any) {
         ) : (
           <View style={styles.hashtagContainer}>
             <View style={styles.hashtagBox}>
-              <Icon name="hashtag" size={40} color="#fff" />
+              <Feather name="hash" size={40} color="#fff" />
               <TouchableOpacity style={styles.plusIcon}>
-                <Icon name="plus" size={16} color="#fff" />
+                <Feather name="plus" size={16} color="#fff" />
               </TouchableOpacity>
             </View>
             <Text style={styles.hashtagText}>0 Following</Text>

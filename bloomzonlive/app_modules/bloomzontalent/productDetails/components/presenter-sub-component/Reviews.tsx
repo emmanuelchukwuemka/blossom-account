@@ -1,14 +1,13 @@
-import { Avatar } from 'native-base'
 import React from 'react'
 import { ImageBackground, StyleSheet, Text, View } from 'react-native'
 import globStyle, { width } from '../../../../../glob/style'
 import { Rating } from 'react-native-elements'
-import { faker } from '@faker-js/faker/.'
 import { BR } from '../../../../../utils/height'
 import MyButton from '../../../../../utils/button'
 import { Colors } from '../../../../../constants/Colors'
 import { random } from '../../../../../logics/date'
 import { Review } from '../../interface'
+import { Image } from 'react-native'
 
 
 interface props{
@@ -44,7 +43,7 @@ if(!review)return <></>
             <View>
 
 <View style={styles.card}>
-    <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexStart,{width:"100%",gap:10}]}><Avatar source={{uri:review.person.avatar}}/> 
+    <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexStart,{width:"100%",gap:10}]}><Image style={{width:50,height:50,borderRadius:25}} source={{uri:review.person.avatar}}/> 
     
     <View>
     <Text>{review.person.name}</Text>

@@ -5,7 +5,7 @@ import { Colors } from '../../../../constants/Colors';
 import globStyle, { screenPadding, width } from '../../../../glob/style';
 import { BR } from '../../../../utils/height';
 import MyButton from '../../../../utils/button';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { useDispatch, useSelector } from 'react-redux';
 import { blozomRegistryState, setCurrentRegistryData } from '../../../../redux/slices/giftRegistrySlice';
 import { api } from '../../../../configs/api';

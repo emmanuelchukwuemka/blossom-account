@@ -1,8 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Image, ActivityIndicator, Pressable, ImageBackground, FlatList } from 'react-native'
 import React, { useEffect, useMemo, useState } from 'react'
-import { Icon } from 'native-base'
 import { GENERAL, PRIMARY_COLOR } from '../constant/colors'
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { TrueViewStream } from '../types/trueview.types'
 import Skeleton from '../../../utils/skeleton'
 import JustForYouCard, { JustForYouCardSkeleton } from '../components/justForYouCard'
@@ -84,7 +83,7 @@ return data.slice(10,data.length)||[]
               }}
             >
               <Text style={styles.sectionTitle}>Hot Topics</Text>
-              <Icon
+              <Feather
                 name="chevron-right"
                 size={15}
                 color="#000"
@@ -134,7 +133,7 @@ return data.slice(10,data.length)||[]
               }}
             >
               <Text style={styles.sectionTitle}>Just for you</Text>
-              <Icon
+              <Feather
                 name="chevron-right"
                 size={15}
                 color="#000"

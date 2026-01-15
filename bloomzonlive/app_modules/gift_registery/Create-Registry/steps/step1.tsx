@@ -1,22 +1,19 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Alert, StyleSheet, Text, View } from 'react-native'
 import { BR } from '../../../../utils/height'
 import globStyle, { screenPadding } from '../../../../glob/style'
 import { Colors } from '../../../../constants/Colors'
 import InputWithTitle from './inputWithTitle'
 import MyButton from '../../../../utils/button'
-import { background } from 'native-base/lib/typescript/theme/styled-system'
 import { useDispatch, useSelector } from 'react-redux'
 import { blozomRegistryState, setCurrentStepIndex, setRegistryFormData } from '../../../../redux/slices/giftRegistrySlice'
 import { registry } from '../../registery.interface'
-import { useToast } from 'native-base'
 interface props{
   editabledata?:registry,
   onEditChange?:(registryData:registry)=>void
 }
 const Step1:React.FC<props>= ({editabledata,onEditChange}) => {
   const dispatch=useDispatch();
-  const toast=useToast();
   const {currentStepIndex}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry) 
   const [collectedData,setCollectedData]=useState<registry>(editabledata? {...editabledata}:{
     ownerId:"",
@@ -208,11 +205,8 @@ const Step1:React.FC<props>= ({editabledata,onEditChange}) => {
   dispatch(setRegistryFormData({...collectedData}));
     }
     else{
-      toast.show({
-        title: "Incomplete Form Submission",
-        description: "Please ensure all required fields are completed before proceeding."
-      });
-      
+    
+      Alert.alert("Incomplete Form Submission","Please ensure all required fields are completed before proceeding.")
     }
     console.log(collectedData)
   }} style={{backgroundColor:Colors.yellow}}><Text style={{color:Colors.white}}>Next</Text></MyButton>

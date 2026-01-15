@@ -7,11 +7,9 @@ import {
   setSearchKeywords,
 } from "../../../../redux/slices/blozomSearchSlice";
 import Feather from "@expo/vector-icons/Feather";
-import { IconButton, Text } from "native-base";
 import React, { useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, TextInput, View } from "react-native";
 // import * as Animatable from 'react-native-animatable';
-import { Pressable } from "react-native-gesture-handler";
 import { useDispatch, useSelector } from "react-redux";
 
 interface props {
@@ -71,9 +69,9 @@ const Input: React.FC<props> = ({ style_ = {} }) => {
             dispatch(setFireSearch(Date.now()));
           }}
         >
-          <IconButton style={{ width: "100%", backgroundColor: "black" }}>
+          <Pressable style={{ width: "100%", backgroundColor: "black" }}>
             <Feather color="white" size={18} name="search" />
-          </IconButton>
+          </Pressable>
         </Pressable>
       </View>
     </View>

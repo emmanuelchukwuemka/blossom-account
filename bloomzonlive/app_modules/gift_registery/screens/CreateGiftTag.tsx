@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Chip } from 'react-native-elements'
 import { api } from '../../../configs/api'
 import { convertObjectValuesToString, getErrorMessage, parseJSONStringValues } from '../../../logics/date'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { registry } from '../registery.interface'
 
 const CreateGiftTag = () => {

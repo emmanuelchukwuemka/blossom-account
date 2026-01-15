@@ -9,7 +9,7 @@ import useProducts from '../../../../blozomSearch/Hooks/useProducts'
 import { BR } from '../../../../../utils/height'
 import globStyle, { height } from '../../../../../glob/style'
 import Product from '../../product'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import SlideLeftComponent from '../BrandDetails-Components/SlideLeftComponet'
 import { useNavigation } from 'expo-router'
 import { useFocusEffect } from 'expo-router'

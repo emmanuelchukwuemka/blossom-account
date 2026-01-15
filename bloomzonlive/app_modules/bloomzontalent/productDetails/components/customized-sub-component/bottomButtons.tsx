@@ -5,10 +5,10 @@ import { Colors } from '../../../../../constants/Colors';
 import MyButton from '../../../../../utils/button';
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import { BR } from '../../../../../utils/height';
-import { Spinner } from 'native-base';
 import { useSelector } from 'react-redux';
 import { bloomzonTalentState } from '../../../../../redux/slices/bloomzonTalentSlice';
 import { router, useNavigation } from 'expo-router';
+import Spinner from 'util/custom/Spinner';
 
 const BottomButtons = ({ isVisible }: { isVisible: boolean }) => {
   const navigation = useNavigation();

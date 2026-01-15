@@ -3,7 +3,6 @@ import { Image, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 
 import Feather from '@expo/vector-icons/Feather';
 import { useDispatch, useSelector } from 'react-redux'
 import { Pressable } from 'react-native-gesture-handler';
-import { IconButton } from 'native-base';
 import globStyle, { screenPadding } from '../../../../glob/style';
 import useCategories, { Category } from '../../Hooks/useCategories';
 import { blozomSearchState, setSelectedCategory } from '../../../../redux/slices/blozomSearchSlice';
@@ -85,7 +84,7 @@ onPress={()=>{
                 />
                 <Text style={{ flexShrink: 1 }}>{category.name}</Text>
 </View>
-                {selectedCategory ? category.id==selectedCategory?.id && <IconButton  style={[{backgroundColor:Colors.color,width:30,height:30,borderRadius:15,justifyContent:'center',borderColor:"black",position:"absolute",right:0,top:0},globStyle.flexItem,globStyle.flexCenter]}><Feather name='check-square' size={16} color='black'/></IconButton>:<></>}
+                {selectedCategory ? category.id==selectedCategory?.id && <View  style={[{backgroundColor:Colors.color,width:30,height:30,borderRadius:15,justifyContent:'center',borderColor:"black",position:"absolute",right:0,top:0},globStyle.flexItem,globStyle.flexCenter]}><Feather name='check-square' size={16} color='black'/></View>:<></>}
 </Pressable>
             ))
           )}

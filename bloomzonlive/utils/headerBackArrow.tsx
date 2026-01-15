@@ -1,5 +1,4 @@
 import React from 'react';
-import { IconButton, Icon } from 'native-base';
 import Feather from '@expo/vector-icons/Feather';
 import { TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
@@ -17,7 +16,7 @@ const HeaderBackArrow: React.FC<props> = ({size,color}) => {
       }}
     style={{ marginRight: 10 }}
     >
-<Icon as={Feather} size={size||19} name="arrow-left" rounded={30} color={color||"black"} />
+<Feather size={size||19} name="arrow-left" rounded={30} color={color||"black"} />
       </TouchableOpacity>
   );
 };

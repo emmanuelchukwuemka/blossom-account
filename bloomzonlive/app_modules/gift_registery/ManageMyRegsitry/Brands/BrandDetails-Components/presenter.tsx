@@ -7,7 +7,7 @@ import MyButton from '../../../../../utils/button'
 import MyImage from '../../../../../utils/image'
 import { BR } from '../../../../../utils/height'
 import { Colors } from '../../../../../constants/Colors'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { formatNumberToReadable, formatToNaira } from '../../../../../logics/lib'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import useUser from '../../../../blozomSearch/Hooks/useUser'

@@ -1,6 +1,5 @@
 import { Animated, Dimensions, Platform, TouchableOpacity } from "react-native";
 import { useCallback, useState } from "react";
-import { Box } from "native-base";
 import { height, width } from "../../../glob/style";
 import { Colors } from "../../../constants/Colors";
 import Invention from "./Invention";
@@ -11,6 +10,7 @@ import { useDispatch } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setProductStyle } from "../../../redux/slices/bloomzonTalentSlice";
 import { useFocusEffect } from "expo-router";
+import Box from "util/custom/box";
 
 const initialLayout = {
   width,

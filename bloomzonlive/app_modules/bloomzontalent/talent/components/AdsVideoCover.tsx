@@ -2,8 +2,8 @@ import React from 'react'
 import { StyleSheet, TouchableOpacity, View } from 'react-native'
 import { Colors } from '../../../../constants/Colors'
 import { AntDesign } from '@expo/vector-icons'
-import { Text } from 'native-base'
-import globStyle from '../../../../glob/style'
+import globStyle from 'bloomzonlive/glob/style'
+import { Text } from 'react-native'
 
 interface props{
     children:any,

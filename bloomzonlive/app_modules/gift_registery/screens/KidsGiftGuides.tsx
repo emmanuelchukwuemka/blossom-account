@@ -14,7 +14,7 @@ import UserNameAndAddressTop from '../ManageMyRegsitry/userNameAndAddressTop'
 import CategoryButton from '../../bloomzontalent/store/filters/categoryButton'
 import Product from '../ManageMyRegsitry/product'
 import useProducts from '../../blozomSearch/Hooks/useProducts'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { GeneralAdsStore, Product  as ProductProps} from '../../app.interface'
 import MyButton from '../../../utils/button'
 import { formatToDollars } from '../../../logics/format'

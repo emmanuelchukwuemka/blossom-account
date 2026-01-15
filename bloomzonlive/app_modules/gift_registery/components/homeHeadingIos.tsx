@@ -1,10 +1,9 @@
 import React, { memo, useMemo, useState } from "react";
 import { View, Text, TouchableOpacity, ScrollView } from "react-native";
-import { Box } from "native-base";
-import { useSelector } from "react-redux";
 import { Colors } from "../../../constants/Colors";
 import RegistryList from "./RegistryList";
 import FriendsRegistryList from "./FriendsRegistryList";
+import Box from "util/custom/box";
 
 const SwipableHomeHeadingTapsIos = () => {//deprecated
   const [activeTab, setActiveTab] = useState("list");

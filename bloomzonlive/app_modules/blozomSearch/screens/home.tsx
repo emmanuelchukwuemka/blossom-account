@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View } from "native-base";
 import HomeNav from "../components/homeNav";
-import { Image, SafeAreaView, ScrollView, StatusBar } from "react-native";
+import { Image, SafeAreaView, ScrollView, StatusBar, View } from "react-native";
 import HomeHeadingNav from "../components/homeHeadingNav";
 import Presenter from "../components/presenter";
 import { BR } from "../../../utils/height";

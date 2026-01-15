@@ -4,7 +4,7 @@ import { blozomRegistryState, setBrandSearchKeyword } from '../../../../../redux
 import { useDispatch, useSelector } from 'react-redux'
 import { Colors } from '../../../../../constants/Colors'
 import useProducts from '../../../../blozomSearch/Hooks/useProducts'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import globStyle, { height, screenPadding, width } from '../../../../../glob/style'
 import { BR } from '../../../../../utils/height'
 import Product from '../../product'

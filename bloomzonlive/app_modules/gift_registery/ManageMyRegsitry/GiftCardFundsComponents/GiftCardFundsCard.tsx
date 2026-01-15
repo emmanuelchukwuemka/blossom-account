@@ -1,10 +1,10 @@
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import { Alert, Image, Text, View } from 'react-native';
 import globStyle, { width } from '../../../../glob/style';
 import CategoryButton from '../../../bloomzontalent/store/filters/categoryButton';
 import { useDispatch, useSelector } from 'react-redux';
 import { blozomRegistryState, setEditableGiftFund, setMyShoppingList } from '../../../../redux/slices/giftRegistrySlice';
-import { useToast } from 'native-base';
+
 import { giftCardFundsProps, giftCategoryProps } from '../../registery.interface';
 import { router } from 'expo-router';
 type GiftCardFundsCardProps = {
@@ -14,7 +14,6 @@ const GiftCardFundsCard: React.FC<GiftCardFundsCardProps> = ({ data }) => {
   const size = width / 2;
   const {myShoppingList}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
 const dispatch=useDispatch();
-const toast=useToast()
 const existInList=myShoppingList.filter((e)=>e?.id?.toString()==data?.id?.toString()).length>0
   return (
     <View style={{ padding: 10 }}>
@@ -39,7 +38,7 @@ const existInList=myShoppingList.filter((e)=>e?.id?.toString()==data?.id?.toStri
               router.push("/registry-screens/create-gift-funds" as never)
               return 
             }
-            toast.show({title:"Gift card added to your list successfully"})
+            Alert.alert("Gift card added to your list successfully")
             dispatch(setMyShoppingList([...myShoppingList,{id:data?.id?.toString(),type:"giftCard",quantity:1}]))
           }}
           name={!existInList? "Add to Gift List":"Edit"}

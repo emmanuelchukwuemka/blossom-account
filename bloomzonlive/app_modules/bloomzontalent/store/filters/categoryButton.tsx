@@ -1,8 +1,6 @@
 import React, { memo } from "react";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { Colors } from "../../../../constants/Colors";
-import { Feather } from "@expo/vector-icons";
-import { Menu } from "native-base";
 import { useSelector } from "react-redux";
 import { blozomTalentState } from "../../../../redux/slices/bloomzonTalentSlice";
 export interface FilterCategoryListProps {

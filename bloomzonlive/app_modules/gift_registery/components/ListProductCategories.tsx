@@ -7,7 +7,7 @@ import useCategories, { Category } from "../../blozomSearch/Hooks/useCategories"
 import { useSelector } from "react-redux";
 import { blozomRegistryState } from "../../../redux/slices/giftRegistrySlice";
 import globStyle from "../../../glob/style";
-import { Spinner } from "native-base";
+import Spinner from 'util/custom/Spinner';
 interface props{
    flatList?: boolean,more_styles?:React.CSSProperties | any 
    categoryClickParent?:(category: Category)=>void

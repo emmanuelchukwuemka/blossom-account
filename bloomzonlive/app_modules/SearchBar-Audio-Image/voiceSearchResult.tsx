@@ -3,7 +3,7 @@ import { FlatList, Image, KeyboardAvoidingView, Text, TextInput, View } from 're
 import { useDispatch, useSelector } from 'react-redux'
 import { Product as ProductProps } from '../app.interface';
 
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { blozomRegistryState } from '../../redux/slices/giftRegistrySlice'
 import { WinnersProduct } from '../bloomzontalent/productDetails/interface';

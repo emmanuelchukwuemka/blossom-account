@@ -8,13 +8,14 @@ import globStyle, { iconButtonStyle } from '../glob/style';
 import { BR } from './height';
 import { useDispatch, useSelector } from 'react-redux';
 import { setBottomSheet } from '../redux/slices/blozomSearchSlice';
-import { ScrollView, Spinner, useToast } from 'native-base';
 import MyButton from './button';
 import { Colors } from '../constants/Colors';
 import fetchAddressFromCoordinates from '../logics/fetchAddressFromCoordinates';
 import { blozomRegistryState, setRegistryFormData } from '../redux/slices/giftRegistrySlice';
 import { deliveryAddressProps, registry } from '../app_modules/gift_registery/registery.interface';
 import CustomGooglePlacesAutocomplete from 'libs/GooglePlaceAutoComplete';
+import { Alert } from 'react-native';
+import Spinner from 'util/custom/Spinner';
 
 const { width, height } = Dimensions.get('window');
 
@@ -87,7 +88,6 @@ const GetUserFullAddress = () => {
   const dispatch=useDispatch()
 const [fullAddress,setFullAddress]=useState<any>();
 const [loadingAddress,setLoadingAddress]=useState<boolean>(false);
-const toast=useToast();
 const getAddressLists=async ()=>{
 try{
     setLoadingAddress(true);
@@ -101,7 +101,7 @@ dispatch(setRegistryFormData({
 dispatch(setBottomSheet(false));
 }
 else{
-    toast.show({title:"Something went wrong "})
+    Alert.alert("Error","Something went wrong")
 }
 }
 catch(err:any){

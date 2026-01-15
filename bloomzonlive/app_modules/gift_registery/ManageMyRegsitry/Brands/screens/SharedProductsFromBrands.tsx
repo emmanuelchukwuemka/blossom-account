@@ -2,7 +2,7 @@ import React from 'react'
 import { FlatList, View } from 'react-native'
 import SharedProductsFromBrandsNav from '../BrandDetails-Components/SharedProductsFromBrandsNav'
 import useProducts from '../../../../blozomSearch/Hooks/useProducts'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import globStyle from '../../../../../glob/style'
 import Product from '../../product'
 import { Colors } from '../../../../../constants/Colors'

@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { Actionsheet, IconButton, Spinner, Text, View } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import useCountries, { Country } from '../Hooks/useCountries';
 import { blozomSearchState, setBottomSheet, setBottomSheetComponent, setDeliverTo, setSelectedCountry } from '../../../redux/slices/blozomSearchSlice';
 import globStyle, { height } from '../../../glob/style';
 import { Colors } from '../../../constants/Colors';
-import { Image, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
-import { ScrollView } from 'react-native';
+import { Image, Pressable, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
+import { ScrollView,
+   Text, View
+ } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { fireAfterStop } from '../../../logics/lib';
 import { SetAddress } from 'Redux/Stores/appSettings';
@@ -43,7 +44,7 @@ const CountrySelectorDeliverTo = () => {
     <View>
 
     {loading && countries?.length==0 ? (
-        <Text style={{textAlign:'center'}}>working <Spinner size={10}/></Text>
+        <Text style={{textAlign:'center'}}>working <Spinner size={"10px"}/></Text>
       ) : error ? (
         <Text style={{color:"red"}}>Error loading countries</Text>
       ) : (<>
@@ -73,7 +74,7 @@ const CountrySelectorDeliverTo = () => {
                 {country.name} 
               </Text>
               </View>
-              {deliverTo?.country ? country.id==deliverTo?.country?.id && <IconButton  style={[{backgroundColor:Colors.color,width:30,height:30,borderRadius:15,justifyContent:'center',borderColor:"black",position:"absolute",right:0,top:0},globStyle.flexItem,globStyle.flexCenter]}><Feather name='check-square' size={16} color='black'/></IconButton>:<></>}
+              {deliverTo?.country ? country.id==deliverTo?.country?.id && <Pressable  style={[{backgroundColor:Colors.color,width:30,height:30,borderRadius:15,justifyContent:'center',borderColor:"black",position:"absolute",right:0,top:0},globStyle.flexItem,globStyle.flexCenter]}><Feather name='check-square' size={16} color='black'/></Pressable>:<></>}
 
               </View>
               </TouchableWithoutFeedback>

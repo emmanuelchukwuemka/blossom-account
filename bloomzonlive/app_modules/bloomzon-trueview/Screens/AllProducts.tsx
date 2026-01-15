@@ -16,7 +16,6 @@ import { Ionicons } from "@expo/vector-icons";
 import CustomHeader from "../components/CustomHeader";
 import { PRIMARY_COLOR } from "../constant/colors";
 import { TrueViewStream } from "../types/trueview.types";
-import { Fab } from "native-base";
 import { Product, Store} from "../../types/product.interface";
 import { bloomzonlive_api } from "../../../configs/api";
 import { getErrorMessage, parse, timeFromNow } from "../../../logics/date";

@@ -11,12 +11,12 @@ import { setCurrentRegistryData } from '../../../redux/slices/giftRegistrySlice'
 import { useDispatch } from 'react-redux';
 import { api } from '../../../configs/api';
 import { getErrorMessage, parse } from '../../../logics/date';
-import { Spinner, useToast } from 'native-base';
 import { Feather } from '@expo/vector-icons';
 import useUser from '../../blozomSearch/Hooks/useUser';
 import useEndpointData from '../../blozomSearch/Hooks/useEndpointData';
 import { setBottomSheet } from '../../../redux/slices/blozomSearchSlice';
 import { router } from 'expo-router';
+import Spinner from 'util/custom/Spinner';
 
 interface props{
 data:registry
@@ -25,7 +25,6 @@ const AddToRegisteryListCard:React.FC<props> = ({data}) => {
   const {user}=useUser();
   const dispatch=useDispatch();
   const [isupdating,setIsupdating]=useState<boolean>(false);
-  const toast=useToast()
   const addedProductsId=useEndpointData(`/registry/buyforme/${data?.id}`)
 const [haveUpdated,setHaveUpdated]=useState<boolean>(false);
 
@@ -77,8 +76,7 @@ Alert.alert("Success","Product  successfully added to "+data.name);
     }
     catch(err:any){
       console.log(err);
-      toast.show({title:getErrorMessage(err)});
-
+      Alert.alert("Error",getErrorMessage(err))
     }
     finally{
       setIsupdating(false)

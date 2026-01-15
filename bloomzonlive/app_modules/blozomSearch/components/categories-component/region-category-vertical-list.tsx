@@ -1,13 +1,14 @@
 import { Colors } from '../../../../constants/Colors';
 import globStyle, { screenPadding } from '../../../../glob/style';
-import { Button, IconButton, Text, View } from 'native-base';
 import React, { memo } from 'react';
-import { Image, ScrollView, StyleSheet } from 'react-native';
+import { Image, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { CategoryItem } from './category-item';
 import useCategories from '../../Hooks/useCategories';
 import { CategoryItemSkeleton } from './categoryItem-Skeleton';
 import { truncateString } from '../../../../logics/date';
 import { router } from 'expo-router';
+import { View } from 'react-native';
+import { Text } from 'react-native';
 const RegionCategoryVerticalList = () => {
 
 const {categories,error,loading}=useCategories('/Categories')
@@ -22,11 +23,11 @@ const {categories,error,loading}=useCategories('/Categories')
           </View>
   
           {/* Button */}
-          <Button onPress={()=>{
+          <TouchableOpacity onPress={()=>{
            router.push("/source-by-region/categories" as never )
-          }} variant="ghost" style={styles.button}>
+          }} style={styles.button}>
             <Text style={styles.buttonText}>See All</Text>
-          </Button>
+          </TouchableOpacity>
         </View>
       
 

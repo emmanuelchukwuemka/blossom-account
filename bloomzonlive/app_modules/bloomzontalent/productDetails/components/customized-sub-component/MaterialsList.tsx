@@ -4,12 +4,12 @@ import globStyle, { iconButtonStyle, screenPadding, width } from '../../../../..
 import styles from '../../../talent/components/VideoStyles'
 import { useDispatch, useSelector } from 'react-redux'
 import { setBottomSheet } from '../../../../../redux/slices/blozomSearchSlice'
-import { Divider } from 'native-base'
 import { bloomzonTalentState, setMaterialType } from '../../../../../redux/slices/bloomzonTalentSlice'
 import { Colors } from '../../../../../constants/Colors'
 import { Feather } from '@expo/vector-icons'
 import { ScrollView } from 'react-native-gesture-handler'
 import { BR } from '../../../../../utils/height'
+import { Divider } from 'react-native-elements'
 
 const MaterialsList = () => {
     const dispatch=useDispatch()

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import MyButton from '../../../../utils/button'
-import { Heading } from 'native-base'
+import Heading from 'util/custom/heading'
 
 
 interface props{

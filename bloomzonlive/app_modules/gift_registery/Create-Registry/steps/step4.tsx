@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { Text, TouchableHighlight, View } from 'react-native'
+import { Alert, Text, TouchableHighlight, View } from 'react-native'
 import globStyle, { screenPadding } from '../../../../glob/style'
 import CheckBox from '../../../../utils/CheckBox'
 import { useDispatch, useSelector } from 'react-redux'
@@ -9,11 +9,11 @@ import RadioBox from '../../../../utils/RadioBox'
 import { BR } from '../../../../utils/height'
 import MyButton from '../../../../utils/button'
 import validateRegistryForm from './validateRegistryForm'
-import { Spinner, useToast } from 'native-base'
 import createRegistry_submit_to_server from './create'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import useUser from '../../../blozomSearch/Hooks/useUser'
 import { router, useFocusEffect } from 'expo-router'
+import Spinner from 'util/custom/Spinner'
 
 interface props{
   editable?:boolean
@@ -21,7 +21,6 @@ interface props{
 const Step4:React.FC<props> = ({editable}) => {
   const dispatch=useDispatch()
   const {registryFormData,currentStepIndex,currentRegistryCategory}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
-  const toast=useToast();
 const [loading,setLoading]=useState<boolean>(false);
 const {user,fetchUser}=useUser();
 
@@ -40,10 +39,8 @@ try{
 
 const response=  await createRegistry_submit_to_server({...registryFormData,backgroundImageUrl:currentRegistryCategory?.image || "",ownerId:(user?.id||0)?.toString()});
 // console.log({response.});
-toast.show({
-  title:"Success",
-  description:response.message
-})
+
+Alert.alert("Success",response.message)
 await AsyncStorage.setItem("currentRegistryId",response.data.id.toString());
 // navigation.navigate("ManageMyRegistry" as never);
 router.push("/registry-screens/manage-my-registry" as never)
@@ -51,10 +48,8 @@ dispatch(setCurrentStepIndex(1))
 
 }
 catch(err:any){
-  toast.show({
-    title:err.message,
-    description:"Something went wrong please try again"
-  })
+
+  Alert.alert(err.message,"Something went wrong please try again")
 }
 finally{
   setLoading(false);
@@ -114,9 +109,7 @@ if(errors.filter((e)=>e!=="").length==0){
 }
 else{
   console.log(data);
-errors.forEach((e:string)=>{//show all errors in toast go
-  toast.show({title:"Error",description:e})
-})
+Alert.alert("Error","Something went wrong please try again")
 dispatch(setCurrentStepIndex(1))
 }
   }}  style={{backgroundColor:loading?Colors.lightGray:Colors.yellow}}><Text style={{color:Colors.white}}>{loading ? <Text style={{color:Colors.black}}>Please Wait <Spinner size={15} color={Colors.black}/></Text>:"Create"}</Text></MyButton>

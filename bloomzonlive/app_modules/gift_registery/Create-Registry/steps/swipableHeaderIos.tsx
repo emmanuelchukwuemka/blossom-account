@@ -1,6 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { View, TouchableOpacity } from "react-native";
-import { Box } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
 import Step1 from "./step1";
 import Step2 from "./step2";
@@ -8,6 +7,7 @@ import Step3 from "./step3";
 import Step4 from "./step4";
 import { blozomRegistryState, setCurrentStepIndex } from "../../../../redux/slices/giftRegistrySlice";
 import { Colors } from "../../../../constants/Colors";
+import Box from "util/custom/box";
 
 const steps = [
   { key: "step1", component: <Step1 /> },

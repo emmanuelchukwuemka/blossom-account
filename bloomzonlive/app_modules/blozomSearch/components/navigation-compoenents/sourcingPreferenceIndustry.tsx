@@ -1,6 +1,9 @@
-import { IconButton, Image, Text, View } from 'native-base'
+
 import React, { useEffect, useState } from 'react'
-import { Button, StyleSheet, TouchableOpacity } from 'react-native';
+import { Button, StyleSheet, TouchableOpacity,
+  Pressable,
+  Image, Text, View
+ } from 'react-native';
 import globStyle, { iconButtonStyle } from '../../../../glob/style';
 import { blozomSearchState, setBottomSheet, setBottomSheetComponent, setFireSearch} from '../../../../redux/slices/blozomSearchSlice';
 import { useDispatch, useSelector } from 'react-redux';
@@ -130,7 +133,7 @@ setSelectedPreference(e);
 
 </View>
 
-<IconButton   onPress={()=>{
+<Pressable   onPress={()=>{
             dispatch(setBottomSheet(false));
             dispatch(setBottomSheetComponent('sourcing-preference-industry'))
             setTimeout(() => {
@@ -139,7 +142,7 @@ setSelectedPreference(e);
 //fire search again.
 }}>
   {e.id===selectedPreference?.id ? <Feather size={20} name='check-circle' color={Colors.yellow}/>:<Feather size={20} name='circle'/>}
-</IconButton>
+</Pressable>
 </TouchableOpacity>)}
 
 <BR height={10}/>

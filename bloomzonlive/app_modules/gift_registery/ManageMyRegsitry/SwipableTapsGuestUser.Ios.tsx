@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from "react";
 import { View, Text, TouchableOpacity, ScrollView } from "react-native";
-import { Box } from "native-base";
 import { Colors } from "../../../constants/Colors";
 import GiftCardFunds from "./swipableScreens/giftCardFunds";
 import AddedGifts from "./swipableScreens/addedGifts";
 import { useSelector } from "react-redux";
 import { blozomRegistryState } from "../../../redux/slices/giftRegistrySlice";
 import AddedGiftsGuest from "./swipableScreens/addGiftsGuest";
+import Box from "util/custom/box";
 
 const SwipableTabsGuestUserIos = () => {
   const [activeTab, setActiveTab] = useState("addGifts");

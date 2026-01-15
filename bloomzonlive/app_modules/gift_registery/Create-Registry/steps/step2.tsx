@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Text, TouchableHighlight, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, TouchableHighlight, TouchableOpacity, View } from 'react-native'
 import { BR } from '../../../../utils/height'
 import globStyle, { screenPadding } from '../../../../glob/style'
 import { Colors } from '../../../../constants/Colors'
@@ -9,7 +9,6 @@ import { blozomRegistryState, setCurrentStepIndex, setRegistryFormData } from '.
 import { deliveryAddressProps, registry } from '../../registery.interface'
 import CheckBox from '../../../../utils/CheckBox'
 import MyButton from '../../../../utils/button'
-import { useToast } from 'native-base'
 import { setBottomSheet, setBottomSheetComponent } from '../../../../redux/slices/blozomSearchSlice'
 interface props{
   editable?:boolean
@@ -17,7 +16,6 @@ interface props{
 const Step2:React.FC<props> = ({editable}) => {
   const {registryFormData,currentStepIndex}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
   const dispatch=useDispatch();
-  const toast=useToast();
 // const [data,setData]=useState<registry>({...(registryFormData)as registry});
 const address = registryFormData?.deliveryAddress ? typeof registryFormData?.deliveryAddress=='string' ? registryFormData.deliveryAddress :(registryFormData?.deliveryAddress as deliveryAddressProps).fullAddress:"Press here to select the accurate address where your gift should be shipped."
   return (
@@ -91,10 +89,8 @@ console.log("open details...")
   }} style={{backgroundColor:Colors.lightGray}}><Text style={{color:Colors.gray}}>Back</Text></MyButton>
   <MyButton onPress={()=>{
     if(!registryFormData.deliveryAddress){
-        toast.show({
-          title: "Please Enter shipping address",
-          description: "Please enter the address you want gifts shipped to."
-        });
+      
+        Alert.alert("Please Enter shipping address","Please enter the address you want gifts shipped to")
     }
     else{
   dispatch(setCurrentStepIndex((currentStepIndex||0)+1))

@@ -5,7 +5,7 @@ import { Colors } from '../../../../constants/Colors'
 import { formatToDollars } from '../../../../logics/format'
 import globStyle from '../../../../glob/style'
 import MyButton from '../../../../utils/button'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 
 interface props{
     selected:boolean,
@@ -54,7 +54,7 @@ const MinorModerate:React.FC<props> = ({selected,name,price,onPress}) => {
     <Text style={[{color:"white",fontWeight:"bold"}
      
     ]}>
-        {!buttonStatus?"Add to cart":buttonStatus=="processing"?<Spinner color='white' size={15}/>:"Added to Cart"}
+        {!buttonStatus?"Add to cart":buttonStatus=="processing"?<Spinner color='white' size={"15px"}/>:"Added to Cart"}
     </Text>
 </MyButton>}
     </Pressable>

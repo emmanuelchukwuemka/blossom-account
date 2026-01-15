@@ -3,7 +3,6 @@ import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, View } 
 import CategoryButton from '../../bloomzontalent/store/filters/categoryButton'
 import InputWithTitle from '../Create-Registry/steps/inputWithTitle'
 import { BR } from '../../../utils/height'
-import { Input, Spinner } from 'native-base'
 import CheckBox from '../../../utils/CheckBox'
 import MyButton from '../../../utils/button'
 import globStyle, { screenPadding } from '../../../glob/style'
@@ -20,6 +19,7 @@ import useUser from '../../blozomSearch/Hooks/useUser'
 import { setBottomSheet, setBottomSheetComponent } from '../../../redux/slices/blozomSearchSlice'
 import SheetIos from '../../blozomSearch/CountryProductsView/SheetIos'
 import { useFocusEffect } from 'expo-router'
+import Spinner from 'util/custom/Spinner'
 
 const ContributeToGiftCard = () => {
   const {currentRegistryData}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
@@ -190,7 +190,7 @@ Alert.alert("Error",getErrorMessage(Err));
             </View>
             <BR height={50} />
             <MyButton style={{ backgroundColor: loading? Colors.gray:Colors.yellow }} onPress={handleContribute}>
-                {loading ? <Text>Processing <Spinner color={Colors.white}/></Text>:<Text style={{ width: "100%", textAlign: "center", color: Colors.white, fontWeight: "bold" }}>
+                {loading ? <Text>Processing <Spinner size={20} color={Colors.white}/></Text>:<Text style={{ width: "100%", textAlign: "center", color: Colors.white, fontWeight: "bold" }}>
                     Contribute 
                 </Text>}
             </MyButton>

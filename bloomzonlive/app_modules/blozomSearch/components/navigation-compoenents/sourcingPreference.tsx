@@ -1,6 +1,5 @@
-import { IconButton, Image, Text, View } from 'native-base'
 import React, { useEffect, useState } from 'react'
-import { Button, StyleSheet, TouchableOpacity } from 'react-native';
+import { Button, Pressable, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import globStyle, { iconButtonStyle } from '../../../../glob/style';
 import { blozomSearchState, setBottomSheet, setBottomSheetComponent} from '../../../../redux/slices/blozomSearchSlice';
 import { useDispatch, useSelector } from 'react-redux';
@@ -8,6 +7,8 @@ import { Colors } from '../../../../constants/Colors';
 import { Feather } from '@expo/vector-icons';
 import { BR } from '../../../../utils/height';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { View } from 'react-native';
+import { Image } from 'react-native';
 
 
 
@@ -117,7 +118,7 @@ setSelectedPreference(e);
 </Text>
 </View>
 
-<IconButton  onPress={()=>{
+<Pressable  onPress={()=>{
             dispatch(setBottomSheet(false));
             dispatch(setBottomSheetComponent('sourcing-preference-industry'))
             setTimeout(() => {
@@ -126,7 +127,7 @@ setSelectedPreference(e);
 //fire search again.
 }} >
   {e.id===selectedPreference?.id ? <Feather size={20} name='check-circle' color={Colors.yellow}/>:<Feather size={20} name='circle'/>}
-</IconButton>
+</Pressable>
 </TouchableOpacity>)}
 
 <BR height={10}/>

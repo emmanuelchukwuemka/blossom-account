@@ -9,7 +9,6 @@ import { Feather } from '@expo/vector-icons';
 import { formatToDollars } from '../../../../logics/format';
 import { Colors } from '../../../../constants/Colors';
 import { selectColor } from './colorProduct';
-import { Divider, ScrollView, Spinner } from 'native-base';
 import GroupButton from '../../store/filters/groupButtons';
 import Height, { BR } from '../../../../utils/height';
 import CategoryButton from '../../store/filters/categoryButton';
@@ -28,6 +27,9 @@ import SheetIos from '../../../blozomSearch/CountryProductsView/SheetIos';
 import MaterialsList from './customized-sub-component/MaterialsList';
 import CustomizationMaterialsList from './CustomizationMaterialsList';
 import { router, useFocusEffect } from 'expo-router';
+import { ScrollView } from 'react-native';
+import Spinner from 'util/custom/Spinner';
+import { Divider } from 'react-native-elements';
 
 export interface materialsProps{
 percentage:number,
@@ -241,7 +243,7 @@ const submit=async ()=>{
 // console.log({currentMaterialEditIndex})
 // },[currentMaterialEditIndex])
 if(!total && selectedColor)total=selectedColor.price
-if(!product ||  !store || loading)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1,backgroundColor:Colors.white}]}><Spinner size={28} color={Colors.color2}/></View>
+if(!product ||  !store || loading)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1,backgroundColor:Colors.white}]}><Spinner size={"28px"} color={Colors.color2}/></View>
   return (<>
 <ScrollView style={[{padding:screenPadding,backgroundColor:Colors.white}]}>
 
@@ -457,7 +459,7 @@ dispatch(setBottomSheet(true));
 <MyButton onPress={submit} style={{backgroundColor:submitStatus=="Submitted"? Colors.color2:Colors.yellow,width:"100%",
     borderRadius:stateProps.productStyle=='rounded' ? 40:10
 
-        }}>{submitStatus==true ? <><Spinner size={10} color="white"/></>:
+        }}>{submitStatus==true ? <><Spinner size={"10px"} color="white"/></>:
         submitStatus=='Submitted' ? <Text style={{color:'white',fontWeight:"bold"}}>Order Submitted <Feather name="check-circle"/></Text>
         :
          <Text style={{color:'white',fontWeight:"bold"}}>Start Order</Text>

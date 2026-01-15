@@ -2,7 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Colors } from '../../../../constants/Colors';
 import globStyle from '../../../../glob/style';
 import { blozomSearchState, setDeliverTo, setFireSearch, setSearchKeywords, setSelectedCategory, setSelectedCountry } from '../../../../redux/slices/blozomSearchSlice';
-import { Alert } from 'native-base';
 import React from 'react'
 import { Button, Image, StyleSheet } from 'react-native';
 import { Text } from 'react-native';

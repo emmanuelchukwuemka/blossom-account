@@ -1,6 +1,5 @@
 import { Animated, Dimensions, Platform, Pressable, ScrollView, TouchableOpacity } from "react-native";
 import { memo, useEffect, useMemo, useState } from "react";
-import { Box, useColorModeValue } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
 import { current } from "@reduxjs/toolkit";
 import { height, width } from "../../../glob/style";
@@ -12,6 +11,7 @@ import { blozomRegistryState, setCurrentManageRegistryScreenIndex } from "../../
 import { Colors } from "../../../constants/Colors";
 import AddedGifts from "./swipableScreens/addedGifts";
 import TabView, { SceneMap } from "libs/TabView";
+import Box from "util/custom/box";
 
 
 const initialLayout = {

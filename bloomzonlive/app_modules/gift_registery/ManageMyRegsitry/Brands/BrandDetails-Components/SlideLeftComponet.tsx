@@ -7,7 +7,7 @@ import { Feather, FontAwesome5 } from '@expo/vector-icons';
 import globStyle, { height, iconButtonStyle, screenPadding } from '../../../../../glob/style';
 import Modal from 'react-native-modal';
 import useCategories from '../../../../blozomSearch/Hooks/useCategories';
-import { Spinner } from 'native-base';
+import Spinner from 'util/custom/Spinner';
 import { FlatList } from 'react-native';
 
 const { width } = Dimensions.get('window');

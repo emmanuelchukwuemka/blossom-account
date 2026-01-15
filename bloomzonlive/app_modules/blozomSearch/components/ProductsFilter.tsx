@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 import { screenPadding } from '../../../glob/style'
 import BottomNavHeading from '../../../utils/bottomNavHeading'
-import { Divider } from 'native-base'
+import { Divider } from 'react-native-elements'
 
 const RegistryProductsFilter:React.FC = () => {
   return (

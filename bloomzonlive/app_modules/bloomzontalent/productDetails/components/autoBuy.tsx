@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { setBottomSheet, setBottomSheetComponent } from '../../../../redux/slices/blozomSearchSlice'
 import RNDateTimePicker from "@react-native-community/datetimepicker"
 import MyButton from '../../../../utils/button'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import { api } from '../../../../configs/api'
 import moment from 'moment'
 import { auto_buyProps_frm_Server } from '../interface'
@@ -191,7 +191,7 @@ value={autoBuyData?.DeliverDate ?new Date(autoBuyData.DeliverDate): tomorrow}
     <BR height={50}/>
     <MyButton style={{backgroundColor:success ? Colors.green:Colors.yellow}} onPress={()=>{
 submit()
-    }}>{success ? <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexCenter]}><Text>Saved Successfully </Text><Feather name="check-circle"/> </View>:(submitting? <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexCenter]}><Text style={{color:"white"}}>Saving </Text> <Spinner size={20} color="white"/> </View>:<Text style={{color:"white"}}>Set Up Now</Text>)}</MyButton>
+    }}>{success ? <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexCenter]}><Text>Saved Successfully </Text><Feather name="check-circle"/> </View>:(submitting? <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexCenter]}><Text style={{color:"white"}}>Saving </Text> <Spinner size={"20px"} color="white"/> </View>:<Text style={{color:"white"}}>Set Up Now</Text>)}</MyButton>
         </View>
         </>
   )

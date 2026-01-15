@@ -17,10 +17,11 @@ import { setCurrentRegistryData } from "../../../redux/slices/giftRegistrySlice"
 import { useDispatch } from "react-redux";
 import { api } from "../../../configs/api";
 import { getErrorMessage } from "../../../logics/date";
-import { Spinner, useToast, Button } from "native-base";
 import { Feather } from "@expo/vector-icons";
 import useUser from "../../blozomSearch/Hooks/useUser";
 import { router } from "expo-router";
+import Spinner from "util/custom/Spinner";
+import { Button } from "react-native-elements";
 
 interface Props {
   data: registry;
@@ -32,7 +33,6 @@ const RegisteryListCard: React.FC<Props> = ({ data }) => {
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [deleted, setDeleted] = useState<boolean>(false);
   const [showModal, setShowModal] = useState<boolean>(false);
-  const toast = useToast();
 
   const deleteData = async () => {
     try {
@@ -44,10 +44,9 @@ const RegisteryListCard: React.FC<Props> = ({ data }) => {
       if (res.status <= 200) {
         setDeleted(true);
         Alert.alert("Operation Successful",data.name + " deleted successfully")
-        toast.show({ title: data.name + " deleted successfully" });
       }
     } catch (err: any) {
-      toast.show({ title: getErrorMessage(err) });
+      Alert.alert("Something went wrong",getErrorMessage(err))
     } finally {
       setIsDeleting(false);
     }
@@ -87,10 +86,10 @@ const RegisteryListCard: React.FC<Props> = ({ data }) => {
           <View style={styles.modalContent}>
             <Text style={styles.modalText}>Are you sure you want to delete this registry?</Text>
             <View style={styles.modalButtons}>
-              <Button onPress={() => setShowModal(false)} colorScheme="gray">
+              <Button onPress={() => setShowModal(false)} >
                 Cancel
               </Button>
-              <Button onPress={deleteData} colorScheme="red" isLoading={isDeleting}>
+              <Button onPress={deleteData} style={{backgroundColor:"rgba(248, 100, 71, 1)"}} loading={isDeleting}>
                 Delete
               </Button>
             </View>

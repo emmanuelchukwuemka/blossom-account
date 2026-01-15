@@ -1,5 +1,4 @@
 import { Feather } from '@expo/vector-icons';
-import { Text } from 'native-base';
 import React, { memo, useEffect, useState } from 'react';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import { Colors } from '../constants/Colors';

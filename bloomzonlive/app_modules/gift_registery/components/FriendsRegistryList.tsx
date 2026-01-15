@@ -9,7 +9,7 @@ import { useDispatch } from 'react-redux'
 import { setBottomSheet, setBottomSheetComponent } from '../../../redux/slices/blozomSearchSlice'
 import SheetIos from '../../blozomSearch/CountryProductsView/SheetIos'
 import useEndpointData from '../../blozomSearch/Hooks/useEndpointData'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 import globStyle from '../../../glob/style'
 import RegisteryListCard, { RegisteryListCardSkeleton } from './registeryListCard'
 import { router, useFocusEffect } from 'expo-router'

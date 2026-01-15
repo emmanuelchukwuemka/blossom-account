@@ -5,7 +5,6 @@ import { persistStore } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { NativeBaseProvider } from 'native-base';
 import IncomingCall from 'bloomzonlive/app_modules/voice-call/screens/IncommingCall';
 import { Appearance, Platform } from 'react-native';
 import Sheet from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/Sheet';
@@ -29,7 +28,6 @@ export default function RootLayout() {
   Appearance.setColorScheme("light");//force light mode
   return (
     <SafeAreaProvider>
-      <NativeBaseProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
 
           <Provider store={store}>
@@ -48,7 +46,6 @@ export default function RootLayout() {
             </PersistGate>
           </Provider>
         </GestureHandlerRootView>
-      </NativeBaseProvider>
     </SafeAreaProvider>
   )
 

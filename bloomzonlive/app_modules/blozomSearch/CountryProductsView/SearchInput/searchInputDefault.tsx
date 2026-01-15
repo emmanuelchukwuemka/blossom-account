@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {  StyleSheet, Text, TextInput, Touchable, TouchableOpacity, View } from 'react-native'
 import globStyle, { width } from '../../../../glob/style'
-import { AntDesign, Feather } from '@expo/vector-icons'
+import { AntDesign, Feather, FontAwesome5 } from '@expo/vector-icons'
 import { Colors } from '../../../../constants/Colors'
 import { useDispatch, useSelector } from 'react-redux'
 import { blozomSearchState, setSearchKeywords } from '../../../../redux/slices/blozomSearchSlice'
@@ -9,7 +9,6 @@ import { fireAfterStop } from '../../../../logics/lib'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { setShowVoiceSearch } from '../../../../redux/slices/giftRegistrySlice'
 import { router, useNavigation } from 'expo-router'
-import { ArrowBackIcon } from 'native-base'
 interface props{
   maxWidth?:number,
   allowBack?:boolean
@@ -43,7 +42,7 @@ setSearch(searchKeywordsOriginal);
   
   return (
     <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap10]}>
-{allowBack && <TouchableOpacity onPress={()=>router.back()}><ArrowBackIcon color={Colors.darkGray} /></TouchableOpacity>}
+{allowBack && <TouchableOpacity onPress={()=>router.back()}><FontAwesome5 name="arrow-back" color={Colors.darkGray} /></TouchableOpacity>}
     
     <View style={[globStyle.flex,globStyle.alignCenter,globStyle.flexBetween,style.inputContainer,{
       maxWidth,

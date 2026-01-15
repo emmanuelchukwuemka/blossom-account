@@ -10,7 +10,6 @@ import {
 } from "react-native";
 import { AntDesign, Feather } from "@expo/vector-icons";
 import { AirbnbRating } from "react-native-elements";
-import { Skeleton } from "native-base";
 import { WinnersProduct } from "../../productDetails/interface";
 import { formatToDollars } from "../../../../logics/format";
 import { parse, truncateString } from "../../../../logics/date";
@@ -19,6 +18,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { calculateRatingScore } from "../../logicFuncs";
 import { shopBlockRadius, shopRoundedRadius } from "../../../../glob/style";
 import { router, useFocusEffect } from "expo-router";
+import Skeleton from "bloomzonlive/utils/skeleton";
 
 interface Props {
   product: WinnersProduct;
@@ -68,8 +68,6 @@ Alert.alert("Something went wrong",err.message)
           {loading && <Skeleton
             height={180}
             borderRadius={productStyle=='rounded'  ? shopRoundedRadius:5}
-            startColor="gray.200"
-            endColor="gray.300"
           />}
         <ImageBackground
           style={[styles.image,{maxHeight:loading ? 0:undefined,borderRadius:productStyle == "rounded" ?  shopRoundedRadius:4 }]}
@@ -85,7 +83,7 @@ Alert.alert("Something went wrong",err.message)
           
         >
           <Pressable style={styles.icon}>
-            <AntDesign size={23} name="scan1" />
+            <AntDesign size={23} name="scan" />
           </Pressable>
         </ImageBackground>
       </TouchableOpacity>

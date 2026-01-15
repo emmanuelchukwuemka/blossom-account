@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Colors } from '../../../../constants/Colors'
 import MyButton from '../../../../utils/button'
 import { BR } from '../../../../utils/height'
-import { Divider, Spinner } from 'native-base'
 import GiftCardFundsCard from '../GiftCardFundsComponents/GiftCardFundsCard'
 import useEndpointData from '../../../blozomSearch/Hooks/useEndpointData'
 import { giftCardFundsProps } from '../../registery.interface'
@@ -15,6 +14,8 @@ import RenderError from '../../../../utils/renderError'
 import { getErrorMessage, parse } from '../../../../logics/date'
 import { api } from '../../../../configs/api'
 import { router, useFocusEffect } from 'expo-router'
+import Spinner from 'util/custom/Spinner'
+import { Divider } from 'react-native-elements'
 
 const GiftCardFunds:React.FC= () => {
   const {currentManageRegistryScreenIndex,currentRegistryData,shoppingUserType}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
@@ -57,7 +58,7 @@ if(shoppingUserType!=="me"){
     return <View style={{padding:10}}><RenderError title="No data found" text={"This registrant have not created any gift card funds "}/></View>
   }
   return <>
-       {giftCardsData.loading ? <View style={[globStyle.flexItem,globStyle.justifyCenter,{padding:30}]}><Spinner size={35}/></View>:<FlatList
+       {giftCardsData.loading ? <View style={[globStyle.flexItem,globStyle.justifyCenter,{padding:30}]}><Spinner size={"35px"}/></View>:<FlatList
       data={[...giftCardsData.data,...listGiftFunds] as giftCardFundsProps[]}
       numColumns={2} // Display 2 items per row
       keyExtractor={(item, index) => item.id?.toString() + index.toString() + Date.now().toString()}
@@ -109,7 +110,7 @@ Now your friends and family can contribute to a Bloomzon Gift Card Fund!
   </Text>
 <BR height={20}/>
 {giftCardsData.loading &&<View style={[globStyle.flexCenter,globStyle.flexItem]}>
- <Spinner size={20}/>
+ <Spinner size={"20px"}/>
 </View>}
 
 {giftCardsData.data.map((data:any,i:number)=>{

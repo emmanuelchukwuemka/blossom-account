@@ -8,7 +8,6 @@ import { FashionStyleItem } from "./components/fashionStyleItem";
 import { useDispatch, useSelector } from "react-redux";
 import { Colors } from "../../../constants/Colors";
 import CategoryButton from "./filters/categoryButton";
-import { Divider, Heading, Skeleton } from "native-base";
 import { AdsText } from "./components/AdsText";
 import { SponsoredText } from "./components/sponsoredText";
 import FilterCategoryList from "./filters/filterCategoryList";
@@ -34,6 +33,9 @@ import useStoreCategories from "../hooks/useStoreCategories";
 import { ProductListCategoriesName } from "./categoryList.interface";
 import { blozomTalentState } from "../../../redux/slices/bloomzonTalentSlice";
 import { router, useFocusEffect } from "expo-router";
+import Skeleton from "bloomzonlive/utils/skeleton";
+import { Divider } from "react-native-elements";
+import Heading from "util/custom/heading";
 
 const Invention = () => {
   const dispatch = useDispatch();
@@ -403,7 +405,6 @@ const [currentStyle,setCurrentStyle]=useState<LatestStyle>()
   ? [1, 2, 3, 4,5,6].map((_, i) => (
       <Skeleton
         key={i}
-        variant="rectangular"
         width={120} // Adjust width to match button size
         height={40} // Adjust height to match button size
         style={{ borderRadius: 5, marginHorizontal: 5,height:40 }}

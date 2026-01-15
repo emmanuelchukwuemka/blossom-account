@@ -7,7 +7,7 @@ import { Colors } from '../../../../../constants/Colors'
 import { formatToCamelCase } from '../../../../../logics/lib'
 import globStyle from '../../../../../glob/style'
 import MyButton from '../../../../../utils/button'
-import { Spinner } from 'native-base'
+import Spinner from 'util/custom/Spinner';
 
 const SharedProductsFromBrandsNav = () => {
     const {currentShoppingBrand}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)

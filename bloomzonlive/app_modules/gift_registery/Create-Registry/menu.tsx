@@ -6,7 +6,6 @@ import MenuListCard, { MenuListCardWithChildren } from "./menuListCard";
 import { Colors } from "../../../constants/Colors";
 import useEndpointData from "../../blozomSearch/Hooks/useEndpointData";
 import useUser from "../../blozomSearch/Hooks/useUser";
-import { useDisclose } from "native-base";
 import { useDispatch } from "react-redux";
 import { setCurrentRegistryData } from "../../../redux/slices/giftRegistrySlice";
 import AsyncStorage from "@react-native-async-storage/async-storage";

@@ -1,13 +1,11 @@
-import { View } from 'native-base';
 import React, { memo } from 'react';
 import { generateCountries } from '../staticData/countries.fake.data';
-import { Image, StyleSheet, TouchableOpacity } from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { Colors } from '../../../constants/Colors';
 
 
 import { ImageBackground} from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
-import { Button, IconButton, Text } from 'native-base';
 import globStyle, { width } from '../../../glob/style';
 import { BR } from '../../../utils/height';
 import { Country } from '../Hooks/useCountries';
@@ -17,6 +15,7 @@ import {useDispatch} from 'react-redux'
 import { setBottomSheet, setBottomSheetComponent, setSelectedCountry } from '../../../redux/slices/blozomSearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
+import { View } from 'react-native';
 interface props{
 countries:Country[],
 item:culturalPresenter,

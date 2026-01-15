@@ -16,7 +16,6 @@ import {
 } from "./interface";
 import CategoryButton from "../store/filters/categoryButton";
 import GroupButton from "../store/filters/groupButtons";
-import { InfoIcon, Spinner } from "native-base";
 import NewPurchase from "./components/newPurchase";
 import useUser from "../../blozomSearch/Hooks/useUser";
 import MinorModerate from "./components/minorModerate";
@@ -52,6 +51,7 @@ import { setBottomSheet, setBottomSheetComponent } from "../../../redux/slices/b
 import getSimilarUsedProducts from "./hooks/getSimilarUsedProduct";
 import { setBrandSearchKeyword } from "../../../redux/slices/giftRegistrySlice";
 import { router, useFocusEffect } from "expo-router";
+import Spinner from "util/custom/Spinner";
 
 export type sizeType="EUROPE"| "ASIAN" | "STANDARD" | 'CHINA' | "UK" | "US"
 

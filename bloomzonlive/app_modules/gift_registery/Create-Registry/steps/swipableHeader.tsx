@@ -1,6 +1,5 @@
 import { TouchableOpacity } from "react-native";
 import { memo, useEffect, useMemo, useState } from "react";
-import { Box } from "native-base";
 import { useDispatch, useSelector } from "react-redux";
 
 import Step1 from "./step1";
@@ -13,6 +12,7 @@ import {
   blozomRegistryState,
   setCurrentStepIndex,
 } from "../../../../redux/slices/giftRegistrySlice";
+import Box from "util/custom/box";
 
 const RegistrySwipableHeadingTaps = () => {
   const dispatch = useDispatch();

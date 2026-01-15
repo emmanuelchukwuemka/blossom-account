@@ -1,9 +1,10 @@
-import { Text, View } from 'native-base';
 import React, { useState } from 'react'
 import { StyleSheet, TouchableHighlight } from 'react-native';
 import globStyle from '../../../glob/style';
 import { Colors } from '../../../constants/Colors';
 import { router } from 'expo-router';
+import { View } from 'react-native';
+import { Text } from 'react-native';
 export interface navProps{
     name:string,
     click:()=>void,

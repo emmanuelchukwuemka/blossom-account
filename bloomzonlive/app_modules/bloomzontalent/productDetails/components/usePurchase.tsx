@@ -12,7 +12,7 @@ import { BR } from "../../../../utils/height";
 import MyButton from "../../../../utils/button";
 import moment from "moment";
 import { formatToDollars } from "../../../../logics/format";
-import { Spinner } from "native-base";
+import Spinner from 'util/custom/Spinner';
 interface props {
   selected?: boolean;
   onSelectClick: () => void;

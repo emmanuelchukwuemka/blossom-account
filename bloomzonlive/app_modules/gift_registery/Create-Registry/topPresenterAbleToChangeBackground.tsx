@@ -11,10 +11,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { blozomRegistryState } from '../../../redux/slices/giftRegistrySlice';
 import { Colors } from '../../../constants/Colors';
 import { Feather } from '@expo/vector-icons';
-import { Spinner, useToast } from 'native-base';
 import { api } from '../../../configs/api';
 import { uploadImage } from '../../../logics/uploadImage';
 import { setBottomSheet, setBottomSheetComponent } from '../../../redux/slices/blozomSearchSlice';
+import Spinner from 'util/custom/Spinner';
 
 
 interface props{
@@ -28,7 +28,6 @@ const TopPresenterAbleToChangeBackground:React.FC<props> = ({showCamera,bg,showR
     (root: { blozomRegistry: blozomRegistryState }) => root.blozomRegistry
   );
   const [uploading,setUploading]=useState<boolean>(false);
-const toast=useToast()
   const [backgroundImage, setBackgroundImage] = useState(
     currentRegistryCategory?.image || ''
   );
@@ -53,12 +52,8 @@ const toast=useToast()
       await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permissionResult.granted) {
       // Alert.alert('Permission required', 'You need to enable permissions to upload an image.');
-      toast.show({
-          title:'Permission required',
-          variant: "subtle",
-          description: 'You need to enable permissions to upload an image.',
-        
-      })
+    
+      Alert.alert("Permission required","You need to enable permissions to upload an image.")
       return;
     }
 
