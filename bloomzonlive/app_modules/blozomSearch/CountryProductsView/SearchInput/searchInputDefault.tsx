@@ -90,7 +90,7 @@ setSearch(searchKeywordsOriginal);
 router.push("/talent-catch-screens/snap-product" as never)
   
 }}>
-<AntDesign size={18}color={Colors.darkGray} name='scan1'/>
+<AntDesign size={18}color={Colors.darkGray} name='scan'/>
 </TouchableOpacity>
 <TouchableOpacity onPress={()=>{
   

@@ -390,7 +390,7 @@ console.log("save video");
           toggleLike()
         }} style={styles.actionBtn}>
           {liking ? <ActivityIndicator size="small" color="#fff" /> : 
-          <AntDesign name={!liked? "hearto":"heart"} size={30} color={liked?'red':"#fff"} />
+          <AntDesign name={!liked? "heart":"heart"} size={30} color={liked?'red':"#fff"} />
 }
           <Text style={styles.actionText}>{likes.length || streamItem?.likesCount}</Text>
         </TouchableOpacity>

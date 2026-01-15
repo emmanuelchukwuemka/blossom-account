@@ -14,7 +14,7 @@ const LiveHeader: React.FC<LiveHeaderProps> = ({ title, onBackPress,noEndStream 
     <View style={styles.container}>
       <View style={styles.LiveHeader}>
         <TouchableOpacity onPress={onBackPress} style={styles.closeButton}>
-          <AntDesign name="arrowleft" size={25} color="#000" />
+          <AntDesign name="arrow-left" size={25} color="#000" />
         </TouchableOpacity>
         {!noEndStream && <TouchableOpacity
           style={styles.nextButton}

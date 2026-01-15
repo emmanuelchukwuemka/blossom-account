@@ -6,6 +6,7 @@
       productImage: 'https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=600&h=800&fit=crop',
       title: "Polo Republica Men's Rubber Badge Polo Shirt",
       price: 300,
+      productId: 1,
       size: 'Medium',
       likes: 272,
       comments: 23

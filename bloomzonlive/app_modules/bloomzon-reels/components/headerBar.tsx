@@ -9,7 +9,6 @@ interface HeaderBarProps {
   title: string;
   color?:string
 }
-
 const HeaderBar: React.FC<HeaderBarProps> = ({ title,color }) => {
   const Color = color || Colors.black;
 
@@ -32,9 +31,10 @@ const HeaderBar: React.FC<HeaderBarProps> = ({ title,color }) => {
       router.push("/bloomzon-reels/selectInterest");
 
     }}> 
-      <AntDesign name="appstore-o" size={24} color={Colors.white} />
+      <AntDesign name="appstore-add" size={24} color={Colors.white} />
     </TouchableOpacity>
     <TouchableOpacity onPress={()=>{
+      //create post
      Alert.alert("Comming soon","This module is on the way")
 }}>
       <Feather name="plus-square" size={24} color={Colors.white} />

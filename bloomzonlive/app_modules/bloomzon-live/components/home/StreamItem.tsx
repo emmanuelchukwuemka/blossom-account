@@ -3,7 +3,7 @@ import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { bloomzon_live_stream } from "../../types/bloomzonlive.types";
 import { height, width } from "../../../../glob/style";
 import { router } from "expo-router";
-import { AntDesign } from "@expo/vector-icons";
+import { AntDesign, Ionicons } from "@expo/vector-icons";
 
 interface Props {
   item: bloomzon_live_stream;
@@ -58,7 +58,7 @@ router.push({
 
 
         <View style={styles.playButton}>
-          <AntDesign name="caretright" size={25} color="white" />
+         <Ionicons name="play" size={25} color="white" />
         </View>
 
         </View>
