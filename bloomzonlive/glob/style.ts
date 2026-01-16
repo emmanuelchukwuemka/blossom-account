@@ -339,7 +339,19 @@ const globStyle = StyleSheet.create({
     textYellow: {
       color: 'yellow',
     },
-  
+   button: {
+    width: "100%",
+    backgroundColor: "#FF7A00",
+    paddingVertical: 14,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+
     // Border Radius
     borderRadius5: {
       borderRadius: 5,

@@ -4,6 +4,7 @@ import { AntDesign, Feather, Ionicons } from "@expo/vector-icons";
 import globStyle from "../../../glob/style";
 import { Colors } from "../../../constants/Colors";
 import { router } from "expo-router";
+import useUser from "bloomzonlive/hooks/useUser";
 
 interface HeaderBarProps {
   title: string;
@@ -11,7 +12,7 @@ interface HeaderBarProps {
 }
 const HeaderBar: React.FC<HeaderBarProps> = ({ title,color }) => {
   const Color = color || Colors.black;
-
+  const {user}=useUser();
   return (<>
   <StatusBar barStyle={'light-content'} backgroundColor={Color} />
   <View style={styles.header}>
@@ -35,7 +36,8 @@ const HeaderBar: React.FC<HeaderBarProps> = ({ title,color }) => {
     </TouchableOpacity>
     <TouchableOpacity onPress={()=>{
       //create post
-     Alert.alert("Comming soon","This module is on the way")
+      if(!user)return Alert.alert("Error","You most login to create a post");
+     router.push("/posts/create-step1");
 }}>
       <Feather name="plus-square" size={24} color={Colors.white} />
     </TouchableOpacity>

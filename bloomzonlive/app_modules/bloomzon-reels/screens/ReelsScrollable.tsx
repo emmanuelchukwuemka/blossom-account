@@ -47,6 +47,7 @@ const fetchReels=async()=>{
   try{
     setError("");
 setLoading(true);
+console.log(bloomzonSellerAppApi.getUri());
 const res=await bloomzonSellerAppApi.get("/api/v1/reels/get-all-reels/");
 setReels(res.data.data.map((reel:any)=>{
   return {

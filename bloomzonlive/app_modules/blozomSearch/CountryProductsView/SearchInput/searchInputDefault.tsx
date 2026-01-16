@@ -42,7 +42,7 @@ setSearch(searchKeywordsOriginal);
   
   return (
     <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap10]}>
-{allowBack && <TouchableOpacity onPress={()=>router.back()}><FontAwesome5 name="arrow-back" color={Colors.darkGray} /></TouchableOpacity>}
+{allowBack && <TouchableOpacity style={{paddingLeft:10}} onPress={()=>router.back()}><Feather name="arrow-left" size={20} color={Colors.darkGray} /></TouchableOpacity>}
     
     <View style={[globStyle.flex,globStyle.alignCenter,globStyle.flexBetween,style.inputContainer,{
       maxWidth,
