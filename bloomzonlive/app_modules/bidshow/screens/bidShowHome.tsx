@@ -13,7 +13,7 @@ import { bloomzonlive_api } from '../../../configs/api';
 import { Colors } from '../../../constants/Colors';
 import { useFocusEffect } from 'expo-router';
 import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault';
-import PostFeeds from 'bloomzonlive/app_modules/Posts/PostFeeds';
+import PostFeeds from 'bloomzonlive/app_modules/Posts/screens/PostFeeds';
 const BidShowHome:React.FC = () => {
     const h=useNavHeight();
     const [bidShows,setBidShows]=useState<BidShow[]>([]);

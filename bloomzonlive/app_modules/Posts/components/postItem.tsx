@@ -1,43 +1,158 @@
-import { View, Text, TouchableOpacity, Image } from 'react-native'
-import React from 'react'
+import { View, Text, TouchableOpacity, Image, Alert, ActivityIndicator, Share } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Post } from '../types/post.types'
 import { StyleSheet } from 'react-native'
 import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors'
 import { formatToDollars } from 'bloomzonlive/logics/format'
-import { AntDesign, FontAwesome, FontAwesome5 } from '@expo/vector-icons'
+import { AntDesign, Entypo, FontAwesome, FontAwesome5 } from '@expo/vector-icons'
 import { formatToNaira, getTimeAgoString } from 'bloomzonlive/logics/lib'
 import MyButton from 'bloomzonlive/utils/button'
 import globStyle from 'bloomzonlive/glob/style'
 import { Colors } from 'bloomzonlive/constants/Colors'
 import { opacity } from 'react-native-reanimated/lib/typescript/Colors'
+import { ReelsComments } from 'bloomzonlive/app_modules/bloomzon-reels/types/reels.types'
+import { bloomzonSellerAppApi } from 'bloomzonlive/configs/sellerAppApi'
+import { CommonUser, User } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice'
+import useUser from 'bloomzonlive/hooks/useUser'
+import { getErrorMessage } from 'bloomzonlive/logics/date'
+import PostServices from '../screens/profile/posts.services'
+import * as Sharing from "expo-sharing";
+import * as FileSystem from "expo-file-system";
+import { router } from 'expo-router'
 
-const PostItem:React.FC<{item:Post,onAddToCart:(item:Post)=>void,isAddedToCart:boolean,isAddingToCart:boolean}> = ({item,onAddToCart,isAddedToCart,isAddingToCart}) => {
+const PostItem:React.FC<{onShowComments?:(item:Post)=>void,item:Post,onAddToCart?:(item:Post)=>void,isAddedToCart?:boolean,isAddingToCart?:boolean}> = ({item,onAddToCart,isAddedToCart,isAddingToCart,onShowComments}) => {
+const {user,token}=useUser();
 
-    const handleLike=async ()=>{
-        try{
 
-        }
-        catch(err:any){
+const [liked,setLiked]=useState<boolean>(false);
+const [likedIncluded,setLikedIncluded]=useState<boolean>(false);
 
-        }
+const [likeLoading,setLikeLoading]=useState<boolean>(false);
+
+
+
+
+const checkIfLiked=useCallback(async ()=>{
+  try{
+const res=await bloomzonSellerAppApi.post("/api/v1/reels/check-like/"+item.id,{
+  reelId:item.id,
+  userId:user?.id.toString()
+},{
+  headers:{
+    "Content-Type":"application/json",
+    "Authorization":`Bearer ${token}` 
+  }
+})
+setLiked(res?.data?.isLiked ? true:false);
+setLikedIncluded(true);
+// console.log(res.data.isLiked);
+  }
+  catch(err:any){
+    // console.log(err)
+  }
+},[user])
+ 
+
+  const toggleLike=useCallback(async ()=>{
+    try{
+      setLikeLoading(true);
+      if(liked){//unliking
+  const res=await bloomzonSellerAppApi.post("/api/v1/reels/unlike/"+item.id,{
+    reelId:item.uid,
+    userId:user?.id.toString()||""
+  },{
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":`Bearer ${token}` 
     }
+  });
+  //if success
+  setLikedIncluded(false);
+  setLiked(false);
+  if(item.likes>0)item.likes-=1;
+      PostServices.updatePost(item.uid,{likes:item.likes})
+      }
+      else{//liking
+        const res=await bloomzonSellerAppApi.post("/api/v1/reels/like/"+item.id,{
+    reelId:item.uid,
+    userId:user?.id.toString()||""
+  },{
+          headers:{
+            "Content-Type":"application/json",
+            "Authorization":`Bearer ${token}` 
+          }
+        });
+  item.likes+=1;
+        setLiked(true);
+        setLikedIncluded(true);
+      PostServices.updatePost(item.uid,{likes:item.likes})
+      }
+    }
+    catch(err:any){
+      console.error('like reel error',err.response.data)
+      setLiked(!liked);
+
+    }
+    finally{
+      setLikeLoading(false);
+    }
+  },[user,liked]);
+  
+    
     const handleComment=async ()=>{
         try{
-
+          router.push({
+            pathname:"/posts/comments",
+            params:{post:JSON.stringify(item)}
+          })
         }
         catch(err:any){
 
         }
-    }
-
-    const handleShare=async ()=>{
-        try{
-
-        }
-        catch(err:any){
-
+        finally{
+          //do nothing...
         }
     }
+
+const handleShare = async () => {
+  try {
+    const postUrl = `https://bloomzon.com/posts/${item.uid}`;
+    const message = `${item.title}\n\nView post on Bloomzon:\n${postUrl}`;
+// console.log()
+    // If image exists → download & share image
+    if (item.productImage || item.extraPostUrl) {
+      // const imageUrl = item.extraPostUrl || item.productImage;
+
+      // const fileUri = (FileSystem as any).cacheDirectory + "post-share.jpg";
+
+      // await (FileSystem as any).downloadAsync(imageUrl, fileUri);
+
+      // // Share image file
+      // await Sharing.shareAsync(fileUri, {
+      //   dialogTitle: item.title,
+      // });
+
+      // Then share text + link
+      await Share.share({
+        message,
+        url: postUrl,
+      });
+    } else {
+      // Text-only fallback
+      await Share.share({
+        message,
+        url: postUrl,
+      });
+    }
+  } catch (err: any) {
+    Alert.alert("Error", err.message || "Unable to share post");
+  }
+};
+
+
+    useEffect(()=>{
+checkIfLiked();
+    },[])
   return (
     <View key={item.id} style={styles.card}>
              {/* Header */}
@@ -81,9 +196,10 @@ const PostItem:React.FC<{item:Post,onAddToCart:(item:Post)=>void,isAddedToCart:b
                  <Text style={styles.statText}>{item.comments? item?.comments+" Comments":"Be the first to comment"}</Text>
                </View>
 
-<MyButton onPress={()=>{
+{onAddToCart && <MyButton onPress={()=>{
   !isAddedToCart && onAddToCart(item);
 }} style={{backgroundColor:Colors.primary,opacity:isAddedToCart || isAddingToCart?0.5:1}}><Text style={{color:"white"}}>{isAddingToCart ? "Adding...":isAddedToCart?"Added to cart":"Add to cart"}</Text></MyButton>
+}
                </View>
 
 
@@ -91,13 +207,13 @@ const PostItem:React.FC<{item:Post,onAddToCart:(item:Post)=>void,isAddedToCart:b
    
              {/* Actions */}
              <View style={styles.actions}>
-               <TouchableOpacity style={styles.actionButton} onPress={handleLike}>
+               <TouchableOpacity style={styles.actionButton} onPress={toggleLike}>
                  <Text style={styles.actionText}>
-                  <FontAwesome5 name="heart" fill size={20}/> Like</Text>
+                  {likeLoading ? <ActivityIndicator/>:liked ?<FontAwesome name={"heart"}  color={"#ff0000"} size={24} />: <FontAwesome name="heart-o" size={24}/>} Like</Text>
                </TouchableOpacity>
-               <TouchableOpacity style={styles.actionButton} onPress={handleComment}>
+               {onShowComments && <TouchableOpacity style={styles.actionButton} onPress={handleComment}>
                  <Text style={styles.actionText}><FontAwesome size={20} name="commenting-o"/> Comment</Text>
-               </TouchableOpacity>
+               </TouchableOpacity>}
                <TouchableOpacity style={styles.actionButton} onPress={handleShare}>
                  <Text style={styles.actionText}><AntDesign size={20} name="share-alt"/> Share</Text>
                </TouchableOpacity>
@@ -152,7 +268,7 @@ const styles = StyleSheet.create({
   },
   productImage: {
     width: '100%',
-    height: 500,
+    height: 400,
     backgroundColor: '#f0f0f0',
   },
   details: {

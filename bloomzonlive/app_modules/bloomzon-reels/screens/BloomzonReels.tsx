@@ -24,7 +24,7 @@ import { generateRequestId, getCurrentDateString, getMySqlTimestamp } from '../.
 import { bloomzonSellerAppApi } from '../../../configs/sellerAppApi'
 import { getErrorMessage, parse } from '../../../logics/date'
 import { useDispatch, useSelector } from 'react-redux'
-import { BloomzonTvAppState, setReplyComment } from '../../bloomzon-tv/redux-store/bloomzon-tv.slice'
+import { BloomzonTvAppState, CommonUser, setReplyComment } from '../../bloomzon-tv/redux-store/bloomzon-tv.slice'
 import ProductModal from '../components/ProductModal'
 import { Colors } from 'bloomzonlive/constants/Colors'
 export const SAMPLE_VIDEO_URL = ['https://res.cloudinary.com/dms52tipw/video/upload/v1738838462/ydacuejqtfaarmbg2o29.mp4',"https://www.w3schools.com/html/mov_bbb.mp4","https://www.appsloveworld.com/wp-content/uploads/2018/10/640.mp4",'https://res.cloudinary.com/dms52tipw/video/upload/v1746731938/tartqvhiyvttgv8ltcko.mp4','https://res.cloudinary.com/dms52tipw/video/upload/v1739192283/ssodgkybcxukhp9fhv6c.mp4']
@@ -138,7 +138,7 @@ console.log(res.data);
     console.log('like reel error',err)
     Alert.alert(getErrorMessage(err));
   }
-},[user]);
+},[user,liked]);
 
 const [postingComment,setPostingComment]=useState<string>("");
 const handleAddComment=useCallback(async (text:string)=>{
@@ -148,8 +148,8 @@ const handleAddComment=useCallback(async (text:string)=>{
 
     const comment={
     userId:user?.id.toString(),
-    profilePicture:user?.avatar||avater,
-    username:user?.name,
+    profilePicture:(user as CommonUser)?.picture||avater,
+    username:(user as any).name||((user as CommonUser)?.first_name +" "+(user as CommonUser).last_name),
     content:text,
     isStreamer: false,
     replyId:replyComment?replyComment.id:undefined,///if o replyied to someone

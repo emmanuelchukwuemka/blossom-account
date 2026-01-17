@@ -10,26 +10,24 @@ import {
   Alert,
   FlatList,
 } from 'react-native';
-import { listings } from './demodata';
-import { Post } from './types/post.types';
-import PostServices from './screens/profile/posts.services';
-import PostItem from './components/postItem';
+import { listings } from '../demodata';
+import { Post } from '../types/post.types';
+import PostServices from './profile/posts.services';
+import PostItem from '../components/postItem';
 import { useCartActions } from 'global-hooks/useCartsProductsActions';
 import useUser from 'bloomzonlive/hooks/useUser';
 import ProductService from 'services/products/productServices';
-import { SwapRetailProductToProduct } from '../blozomSearch/funcs/SwapReatailedToProduct';
+import { ReelsComments } from '../../bloomzon-reels/types/reels.types';
 
 const PostFeeds: React.FC = () => {
   const {user}=useUser();
   const {addProduct:AddProductToCert,productIdsInCart,cart}=useCartActions(Number(user?.id));
+const [currentPost,setCurrentPost]=useState<Post | null>(null);
+const [showComments,setShowComments]=useState<boolean>(false);
 
-  console.log(productIdsInCart);
 
   
-  const handleAction = () => {
-    Alert.alert('Coming Soon!',"This feature is still under development");
-  };
-
+  
   const [posts,setPosts]=useState<Post[]>([]);
   const [error,setError]=useState<string>("");
   const fetchPosts=async ()=>{
@@ -79,6 +77,10 @@ setAddingToCartIndex(undefined)
   showsVerticalScrollIndicator={false}
   renderItem={({ item,index }) => (
     <PostItem 
+    onShowComments={(item)=>{
+      setCurrentPost(item)
+      setShowComments(true)
+    }}
     isAddingToCart={index===addingToCardIndex}
     onAddToCart={()=>{
       handleAddToCart(item);

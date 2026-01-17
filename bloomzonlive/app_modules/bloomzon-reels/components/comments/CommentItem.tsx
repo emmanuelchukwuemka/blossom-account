@@ -1,13 +1,12 @@
 import React, { memo, useState } from "react";
 import { View, Text, StyleSheet, Image, TouchableOpacity, ActivityIndicator } from "react-native";
-import { AntDesign } from "@expo/vector-icons";
+import { AntDesign, FontAwesome } from "@expo/vector-icons";
 import { ReelsComments } from "./comments.types";
 import Skeleton from "../../../../utils/skeleton";
 import { bloomzonSellerAppApi } from "../../../../configs/sellerAppApi";
 import useUser from "../../../../hooks/useUser";
 import { height, width } from "../../../../glob/style";
 import { parse } from "../../../../logics/date";
-import colors from "native-base/lib/typescript/theme/base/colors";
 
 interface Props {
   item: ReelsComments;
@@ -67,7 +66,7 @@ setLikes(res.data)
     {!item?.loading ? <TouchableOpacity disabled={liking} onPress={()=>{
       handleLike();
     }} style={{ display:'flex',justifyContent:"center",alignItems:'center',padding:10,width:50,height:50,borderRadius:25,backgroundColor:'#edebf4ff' }}>
-     {liking ? <ActivityIndicator/>:<AntDesign name={likes.includes(user?.id?.toString()||"")?"heart":"hearto"} size={20} />}
+     {liking ? <ActivityIndicator/>:<FontAwesome name={likes.includes(user?.id?.toString()||"")?"heart":"heart-o"} size={20} />}
       {likes.length && <Text>{likes.length}</Text>}
     </TouchableOpacity>:<Skeleton width={width*0.1} height={20} />}
   </View>

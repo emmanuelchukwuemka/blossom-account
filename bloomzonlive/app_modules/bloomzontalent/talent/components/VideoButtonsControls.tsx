@@ -85,7 +85,7 @@ const [likeStatus,setLikeStatus]=useState<"like" | "dislike">()
         },
       },
       {
-        icon: <AntDesign style={{ fontSize: 20 }} name={likeStatus=='like' ? "like1":'like2'} />,
+        icon: <AntDesign style={{ fontSize: 20 }} name={likeStatus=='like' ? "like":'like'} />,
         name: "Like",
         click: () => {
           if(!likedVideos?.includes(CurrentSession?.id?.toString()||"")){
@@ -98,7 +98,7 @@ const [likeStatus,setLikeStatus]=useState<"like" | "dislike">()
         },
       },
       {
-        icon: <AntDesign style={{ fontSize: 20 }} name={likeStatus=='dislike' ? "dislike1":'dislike2'} />,
+        icon: <AntDesign style={{ fontSize: 20 }} name={likeStatus=='dislike' ? "dislike":'dislike'} />,
         name: "Not for me",
         click: () => {
        
