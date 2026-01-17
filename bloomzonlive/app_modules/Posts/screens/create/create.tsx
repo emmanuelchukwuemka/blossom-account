@@ -7,7 +7,7 @@ import SearchInputDefault from "bloomzonlive/app_modules/blozomSearch/CountryPro
 import useNavHeight from "bloomzonlive/hooks/useNavHeight";
 import { GENERAL } from "bloomzonlive/app_modules/bloomzon-trueview/constant/colors";
 import * as ImagePicker from "expo-image-picker";
-// import * as DocumentPicker from "expo-document-picker";
+import * as DocumentPicker from "expo-document-picker";
 
 const CreatePostBody = () => {
   const height=useNavHeight();
@@ -65,17 +65,17 @@ const CreatePostBody = () => {
 
   // 📁 Pick any file
   const chooseFile = async () => {
-    // const result = await DocumentPicker.getDocumentAsync({
-    //   type: "image/*",
-    //   copyToCacheDirectory: true,
-    // });
+    const result = await DocumentPicker.getDocumentAsync({
+      type: "image/*",
+      copyToCacheDirectory: true,
+    });
 
-    // if (!result.canceled) {
-    //   const file = result.assets[0].uri;
-    //   setSelectedFile(file);
-    //   continuePost(file);
-    // }
-    Alert.alert("Coming Soon!","This feature is still under development");
+    if (!result.canceled) {
+      const file = result.assets[0].uri;
+      setSelectedFile(file);
+      continuePost(file);
+    }
+    // Alert.alert("Coming Soon!","This feature is still under development");
   };
 
   return (

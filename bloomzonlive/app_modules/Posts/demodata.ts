@@ -34,3 +34,8 @@
       comments: 42
     }
   ];
+
+
+
+
+  export const user_avatar="https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg"

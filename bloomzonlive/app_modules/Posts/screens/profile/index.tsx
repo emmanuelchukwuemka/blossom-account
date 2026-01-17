@@ -1,11 +1,19 @@
 import { View, Text, Image, TouchableOpacity, ScrollView, StyleSheet, Dimensions } from 'react-native'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault'
 import useNavHeight from 'bloomzonlive/hooks/useNavHeight'
 import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors'
 import { Colors } from 'bloomzonlive/constants/Colors'
 import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
+import Spinner from 'util/custom/Spinner'
+import globStyle from 'bloomzonlive/glob/style'
+import { getErrorMessage } from 'bloomzonlive/logics/date'
+import PostProfileServices from './profile.services'
+import useUser from 'bloomzonlive/hooks/useUser'
+import { PostProfile  as PostProfileProps} from '../../types/post.types'
+import MyButton from 'bloomzonlive/utils/button'
+import { CommonUser } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice'
 
 const { width } = Dimensions.get('window');
 
@@ -48,10 +56,39 @@ const PostProfile: React.FC = () => {
   const height = useNavHeight();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState('posts');
+  const [loading,setLoading]=useState<boolean>(true);
+  const [error,setError]=useState<string>("");
+  const [profile,setProfile]=useState<PostProfileProps>();
+  const {user}=useUser();
 
+  const fetchProfileDetails=async (userId:string)=>{
+    try{
+      setError("");
+      setLoading(true);
+      const data=await PostProfileServices.getProfileByUserId(userId,user as CommonUser);
+      if(data)setProfile(data);
+      else {
+      setError("Profile data not found please try again")
+      }
+    }
+    catch(err:any){
+setError(getErrorMessage(err));
+    }
+    finally{
+      setLoading(false);
+    }
+  }
   const handleEditProfile = () => {
     router.push('/posts/edit-profile'); // Adjust path as needed
   };
+
+
+useEffect(()=>{
+  if(user){
+    fetchProfileDetails(user?.id.toString());
+  }
+},[user]);
+
 
   return (
     <View style={{ flex: 1, backgroundColor: GENERAL }}>
@@ -59,7 +96,26 @@ const PostProfile: React.FC = () => {
       <SearchInputDefault allowBack />
       <View style={{ height: 20 }} />
       <View style={{ backgroundColor: Colors.white, flex: 1 }}>
-        <ScrollView showsVerticalScrollIndicator={false}>
+        {loading ?<View style={[{flex:1},globStyle.flexItem,globStyle.flexCenter]}>
+          
+          <Spinner size={30}/>
+          </View>:error? <View style={[
+{flex:1,backgroundColor:Colors.white},
+  globStyle.flexItem,
+  globStyle.alignCenter,
+  globStyle.flexCenter
+]}>
+<View>
+  <Text style={{
+    padding:10
+  }}>
+    {error}
+  </Text>
+  <MyButton onPress={()=>{
+   if(user) fetchProfileDetails(user?.id.toString() as string);
+  }} style={{backgroundColor:Colors.yellow,borderRadius:10}}><Text style={{color:"white"}}>Retry</Text></MyButton>
+</View>
+</View>:<ScrollView showsVerticalScrollIndicator={false}>
           {/* Cover Photo */}
           <View style={styles.coverContainer}>
             <View style={styles.coverPhoto}>
@@ -164,7 +220,7 @@ const PostProfile: React.FC = () => {
               <Text style={styles.emptyText}>No reviews yet</Text>
             </View>
           )}
-        </ScrollView>
+        </ScrollView>}
       </View>
     </View>
   );

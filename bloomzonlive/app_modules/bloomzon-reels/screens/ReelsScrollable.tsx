@@ -10,6 +10,7 @@ import { BloomzonReels } from '../types/reels.types';
 import { bloomzonlive_api } from '../../../configs/api';
 import { getErrorMessage, parse } from '../../../logics/date';
 import { bloomzonSellerAppApi, bloomzonSellerAppServerUrl } from '../../../configs/sellerAppApi';
+import MyButton from 'bloomzonlive/utils/button';
 // import { useVideoPreloader } from '../hooks/useVideoPreloader';
 // import { useCatchFilesToLocal } from '../hooks/catchFilesLocally';
 
@@ -24,12 +25,7 @@ const [reels,setReels]=useState<BloomzonReels[]>([])
   viewAreaCoveragePercentThreshold: 80, // percentage of item visible on screen before it is considered "viewable"
 };
 // const {localUris,ready,setReels:setReelsForCatching,clearAll}=useCatchFilesToLocal();
-useEffect(()=>{
-console.log(reels.length)
-if(reels.length > 0){
-// setReelsForCatching(reels);
-}
-},[reels])
+
 const [activeIndex,setActiveIndex]=useState<number>();
 
 const onViewableItemsChanged = useRef(({ viewableItems }:any) => {
@@ -42,12 +38,11 @@ const onViewableItemsChanged = useRef(({ viewableItems }:any) => {
 }).current;
 //task fetch reels from db
 
-const [error,setError]=useState<string>("");
+let [error,setError]=useState<string>("");
 const fetchReels=async()=>{
   try{
     setError("");
 setLoading(true);
-console.log(bloomzonSellerAppApi.getUri());
 const res=await bloomzonSellerAppApi.get("/api/v1/reels/get-all-reels/");
 setReels(res.data.data.map((reel:any)=>{
   return {
@@ -69,15 +64,8 @@ setLoading(false);
 useEffect(()=>{
   fetchReels();
 },[])
-if(error)return <View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1,backgroundColor:Colors.white}]}>
-  <View>
-<Text style={{color:Colors.red||"red",fontSize:20,fontStyle:"italic",textAlign:"center"} as any}>{error}</Text>
-<Button onPress={fetchReels} title="Retry" />
-</View>
-  </View>
-if(loading)return <View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1,backgroundColor:Colors.white}]}>
-    <ActivityIndicator size={20} color={Colors.yellow}/>
-</View>
+
+
 
   return (
     
@@ -92,7 +80,15 @@ if(loading)return <View  style={[globStyle.flexItem,globStyle.alignCenter,globSt
             <HeaderBar title="Bloomzon Reels"  />
           {/* <Button title='clear all catched vidoes' onPress={clearAll}></Button> */}
             
-{/* {[1,2,3,4,5,6,7,8,9]} */}
+{loading ? <View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1,backgroundColor:"#131111ff"}]}>
+    <ActivityIndicator size={30} color={Colors.white}/>
+</View>:error ? 
+<View  style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,{flex:1}]}>
+  <View>
+<Text style={{color:Colors.red||"#d05757ff",fontSize:16,fontStyle:"italic",textAlign:"center",padding:10} as any}>{error}</Text>
+<MyButton style={{width:"100%",backgroundColor:"white",borderRadius:30,color:"white"}} onPress={fetchReels}><Text style={{color:Colors.black}}>{"Retry"}</Text></MyButton>
+</View>
+  </View>:
 <View style={{ flex: 1,backgroundColor:Colors.white }}>
   <FlatList
     data={reels}
@@ -113,7 +109,7 @@ onEndReached={()=>{
      onViewableItemsChanged={onViewableItemsChanged}
   viewabilityConfig={viewabilityConfig}
   />
-</View>
+</View>}
 
 
             </View>
