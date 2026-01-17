@@ -8,6 +8,7 @@ import useNavHeight from "bloomzonlive/hooks/useNavHeight";
 import { GENERAL } from "bloomzonlive/app_modules/bloomzon-trueview/constant/colors";
 import * as ImagePicker from "expo-image-picker";
 import * as DocumentPicker from "expo-document-picker";
+import globStyle from "bloomzonlive/glob/style";
 
 const CreatePostBody = () => {
   const height=useNavHeight();
@@ -112,6 +113,18 @@ const CreatePostBody = () => {
   onTakePhoto={takePhotoOrVideo}
   onChooseImageFile={chooseFile}
   />
+
+  <TouchableOpacity
+  onPress={()=>{
+    router.push("/posts/profile");
+  }}
+  style={[globStyle.button,{
+    backgroundColor:GENERAL,
+    marginTop:10
+  }]}
+  >
+    <Text style={globStyle.buttonText}>My Posts</Text>
+  </TouchableOpacity>
 
     </View>
     </View>

@@ -11,14 +11,11 @@ export default class PostProfileServices {
     user?:CommonUser
   ): Promise<PostProfile | null> {
     try {
-      console.log("looking profile....")
       const { data } = await api.get(`/posts/profile/v1/${userId}`);
-      console.log({data});
       return data;
     } catch (err: any|AxiosResponse) {
     if(err.response.data.message?.split(" ").join("_").toLowerCase()=="profile_not_found"){
       //create and return 
-      console.log("creating new ... profile to return..",user)
   return  (await PostProfileServices.createProfile({
     user: userId,
     profilePic: user?.picture||user_avatar,
@@ -65,7 +62,7 @@ export default class PostProfileServices {
       const res = await api.put(`/posts/profile/v1/${uid}`, data);
       return res.data;
     } catch (err: any) {
-      // console.error("updateProfile error:", err);
+       console.error("updateProfile error:", err.response.data);
       return null;
     }
   }

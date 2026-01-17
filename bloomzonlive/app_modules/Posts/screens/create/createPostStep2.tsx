@@ -28,6 +28,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { formatToNaira } from 'bloomzonlive/logics/lib';
 import { AxiosError } from 'axios';
 import { getErrorMessage } from 'bloomzonlive/logics/date';
+import { CommonUser } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice';
 
 const CreateSuccess: React.FC = () => {
   const height = useNavHeight();
@@ -74,7 +75,7 @@ setCurrentOperation("uploading...")
       setCurrentOperation("publishing...")
       const postData: Post | any = {
         user: user?.id.toString(),
-        userImage: user?.avatar || "https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg",
+        userImage: (user as CommonUser).picture || "https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg",
         productImage: selectedProduct.productMedia[0]?.url || fileUrl ,
         productId: selectedProduct.id,
         extraVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",

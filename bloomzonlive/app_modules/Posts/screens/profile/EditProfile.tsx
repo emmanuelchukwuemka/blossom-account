@@ -1,100 +1,97 @@
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Alert } from 'react-native'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault'
 import useNavHeight from 'bloomzonlive/hooks/useNavHeight'
 import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors'
 import { Colors } from 'bloomzonlive/constants/Colors'
-import { useRouter } from 'expo-router'
+import { useLocalSearchParams, useRouter } from 'expo-router'
+import { PostProfile } from '../../types/post.types'
+import { parse } from 'bloomzonlive/logics/date'
+import PostProfileServices from './profile.services'
+import Spinner from 'util/custom/Spinner'
 
-// Mock profile data
-const mockProfile = {
-  id: 1,
-  uid: 'user_12345',
-  user: 'Imobighe',
-  profilePic: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop',
-  profileCover: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800&h=200&fit=crop',
-  followers: [],
-  following: Array(15).fill('user_'),
-  reviews: [],
-  location: '',
-  occupation: 'Bloomzon Shopping Association',
-  publicName: 'Imobighe',
-};
 
-interface PostProfile {
-  id: number;
-  uid: string;
-  user: string;
-  profilePic: string;
-  profileCover: string;
-  followers: string[];
-  following: string[];
-  reviews: { user: string; text: string; createdAt: string; updatedAt: string }[];
-  location: string;
-  occupation: string;
-  publicName: string;
-}
+
 
 const EditProfile: React.FC = () => {
   const height = useNavHeight();
   const router = useRouter();
 
+  const {profile:data}=useLocalSearchParams();
+  const [profile,setProfile]=useState<PostProfile>(parse(data as any))
+
+
+  useEffect(()=>{
+if(data && !profile){
+  setProfile(parse(data));
+}
+  },[data]);
+
   const [formData, setFormData] = useState({
-    publicName: mockProfile.publicName,
-    publicInfo: '',
-    occupation: mockProfile.occupation,
-    location: mockProfile.location,
+    publicName: profile.publicName,
+    publicInfo: profile?.publicInfo||"",
+    occupation: profile.occupation,
+    location: profile.location,
   });
 
   const handleChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  const [saving,setSaving]=useState<boolean>(false);
+
   const handleSave = async () => {
+    try{
+    setSaving(true);
     // Prepare data to submit to endpoint
-    const profileData: PostProfile = {
-      id: mockProfile.id,
-      uid: mockProfile.uid,
-      user: mockProfile.user,
-      profilePic: mockProfile.profilePic,
-      profileCover: mockProfile.profileCover,
-      followers: mockProfile.followers,
-      following: mockProfile.following,
-      reviews: mockProfile.reviews,
+    const profileData: Partial<PostProfile> = {
       location: formData.location,
       occupation: formData.occupation,
+      publicInfo:formData?.publicInfo,
       publicName: formData.publicName,
-    };
 
-    // Log data for debugging
-    console.log('Profile data to submit:', JSON.stringify(profileData, null, 2));
+    }
+    const res=await PostProfileServices.updateProfile(profile?.uid,profileData);
+    if(res){
+      Alert.alert("Success","Profile details updated successfully",[
+        {
+          text:"Finished",
+          isPreferred:true,
+          onPress:()=>{
+            router.replace("/posts/profile")
+          }
+        },{
+          text:"Keep editing",
+          onPress:()=>{
+            
+          }
+        }
+      ]);
+    }
+else{
 
-    // TODO: Replace with actual API call
-    // try {
-    //   const response = await fetch('YOUR_ENDPOINT_URL', {
-    //     method: 'POST',
-    //     headers: {
-    //       'Content-Type': 'application/json',
-    //     },
-    //     body: JSON.stringify(profileData),
-    //   });
-    //   const result = await response.json();
-    //   if (response.ok) {
-    //     Alert.alert('Success', 'Profile updated successfully!');
-    //     router.back();
-    //   }
-    // } catch (error) {
-    //   Alert.alert('Error', 'Failed to update profile');
-    // }
+}
+    }
+    catch{
+      Alert.alert("Failed to save changes","Unabled to save your profile changes",[
+        {
+          text:"Try again",
+          onPress:()=>{
+            handleSave();
+          }
+        },
+        {
+          text:"later",
+          onPress:()=>{
+            
+          }
+        }
+      ]);
+    }
+    finally{
+      setSaving(false)
+    }
 
-    // For now, show alert with data
-    Alert.alert(
-      'Profile Data Ready',
-      JSON.stringify(profileData, null, 2),
-      [
-        { text: 'OK', onPress: () => router.back() }
-      ]
-    );
   };
 
   const handlePrivacySettings = () => {
@@ -182,10 +179,13 @@ const EditProfile: React.FC = () => {
 
           {/* Save Button */}
           <TouchableOpacity 
-            style={styles.saveButton}
+            style={[styles.saveButton,{
+              opacity:saving?  0.5:1
+            }]}
             onPress={handleSave}
           >
-            <Text style={styles.saveButtonText}>Save</Text>
+            {saving ? <Text>{"Saving..."}<Spinner size={20}/></Text>:<Text style={styles.saveButtonText}>Save</Text>}
+
           </TouchableOpacity>
 
           <View style={{ height: 40 }} />

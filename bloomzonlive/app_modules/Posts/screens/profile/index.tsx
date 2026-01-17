@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity, ScrollView, StyleSheet, Dimensions } from 'react-native'
+import { View, Text, Image, TouchableOpacity, ScrollView, StyleSheet, Dimensions, ImageBackground, Alert, ActivityIndicator, FlatList } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault'
 import useNavHeight from 'bloomzonlive/hooks/useNavHeight'
@@ -11,46 +11,15 @@ import globStyle from 'bloomzonlive/glob/style'
 import { getErrorMessage } from 'bloomzonlive/logics/date'
 import PostProfileServices from './profile.services'
 import useUser from 'bloomzonlive/hooks/useUser'
-import { PostProfile  as PostProfileProps} from '../../types/post.types'
+import { Post, PostProfile  as PostProfileProps} from '../../types/post.types'
 import MyButton from 'bloomzonlive/utils/button'
 import { CommonUser } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice'
-
+import handleSelectPhoto from 'util/func/selectPhoto'
+import { uploadImage } from 'bloomzonlive/logics/uploadImage'
+import PostServices from './posts.services'
+import ProfilePostCardItem from './profilePostCardItem'
 const { width } = Dimensions.get('window');
 
-// Mock data
-const mockProfile = {
-  id: 1,
-  uid: 'user_12345',
-  user: 'Imobighe',
-  profilePic: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop',
-  profileCover: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800&h=200&fit=crop',
-  followers: [],
-  following: Array(15).fill('user_'),
-  reviews: [],
-  location: '',
-  occupation: 'Bloomzon Shopping Association',
-  publicName: 'Imobighe',
-};
-
-const mockPosts = [
-  {
-    id: 1,
-    uid: 'user_12345',
-    user: 'Imobighe',
-    userImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop',
-    productImage: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=400&fit=crop',
-    productId: 101,
-    extraVideoUrl: '',
-    extraPostUrl: '',
-    title: 'Null',
-    price: 0,
-    size: '',
-    likes: 319,
-    comments: 0,
-    updatedAt: new Date().toISOString(),
-    createdAt: new Date().toISOString()
-  }
-];
 
 const PostProfile: React.FC = () => {
   const height = useNavHeight();
@@ -60,7 +29,33 @@ const PostProfile: React.FC = () => {
   const [error,setError]=useState<string>("");
   const [profile,setProfile]=useState<PostProfileProps>();
   const {user}=useUser();
+  const [updatingCover,setUpdatingCover]=useState<boolean>(false);
+  const [selectedCoverPhoto,setSelectedCoverPhoto]=useState<string>("");
+  const [selectedProfilePicture,setSelectedProfilePicture]=useState<string>("");
+  const [loadingPosts,setLoadingPosts]=useState<boolean>(true);
+  const [posts,setPosts]=useState<Post[]>([]);
+  const [likes,setLikes]=useState<number>(0);
 
+  const [loadingPostsError,setLoadingPostsError]=useState<string>("");
+const fetchPosts=async (userId:string)=>{
+  try{
+    setLoadingPosts(true);
+setLoadingPostsError("");
+const data=await PostServices.getPostByUserId(userId);
+setPosts(data);
+if(Array.isArray(data)){
+  data.map((p)=>{
+    setLikes((oldLike)=>oldLike+(p.likes||0))
+  })
+}
+  }
+  catch(err:any){
+setLoadingPostsError(getErrorMessage(err));
+  }
+  finally{
+setLoadingPosts(false);
+  }
+}
   const fetchProfileDetails=async (userId:string)=>{
     try{
       setError("");
@@ -79,15 +74,71 @@ setError(getErrorMessage(err));
     }
   }
   const handleEditProfile = () => {
-    router.push('/posts/edit-profile'); // Adjust path as needed
+    router.push({pathname:'/posts/edit-profile',
+      params:{profile:JSON.stringify(profile)}
+    }); // Adjust path as needed
   };
 
 
 useEffect(()=>{
   if(user){
     fetchProfileDetails(user?.id.toString());
+    fetchPosts(user.id.toString());
   }
 },[user]);
+
+//sync uploaad
+useEffect(()=>{
+if(selectedCoverPhoto && profile){
+  (async ()=>{
+try{
+setUpdatingCover(true);
+const {url}=await uploadImage(selectedCoverPhoto);
+const updatedProfile=await PostProfileServices.updateProfile(profile?.uid,{
+  profileCover:url
+});
+if(updatedProfile){
+  setProfile(updatedProfile);
+  setSelectedCoverPhoto("")
+}
+}
+catch(err:any){
+
+}
+finally{
+  setUpdatingCover(false);
+}
+  })()
+}
+},[selectedCoverPhoto,profile]);
+const [updatingProfilePic,setUpdatingProfilePic]=useState<boolean>(false);
+useEffect(()=>{
+if(selectedProfilePicture && profile){
+  (async ()=>{
+try{
+
+setUpdatingProfilePic(true);
+const {url}=await uploadImage(selectedProfilePicture);
+const updatedProfile=await PostProfileServices.updateProfile(profile?.uid,{
+  profilePic:url
+});
+if(updatedProfile){
+  setProfile(updatedProfile);
+  setSelectedProfilePicture("")
+}
+}
+catch(err:any){
+Alert.alert("Something went wrong","Failed to update profile photo for your post profile please try again!")
+}
+finally{
+setUpdatingProfilePic(false);
+}
+  })()
+}
+},[selectedProfilePicture,profile]);
+
+
+
 
 
   return (
@@ -115,37 +166,50 @@ useEffect(()=>{
    if(user) fetchProfileDetails(user?.id.toString() as string);
   }} style={{backgroundColor:Colors.yellow,borderRadius:10}}><Text style={{color:"white"}}>Retry</Text></MyButton>
 </View>
-</View>:<ScrollView showsVerticalScrollIndicator={false}>
+</View>:<FlatList showsVerticalScrollIndicator={false}  data={[1]}
+renderItem={()=>{
+  return <>
+  
+ 
           {/* Cover Photo */}
           <View style={styles.coverContainer}>
-            <View style={styles.coverPhoto}>
-              <TouchableOpacity style={styles.coverCameraButton}>
-                <Ionicons name="camera" size={24} color="white" />
+            <ImageBackground source={{uri:selectedCoverPhoto||profile?.profileCover}} style={[styles.coverPhoto,{
+            
+            }]}>
+              <TouchableOpacity onPress={()=>{
+                if(updatingCover)return
+                handleSelectPhoto(setSelectedCoverPhoto,[2,1]);
+              }} style={styles.coverCameraButton}>
+                {updatingCover ? <Spinner color='white' size={24}/>:<Ionicons name="camera" size={24} color="white" />}
+
               </TouchableOpacity>
-            </View>
+            </ImageBackground>
 
             {/* Profile Picture */}
             <View style={styles.profilePicContainer}>
               <Image
-                source={{ uri: mockProfile.profilePic }}
+                source={{ uri: selectedProfilePicture||profile.profilePic }}
                 style={styles.profilePic}
               />
-              <TouchableOpacity style={styles.profileCameraButton}>
-                <Ionicons name="camera" size={20} color="white" />
+              <TouchableOpacity onPress={()=>{
+                if(updatingProfilePic)return
+                handleSelectPhoto(setSelectedProfilePicture);
+              }} style={styles.profileCameraButton}>
+                {updatingProfilePic ? <ActivityIndicator size={20} color={"white"}/>:<Ionicons name="camera" size={20} color="white" />}
               </TouchableOpacity>
             </View>
           </View>
 
           {/* Profile Info */}
           <View style={styles.profileInfo}>
-            <Text style={styles.userName}>{mockProfile.user}</Text>
-            <Text style={styles.occupation}>{mockProfile.occupation}</Text>
+            <Text style={styles.userName}>{profile.publicName}</Text>
+            <Text style={styles.occupation}>{profile.occupation}</Text>
 
             {/* Action Buttons */}
             <View style={styles.buttonContainer}>
-              <TouchableOpacity style={styles.createReviewButton}>
+              {/* <TouchableOpacity style={styles.createReviewButton}>
                 <Text style={styles.createReviewText}>Create review</Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
               <TouchableOpacity 
                 style={styles.editProfileButton}
                 onPress={handleEditProfile}
@@ -157,15 +221,15 @@ useEffect(()=>{
             {/* Stats */}
             <View style={styles.statsContainer}>
               <View style={styles.statItem}>
-                <Text style={styles.statNumber}>0</Text>
+                <Text style={styles.statNumber}>{likes}</Text>
                 <Text style={styles.statLabel}>Likes</Text>
               </View>
               <View style={styles.statItem}>
-                <Text style={styles.statNumber}>0</Text>
+                <Text style={styles.statNumber}>{profile?.followers?.length}</Text>
                 <Text style={styles.statLabel}>Followers</Text>
               </View>
               <View style={styles.statItem}>
-                <Text style={styles.statNumber}>{mockProfile.following.length}</Text>
+                <Text style={styles.statNumber}>{profile.following.length}</Text>
                 <Text style={styles.statLabel}>Following</Text>
               </View>
             </View>
@@ -193,26 +257,26 @@ useEffect(()=>{
 
           {/* Posts Grid */}
           {activeTab === 'posts' && (
-            <View style={styles.postsGrid}>
-              {mockPosts.map((post) => (
-                <View key={post.id} style={styles.postItem}>
-                  <Image
-                    source={{ uri: post.productImage }}
-                    style={styles.postImage}
-                  />
-                  <TouchableOpacity style={styles.moreButton}>
-                    <Ionicons name="ellipsis-vertical" size={20} color="#666" />
-                  </TouchableOpacity>
-                  <View style={styles.postOverlay}>
-                    <Text style={styles.postTitle}>{post.title}</Text>
-                    <View style={styles.likesContainer}>
-                      <Ionicons name="heart" size={16} color="white" />
-                      <Text style={styles.likesText}>{post.likes}</Text>
-                    </View>
-                  </View>
-                </View>
-              ))}
-            </View>
+            <>
+            {loadingPostsError && <View>
+              <Text style={[{fontStyle:"italic",textAlign:"center",padding:14}]}>{loadingPostsError}</Text>
+              </View>}
+              {loadingPosts && <View style={[globStyle.padding10,globStyle.flexItem,globStyle.flexCenter]}>
+                <ActivityIndicator/></View>}
+       
+           <FlatList
+  data={posts}
+  keyExtractor={(item, index) => index.toString()}
+  numColumns={2}
+  showsVerticalScrollIndicator={false}
+  columnWrapperStyle={{
+    justifyContent: "space-between", // spacing between the two items
+  }}
+  renderItem={({ item }) => (
+    <ProfilePostCardItem post={item} />
+  )}
+/>
+            </>
           )}
 
           {activeTab === 'reviews' && (
@@ -220,7 +284,8 @@ useEffect(()=>{
               <Text style={styles.emptyText}>No reviews yet</Text>
             </View>
           )}
-        </ScrollView>}
+        </>}}/>}
+        
       </View>
     </View>
   );
@@ -414,3 +479,5 @@ const styles = StyleSheet.create({
 });
 
 export default PostProfile;
+
+export const postProfileStyle=styles;

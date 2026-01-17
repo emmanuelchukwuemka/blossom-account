@@ -24,6 +24,7 @@ export interface PostProfile{
     uid:string,
     user: string;
     profilePic: string;
+    publicInfo?:string,
     profileCover: string;
     followers:string[],
     following:string[],
