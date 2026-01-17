@@ -19,7 +19,7 @@ import { Colors } from 'bloomzonlive/constants/Colors';
 import globStyle from 'bloomzonlive/glob/style';
 import { Divider } from 'react-native-elements';
 import useUser from 'bloomzonlive/hooks/useUser';
-import { Post } from '../../types/post.types';
+import { Post, PostProfile } from '../../types/post.types';
 import { RetailedProduct } from 'bloomzonlive/app_modules/blozomSearch/staticData/products.interface';
 import { uploadImage } from 'bloomzonlive/logics/uploadImage';
 import { api } from 'bloomzonlive/configs/api';
@@ -29,6 +29,7 @@ import { formatToNaira } from 'bloomzonlive/logics/lib';
 import { AxiosError } from 'axios';
 import { getErrorMessage } from 'bloomzonlive/logics/date';
 import { CommonUser } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice';
+import PostProfileServices from '../profile/profile.services';
 
 const CreateSuccess: React.FC = () => {
   const height = useNavHeight();
@@ -45,6 +46,18 @@ const CreateSuccess: React.FC = () => {
 
   const [fetchingProducts,setFetchingProducts]=useState<boolean>(false);
   const [fetchProductError,setFetchProductError]=useState<string>("");
+
+  const [profile,setProfile]=useState<PostProfile>();
+   const fetchProfileDetails=async (userId:string)=>{
+      try{
+        const data=await PostProfileServices.getProfileByUserId(userId,user as CommonUser);
+        if(data)setProfile(data);
+      }
+      catch{
+      }
+    }
+    
+    console.log(profile)
   const fetchProducts = async () => {
     try {
       console.log("fetching products");
@@ -62,7 +75,8 @@ const CreateSuccess: React.FC = () => {
 
   useEffect(() => {
     fetchProducts();
-  }, []);
+    if(user)fetchProfileDetails(user?.id.toString() as string);
+  }, [user]);
 
   const submit = async () => {
     try {
@@ -75,9 +89,11 @@ setCurrentOperation("uploading...")
       setCurrentOperation("publishing...")
       const postData: Post | any = {
         user: user?.id.toString(),
-        userImage: (user as CommonUser).picture || "https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg",
+        userImage: profile ? profile?.profilePic:(user as CommonUser).picture || "https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg",
         productImage: selectedProduct.productMedia[0]?.url || fileUrl ,
+        userName:profile? profile?.publicName : (user as CommonUser).first_name+" "+(user as CommonUser).first_name,
         productId: selectedProduct.id,
+        productCurrency:selectedProduct?.currency?.code,
         extraVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         extraPostUrl: fileUrl,
         title: postTitle ||selectedProduct.name,

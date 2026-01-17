@@ -11,9 +11,9 @@ import { BidShow } from '../types/types';
 import { getErrorMessage } from '../../../logics/date';
 import { bloomzonlive_api } from '../../../configs/api';
 import { Colors } from '../../../constants/Colors';
-import ListingFeed from '../../Posts/feedsDemo';
 import { useFocusEffect } from 'expo-router';
 import SearchInputDefault from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault';
+import PostFeeds from 'bloomzonlive/app_modules/Posts/PostFeeds';
 const BidShowHome:React.FC = () => {
     const h=useNavHeight();
     const [bidShows,setBidShows]=useState<BidShow[]>([]);
@@ -83,7 +83,7 @@ useFocusEffect(useCallback(()=>{
 
 
 </>       }<View style={{height:30}}/>
-{!loading && <ListingFeed/>}
+{<PostFeeds/>}
 
         </View>
 

@@ -1,5 +1,5 @@
+import { Product } from './../bloomzonlive/app_modules/app.interface';
 import { RetailedProduct } from "bloomzonlive/app_modules/blozomSearch/staticData/products.interface";
-import { Product } from "bloomzonlive/app_modules/types/product.interface";
 import { Alert } from "react-native";
 import {
   useAddToCartMutation,
@@ -19,22 +19,33 @@ export const useCartActions = (userId: number) => {
   const productIdsInCart = cart.map((item: any) => item.product_id);
 
   /** ➕ Add or increase quantity */
-  const addProduct = async (product: Product) => {
+  const addProduct = async (product: Product | RetailedProduct) => {
     try{
-      const payload = {
-      product_id: Number(product.id),
-      product_title: product.title,
-      product_image: Array.isArray(product.images) ? product.images[0]: (product.images as any).split(",")[0],
-      product_price: product.price,
+      const isRetailed=(product as RetailedProduct)?.base_price
+      const retailedProduct=(product as RetailedProduct);
+      const payload = isRetailed ? {
+    product_id:retailedProduct?.id,
+      product_title: retailedProduct?.name,
+      product_image: retailedProduct?.productMedia?.[0]?.url,
+      product_price: retailedProduct?.base_price,
+      product_variation: retailedProduct?.variants, 
+      quantity: 1
+
+      }:
+      {
+      product_id: Number((product as Product).id),
+      product_title: (product as Product).title,
+      product_image: Array.isArray((product as Product).images) ? (product as Product).images[0]: ((product as Product).images as any).split(",")[0],
+      product_price: (product as Product).price,
       product_variation: [], 
       quantity: 1
     }
-    const exists = cart.find((i: any) => i.productId === product.id);
+    const exists = cart.find((i: any) => i.productId === (product as Product).id);
 
     if (exists) {
       await updateQuantity({
         userId,
-        productId: product.id,
+        productId: (product as Product).id,
         type: "increment",
       });
     } else {

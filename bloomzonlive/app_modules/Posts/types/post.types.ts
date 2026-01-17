@@ -10,6 +10,8 @@ export interface Post {
   productId: number;
   extraVideoUrl: string;
   extraPostUrl: string;
+  userName:string,
+  productCurrency:string,
   title: string;
   price: number;
   size: string;

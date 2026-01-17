@@ -20,7 +20,6 @@ import PostServices from './posts.services'
 import ProfilePostCardItem from './profilePostCardItem'
 const { width } = Dimensions.get('window');
 
-
 const PostProfile: React.FC = () => {
   const height = useNavHeight();
   const router = useRouter();

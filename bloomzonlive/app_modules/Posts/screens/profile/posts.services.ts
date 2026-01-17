@@ -10,13 +10,22 @@ export default class PostServices {
   ): Promise<Post[] | null> {
     try {
       const { data:{data} } = await api.get(`/posts/${userId}/user`);
-      return data;
+      return data?.reverse();
     } catch (err: any|AxiosResponse) {
         console.log(err.response.data);
       return []
     }
 }
-
+  static async getAll(
+  ): Promise<Post[] | null> {
+    try {
+      const { data:{data} } = await api.get(`/posts/all`);
+      return data?.reverse();
+    } catch (err: any|AxiosResponse) {
+        console.log(err.response.data);
+      return []
+    }
+}
 
 
   static async createPost(

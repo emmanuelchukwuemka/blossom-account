@@ -1,4 +1,5 @@
-  export const listings = [
+//@deprecated listings
+export const listings = [
     {
       id: 1,
       user: 're__inspired',
