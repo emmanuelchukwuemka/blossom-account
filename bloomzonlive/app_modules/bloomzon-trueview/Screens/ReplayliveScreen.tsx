@@ -22,7 +22,7 @@ export default function ReplayliveScreen () {
   const slideAnim = useRef(new Animated.Value(300)).current;
   const [contactVisible, setContactVisible] = useState(false);
   const [moreVisible, setMoreVisible] = useState(false);
-
+console.log("live screen mounted..")
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowPopup(true);
@@ -265,7 +265,7 @@ export default function ReplayliveScreen () {
         </View>
 
         {/* Popup card (bottom) */}
-        {showPopup && (
+        {/* {showPopup && (
           <Animated.View
             style={[
               styles.popupContainer,
@@ -315,7 +315,7 @@ export default function ReplayliveScreen () {
               </Text>
             </TouchableOpacity>
           </Animated.View>
-        )}
+        )} */}
 
         {/* Contact modal */}
         <ContactusModal
@@ -325,6 +325,7 @@ export default function ReplayliveScreen () {
         />
         {/* More Actions modal */}
         <MoreActionsModal
+        item={{} as any}
           visible={moreVisible}
           onClose={() => setMoreVisible(false)}
         />

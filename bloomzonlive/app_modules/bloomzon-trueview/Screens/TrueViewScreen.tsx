@@ -18,6 +18,7 @@ import { GENERAL, PRIMARY_COLOR } from "../constant/colors";
 import Icon from "react-native-vector-icons/FontAwesome";
 import Inspiration from "../components/Inspiration";
 import useNavHeight from "bloomzonlive/hooks/useNavHeight";
+import SearchInputDefault from "bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault";
 
 const TrueViewScreen = () => {
   const [selectedTab, setSelectedTab] = useState("Inspiration");
@@ -41,9 +42,12 @@ const TrueViewScreen = () => {
      <StatusBar backgroundColor={GENERAL} barStyle="light-content" />
           <View style={{height:h}}/>
        {/* Search Header */}
-      <View style={styles.searchInput}>
-        <Header />
-      </View>
+       <View style={{padding:10}}>
+
+      <SearchInputDefault />
+       </View>
+    
+
     <FlatList 
       refreshControl={
         <RefreshControl
@@ -52,6 +56,7 @@ const TrueViewScreen = () => {
           tintColor="#000"
         />
       }
+
       style={styles.container}
       showsVerticalScrollIndicator={false}
       data={[1]}
@@ -97,13 +102,13 @@ return(
       </View>
 
       {/* Show Following Component */}
-      {selectedTab === "Following" ? (
+      {!refreshing ? selectedTab === "Following" ? (
         <Following refreshing={refreshing} />
       ) : selectedTab === "LiveScreen" ? (
         <LiveScreen />
       ) : (
        <Inspiration/>
-      )}
+      ):<View style={{flex:1,backgroundColor:"white"}}></View>}
 </>
 )
       }}

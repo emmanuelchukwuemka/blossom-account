@@ -204,6 +204,9 @@ if(res.data.data){
           keyExtractor={(item) => item?.id?.toString()}
           numColumns={2}
           contentContainerStyle={styles.grid}
+          onRefresh={()=>{
+            filterData("hottopics")
+          }}
           showsVerticalScrollIndicator={false}
         />
       )}
