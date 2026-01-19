@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native'
 import React from 'react'
-import { Ionicons } from '@expo/vector-icons'
+import { FontAwesome, Ionicons } from '@expo/vector-icons'
 import { TrueViewStream } from '../types/trueview.types';
 import { truncateString } from '../../../logics/date';
 import { formatNumberToReadable } from '../../../logics/lib';
@@ -50,7 +50,7 @@ const JustForYouCard:React.FC<{item:TrueViewStream}> = ({item}:{item:TrueViewStr
                         <Text style={styles.userText}>{item?.profile?.pageName||item?.profile?.fullName }</Text>
                       </View>
                       <View style={styles.likes}>
-                        <Ionicons name="heart-outline" size={14} color="#555" />
+                        <FontAwesome name="thumbs-o-up" size={14} color="#555" />
                         <Text style={styles.likeCount}>{formatNumberToReadable(item?.likesCount)}</Text>
                       </View>
                     </View>

@@ -29,6 +29,8 @@ import { Colors } from "../../../constants/Colors";
 import Skeleton from "../../../utils/skeleton";
 import { useLocalSearchParams } from "expo-router";
 import useNavHeight from "bloomzonlive/hooks/useNavHeight";
+import { useCartActions } from "global-hooks/useCartsProductsActions";
+import ProductService from "services/products/productServices";
 
 
 const SelectedProducts = ({ navigation }: any) => {
@@ -42,6 +44,8 @@ const [liked,setLiked]=useState<boolean>(false);
     const [products,setProducts]=useState<Product[]>([]);
     const [error,setError]=useState<string>("")
     const {user,token}=useUser();
+    const {addProduct,productIdsInCart,cart}=useCartActions(Number(user?.id.toString()||"0"));
+
 const [selectedProducts, setSelectedProducts] = useState<number[]>([]);
 
 const toggleSelectProduct = (id: number) => {
@@ -111,13 +115,21 @@ useEffect(()=>{
 
 const startOrder=async ()=>{
   try{
-if(selectedProducts.length>0)return Alert.alert("Select product","Please select at least one product to order");
+if(selectedProducts.length<=0)return Alert.alert("Select product","Please select at least one product to order");
+if(!user){
+  Alert.alert("Login","Please login to complete this action");
+  return
+}
+const all=await Promise.all(selectedProducts.map(async (pid)=>{
+const product=await ProductService.getRetailerProductById(pid);
+await addProduct(product as any)
+}))
 
     Alert.alert("Ordering","passing "+selectedProducts.length+" products to order screen");
 
   }
   catch(err:any){
-    
+    Alert.alert("Add to cart Failed",getErrorMessage(err))
   }
   finally{
 

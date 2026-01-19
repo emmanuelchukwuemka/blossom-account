@@ -318,10 +318,11 @@ export default function ReplayliveScreen () {
         )}
 
         {/* Contact modal */}
-        {/* <ContactusModal
+        <ContactusModal
+        store={{} as any}
           visible={contactVisible}
           onClose={() => setContactVisible(false)}
-        /> */}
+        />
         {/* More Actions modal */}
         <MoreActionsModal
           visible={moreVisible}
