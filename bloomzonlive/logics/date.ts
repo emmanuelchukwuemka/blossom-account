@@ -1,5 +1,32 @@
 import moment from "moment";
-import { RenderHTMLSource } from "react-native-render-html";
+
+
+
+
+export function safeParseObjectProps<T extends Record<string, any>>(obj: T): T {
+  const parsed: any = {};
+
+  for (const [key, value] of Object.entries(obj)) {
+    if (typeof value === "string") {
+      const trimmed = value.trim();
+      // check if looks like JSON array or object
+      if (
+        (trimmed.startsWith("{") && trimmed.endsWith("}")) ||
+        (trimmed.startsWith("[") && trimmed.endsWith("]"))
+      ) {
+        try {
+          parsed[key] = JSON.parse(trimmed);
+          continue;
+        } catch (e) {
+          // invalid JSON, keep original
+        }
+      }
+    }
+    parsed[key] = value;
+  }
+
+  return parsed;
+}
 
 export const generateTimePricing = () => {
     const intervals = [];

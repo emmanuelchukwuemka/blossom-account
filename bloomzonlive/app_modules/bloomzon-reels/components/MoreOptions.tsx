@@ -12,38 +12,79 @@ import BottomNavHeading from "../../../utils/bottomNavHeading2";
 
 import BlockSeller from "./BlockSeller";
 import { useFocusEffect } from "expo-router";
+import { BloomzonReels } from "../types/reels.types";
+import { bloomzonSellerAppApi } from "bloomzonlive/configs/sellerAppApi";
+import { safeParseObjectProps } from "bloomzonlive/logics/date";
+import useUser from "bloomzonlive/hooks/useUser";
 
 interface Props {
   showModal: boolean;
+  reel:BloomzonReels
   setShowModal: (show: boolean) => void;
 }
 
-const MoreOptions: React.FC<Props> = ({ showModal, setShowModal }) => {
+const MoreOptions: React.FC<Props> = ({ showModal, setShowModal,reel}) => {
   const [currentScreen, setCurrentScreen] = useState<'home' | 'report' | 'block'>("home");
+const {user,token}=useUser();
 
+  const updateReel=async (moreOptions:Object)=>{
+    try{
+      if(!user?.id)return Alert.alert("Error","You must login to perform this action");
+ const res = await bloomzonSellerAppApi.put(
+        "/api/v1/reels/edit-reel/"+reel?.id,
+        {moreOptions:{...safeParseObjectProps(moreOptions)},
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+    }
+    catch(err:any){
+      console.log(err);
+    }
+  }
 
   const userIsNotInterested=async()=>{
     try{
+      if(!reel)return
     setShowModal(false);
-  
+reel.moreOptions.notInterested=[...(reel.moreOptions.notInterested || []),{reason:"not interested",userId:user?.id.toString(),createdAt:new Date().toISOString()}]
+await updateReel(reel.moreOptions)
 Alert.alert("Success","Your report has been submitted")
     }
     catch(err:any){
-console.log(err);
+      console.log(err);
+      Alert.alert("Error","Something went wrong please try again")
     }
   }
 
   const reportWidthReason=async (report:string)=>{
     try{
+       if(!reel)return
       //send to api 
-      console.log(report);
-Alert.alert("Success","Your report has been submitted")
+reel.moreOptions.notInterested=[...(reel.moreOptions.notInterested || []),{reason:report,userId:user?.id.toString(),createdAt:new Date().toISOString()}]
+await updateReel(reel.moreOptions)
+Alert.alert("Success","Your report has been submitted");
     }
-    catch(Err:any){
-      console.log(Err);
+    catch(err:any){
+      Alert.alert("Error","Something went wrong please try again")
     }
   }
 
+  const handleBlock=async ()=>{
+    try{
+       if(!reel)return
+      //send to api 
+reel.moreOptions.blockedBy=[...(reel.moreOptions.blockedBy || []),user?.id.toString()]
+await updateReel(reel.moreOptions)
+Alert.alert("Success","Your report has been submitted");
+    }
+    catch(err:any){
+      Alert.alert("Error","Something went wrong please try again")
+    }
+  }
 
   useFocusEffect(useCallback(()=>{
     return ()=>{
@@ -77,7 +118,9 @@ Alert.alert("Success","Your report has been submitted")
        {currentScreen==="report" && <ReportReasonSheet onSelect={(reason) => {
         reportWidthReason(reason);
        }} />}
-       {currentScreen==="block" && <BlockSeller onCancel={()=>{
+       {currentScreen==="block" && <BlockSeller onBlock={()=>{
+        handleBlock()
+       }} onCancel={()=>{
         setCurrentScreen('home');
        }}/>}
         </View>

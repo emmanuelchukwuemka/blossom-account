@@ -9,20 +9,15 @@ import { formatToNaira, getTimeAgoString } from 'bloomzonlive/logics/lib'
 import MyButton from 'bloomzonlive/utils/button'
 import globStyle from 'bloomzonlive/glob/style'
 import { Colors } from 'bloomzonlive/constants/Colors'
-import { opacity } from 'react-native-reanimated/lib/typescript/Colors'
-import { ReelsComments } from 'bloomzonlive/app_modules/bloomzon-reels/types/reels.types'
 import { bloomzonSellerAppApi } from 'bloomzonlive/configs/sellerAppApi'
-import { CommonUser, User } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice'
 import useUser from 'bloomzonlive/hooks/useUser'
-import { getErrorMessage } from 'bloomzonlive/logics/date'
 import PostServices from '../screens/profile/posts.services'
-import * as Sharing from "expo-sharing";
-import * as FileSystem from "expo-file-system";
+
 import { router } from 'expo-router'
 
 const PostItem:React.FC<{onShowComments?:(item:Post)=>void,item:Post,onAddToCart?:(item:Post)=>void,isAddedToCart?:boolean,isAddingToCart?:boolean}> = ({item,onAddToCart,isAddedToCart,isAddingToCart,onShowComments}) => {
 const {user,token}=useUser();
-
+// console.log(item.uid,item.title);
 
 const [liked,setLiked]=useState<boolean>(false);
 const [likedIncluded,setLikedIncluded]=useState<boolean>(false);
@@ -45,7 +40,7 @@ const res=await bloomzonSellerAppApi.post("/api/v1/reels/check-like/"+item.id,{
 })
 setLiked(res?.data?.isLiked ? true:false);
 setLikedIncluded(true);
-// console.log(res.data.isLiked);
+//  console.log(res.data.isLiked);
   }
   catch(err:any){
     // console.log(err)
@@ -69,8 +64,15 @@ setLikedIncluded(true);
   //if success
   setLikedIncluded(false);
   setLiked(false);
-  if(item.likes>0)item.likes-=1;
-      PostServices.updatePost(item.uid,{likes:item.likes})
+
+  if(item.likes>0){
+          PostServices.updatePost(item.id.toString(),{likes:item.likes-1}).catch((err)=>{
+        console.error(err.response.data);
+
+      })
+    item.likes-=1;
+     
+    }
       }
       else{//liking
         const res=await bloomzonSellerAppApi.post("/api/v1/reels/like/"+item.id,{
@@ -82,10 +84,14 @@ setLikedIncluded(true);
             "Authorization":`Bearer ${token}` 
           }
         });
+           PostServices.updatePost(item.id.toString(),{likes:item.likes+1}).catch((err)=>{
+        console.error(err);
+
+      })
   item.likes+=1;
         setLiked(true);
         setLikedIncluded(true);
-      PostServices.updatePost(item.uid,{likes:item.likes})
+   
       }
     }
     catch(err:any){
@@ -153,6 +159,10 @@ const handleShare = async () => {
     useEffect(()=>{
 checkIfLiked();
     },[])
+
+
+    console.log(item.comments);
+    
   return (
     <View key={item.id} style={styles.card}>
              {/* Header */}
@@ -182,7 +192,7 @@ checkIfLiked();
                <Text style={styles.title}>{item.title}</Text>
                <View style={styles.priceRow}>
                  <Text style={styles.price}>{item?.productCurrency.toUpperCase()=="NGN" ? formatToNaira(item.price,true):item?.productCurrency.toUpperCase()=="USD" ? formatToDollars(item.price):formatToNaira(item.price,false)}</Text>
-                 <Text style={styles.size}>Size: {item.size}</Text>
+                 <Text style={styles.size}>Category: {item.size}</Text>
                </View>
 
 
@@ -211,7 +221,7 @@ checkIfLiked();
                  <Text style={styles.actionText}>
                   {likeLoading ? <ActivityIndicator/>:liked ?<FontAwesome name={"heart"}  color={"#ff0000"} size={24} />: <FontAwesome name="heart-o" size={24}/>} Like</Text>
                </TouchableOpacity>
-               {onShowComments && <TouchableOpacity style={styles.actionButton} onPress={handleComment}>
+               {<TouchableOpacity style={styles.actionButton} onPress={handleComment}>
                  <Text style={styles.actionText}><FontAwesome size={20} name="commenting-o"/> Comment</Text>
                </TouchableOpacity>}
                <TouchableOpacity style={styles.actionButton} onPress={handleShare}>

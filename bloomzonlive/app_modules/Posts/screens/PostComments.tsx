@@ -25,6 +25,7 @@ import CommentList from 'bloomzonlive/app_modules/bloomzon-reels/components/comm
 import CommentInput from 'bloomzonlive/app_modules/bloomzon-reels/components/comments/CommentInput';
 import { AlphaToNumerics } from 'util/func/AlphaToNumerics';
 import { useDispatch, useSelector } from 'react-redux';
+import PostServices from './profile/posts.services';
 
 const PostComments:React.FC= () => {
     const {post:postData}=useLocalSearchParams();
@@ -36,11 +37,12 @@ const PostComments:React.FC= () => {
   const { replyComment } = useSelector(
     (root: { bloomzontv: BloomzonTvAppState }) => root.bloomzontv
   );
- const loadComments=async ()=>{
+ const loadComments=async (noCommentsLoading?:boolean)=>{
         try{
-            setLoadingComments(true);
+            if(noCommentsLoading)setLoadingComments(true);
           const res=await bloomzonlive_api.get("/comments/"+AlphaToNumerics(post?.uid));
-           setComments(res.data.comments);
+           setComments(res.data.comments.reverse());
+          if(post && post.comments !== res.data.comments.length) PostServices.updatePost(post.id.toString(),{comments:res.data.comments.length})
         }
         catch(err:any){
           console.log('get comments err',err.response.data);
@@ -65,7 +67,6 @@ const PostComments:React.FC= () => {
        if(replyComment){
         dispatch(setReplyComment(null));
        }
-        setComments([...comments,data as any])
         const res=await bloomzonlive_api.post("/comments/",{
           ...data
         },{
@@ -73,6 +74,9 @@ const PostComments:React.FC= () => {
             "Authorization":"Bearer "+token
           }
         })
+// console.log(res.data);
+       loadComments(true);
+        
         if(Platform.OS==="android")ToastAndroid.show("Comment posted successfully",ToastAndroid.SHORT);
         else{
            Alert.alert("Success",'Comment posted successfully.');
@@ -105,6 +109,8 @@ if(post){
 }
 },[post])
    
+
+
 const h=useNavHeight();
   return (
      <View style={{flex:1,backgroundColor:GENERAL}}>

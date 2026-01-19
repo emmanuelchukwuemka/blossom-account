@@ -25,7 +25,9 @@ export interface BloomzonReels {
     hideLikeCount:boolean,
     productIds:string,
         videoUrl: string,
-        videoCoverImageUrl:string
+        videoCoverImageUrl:string,
+        blockedBy?:string[],
+        notInterested?:{reason:string,createdAt:string,userId:string}[]
     };
     likesCount: number;
     viewsCount: number;

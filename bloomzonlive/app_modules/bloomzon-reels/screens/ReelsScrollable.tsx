@@ -108,6 +108,14 @@ onEndReached={()=>{
 
      onViewableItemsChanged={onViewableItemsChanged}
   viewabilityConfig={viewabilityConfig}
+
+
+
+  removeClippedSubviews
+  windowSize={3}
+  maxToRenderPerBatch={2}
+  initialNumToRender={1}
+  updateCellsBatchingPeriod={50}
   />
 </View>}
 

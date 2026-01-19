@@ -27,6 +27,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { BloomzonTvAppState, CommonUser, setReplyComment } from '../../bloomzon-tv/redux-store/bloomzon-tv.slice'
 import ProductModal from '../components/ProductModal'
 import { Colors } from 'bloomzonlive/constants/Colors'
+import ProductService from 'services/products/productServices'
+import ProductsRenderOnModal from 'bloomzonlive/app_modules/bloomzon-live/components/ProductsRederOnModal'
+import { RetailedProduct } from 'bloomzonlive/app_modules/blozomSearch/staticData/products.interface'
 export const SAMPLE_VIDEO_URL = ['https://res.cloudinary.com/dms52tipw/video/upload/v1738838462/ydacuejqtfaarmbg2o29.mp4',"https://www.w3schools.com/html/mov_bbb.mp4","https://www.appsloveworld.com/wp-content/uploads/2018/10/640.mp4",'https://res.cloudinary.com/dms52tipw/video/upload/v1746731938/tartqvhiyvttgv8ltcko.mp4','https://res.cloudinary.com/dms52tipw/video/upload/v1739192283/ssodgkybcxukhp9fhv6c.mp4']
 export const avater="https://res.cloudinary.com/dms52tipw/image/upload/v1756304073/images_rcaw3p.png"
 const BloomzonReelComponent:React.FC<{isActive:boolean,item:BloomzonReels}> = ({isActive,item}) => {
@@ -44,8 +47,35 @@ const [viewed,setViewed]=useState<boolean>(false);
 const {user,token}=useUser();
 const [loadingComments,setLoadingComments]=useState<boolean>(false);
 const {replyComment} = useSelector((root:{bloomzontv:BloomzonTvAppState})=>root.bloomzontv);
+
+const [reelProductsModal,setReelProductsModal]=useState<boolean>(false)
+const [showAllProducts,setShowAllProducts]=useState<boolean>(false);
+const [allProducts,setAllProducts]=useState<Product[]>([]);
+const [loadingAllProducts,setLoadingAllProducts]=useState<boolean>(false);
+const [allProductsError,setAllProductsError]=useState<string>("");
 const dispatch=useDispatch();
 
+const fetchAllProducts=async ()=>{
+  try{
+    setAllProductsError("")
+    setLoadingAllProducts(true);
+     const UserId=products?.[0]?.sellerId;
+    if(!UserId)return;
+ const res=await bloomzonlive_api.get("/product/seller/"+UserId, {
+      headers:{
+        Authorization: `Bearer ${token}`
+      }
+    })
+    if(res?.data?.data && res?.data?.data?.length>0)setAllProducts(res.data.data);
+    // console.log(res.data)
+  }
+  catch(err:any){
+setAllProductsError(getErrorMessage(err))
+  }
+  finally{
+    setLoadingAllProducts(false);
+  }
+}
 const getReelComments=useCallback(async ()=>{
   try{
     setLoadingComments(true);
@@ -324,11 +354,20 @@ setCommentModal(true);
         // },
         {
             value: 'Start Order',
-            icon: <AntDesign name="inbox" size={24} color={Colors.white} />
+            icon: <AntDesign name="inbox" size={24} color={Colors.white} />,
+            onPress:()=>{
+
+setReelProductsModal(true);
+          }
         },
         {
             value: "All",
-            icon: <AntDesign name="shopping-cart" size={24} color={Colors.white} />
+            icon: <AntDesign name="shopping-cart" size={24} color={Colors.white} />,
+            onPress:()=>{
+              fetchAllProducts();
+              setShowAllProducts(true);
+              setReelProductsModal(true);
+            }
         },
         {
           onPress:()=>{
@@ -343,13 +382,21 @@ const [fetchingProduct,setFetchingProduct]=useState<boolean>(true);
 const fetchProducts=async ()=>{
   try{
     setFetchingProduct(true);
-    const data=(typeof parse(item.moreOptions).productIds=='string'?parse(item.moreOptions).productIds:JSON.stringify(parse(item.moreOptions).productIds));
+    const data=parse(item.productIds)?.length >0? parse(item?.productIds):(typeof parse(item.moreOptions).productIds=='string'?parse(item.moreOptions).productIds:JSON.stringify(parse(item.moreOptions).productIds));
 
 if(data && data?.length==0 && !data)return setFetchingProduct(false);
+console.log(data);
 const res=await bloomzonlive_api.get("/product-ids/"+data);
 // setProducts(res.data.data);
-// console.log(res.data)
+console.log(res.data)
 if(res?.data?.data && res?.data?.data?.length>0)setProducts(res.data.data);
+//test
+if(data?.[0])ProductService.getRetailerProductById(data?.[0]).then((res:any)=>{
+  console.log(res);
+}).catch((err)=>{
+  console.log(err);
+});
+
   }
   catch(err:any){
 //  console.error('error fetching reels products',{err});
@@ -366,11 +413,11 @@ const init=()=>{
 }
 
 useEffect(()=>{
-if(user)init();
+if(user && item)init();
 else{
   console.log("user not found could not initialized.")
 }
-},[user]);
+},[user,item]);
 
 const insets = useSafeAreaInsets();
 const statusBarHeight=insets.top
@@ -451,7 +498,7 @@ if(!e?.images)return <></>
                     </View>
                 </View>
             </View>
-            <MoreOptions setShowModal={setShowMoreOptions} showModal={showMoreOptions} />
+            <MoreOptions reel={item} setShowModal={setShowMoreOptions} showModal={showMoreOptions} />
 
 
                     {!loading && <VideoView
@@ -490,6 +537,15 @@ contentPosition={{dy:-(statusBarHeight*2),dx:0}}
 product={selectedProduct as Product}
 visible={showProductModal}
 onClose={() => setShowProductModal(false)}
+/>
+
+<ProductsRenderOnModal
+products={showAllProducts ? allProducts:products}
+open={reelProductsModal}
+error={allProductsError}
+loading={loadingAllProducts}
+onClose={() => setReelProductsModal(false)}
+
 />
 </>
     )

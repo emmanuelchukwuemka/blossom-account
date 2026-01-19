@@ -28,21 +28,23 @@ const BloomzonTVScreen: React.FC = () => {
     const [showCommentModal,setShowCommentModal]=useState<boolean>(false);
     const [tab,setTab] = useState<'live1' | 'live2'>("live1")
     const [showSearch,setShowSearch]=useState<boolean>(false)
-    const fetchAiringSession=async ()=>{
+
+    const fetchAiringSession=async (passed?:boolean)=>{
         // Fetch airing session data
         setSelectedProduct(undefined);
         setLoadingProduct(true);
         try{
 const req_token=await AsyncStorage.getItem('token');
-const response = await bloomzonlive_api.get("/tv/current-airing-session",{
+const response = await bloomzonlive_api.get("/tv/current-airing-session"+(passed ? "?passed=true":""),{
     headers:{
         Authorization:"Bearer "+req_token
     }
 })
-setAiringSession(response.data.data);
+   setAiringSession(Array.isArray(response.data.data) ? response.data.data[0] : response.data.data);
+
         }
         catch(error){
-            console.log(error);
+            console.log("fetching error,....",error);
 setError(getErrorMessage(error));
         }
     }
@@ -53,7 +55,7 @@ try{
     setLoadingProduct(true)
 const req_token=await AsyncStorage.getItem('token');
     console.log("loading products with ids...",airingSession?.productIds)
-const response = await bloomzonlive_api.get("/tv/airing-session/search-product-ids/"+JSON.stringify(airingSession?.productIds),{
+const response = await bloomzonlive_api.get("/product-ids/"+JSON.stringify(airingSession?.productIds),{
     headers:{
         Authorization:"Bearer "+req_token
     }
@@ -61,7 +63,7 @@ const response = await bloomzonlive_api.get("/tv/airing-session/search-product-i
  setProducts(response.data.data)
 }
 catch(err:any){
-  console.log(err);
+  console.error(err);
   console.log(getErrorMessage(err));
 setError(getErrorMessage(err));
 }
@@ -105,11 +107,14 @@ const req_token=await AsyncStorage.getItem('token');
 useEffect(()=>{
   if(tab=="live1"){
 console.log("load content normal...")
+    fetchAiringSession();
+
   }
   else{
     console.log("load deferent content")
+    fetchAiringSession(true);
+
   }
-    fetchAiringSession();
     fetchPassedAirings();
 },[tab]);
 const nav=useNavHeight();
@@ -119,7 +124,9 @@ const nav=useNavHeight();
       <View style={{height:nav,backgroundColor:Colors.color}}/>
       <HeaderBar title="Bloomzon TV" onSearchTab={()=>setShowSearch(true)} />
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {(loadingPassedAiring || !airingSession) ? <Skeleton
+
+
+        {(loadingPassedAiring) ? <Skeleton
         width={"100%"}
         height={200}
         />: <LiveVideoCard onCommentIconClick={() => setShowCommentModal(true)} UID={Number(airingSession?.channelId)} CHANNEL_NAME={airingSession?.channelName||""}

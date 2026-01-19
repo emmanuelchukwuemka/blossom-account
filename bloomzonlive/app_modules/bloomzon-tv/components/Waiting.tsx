@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { View, Text, Animated, StyleSheet } from "react-native";
 
-const WaitingForHost: React.FC = () => {
+const WaitingForHost: React.FC<{text?:string}> = ({text}) => {
   const opacity = useRef(new Animated.Value(0.6)).current;
 
   useEffect(() => {
@@ -23,7 +23,7 @@ const WaitingForHost: React.FC = () => {
 
   return (
     <Animated.Text style={[styles.text, { opacity }]}>
-      Waiting for host to join...
+      {text || "Waiting for host to join..."}
     </Animated.Text>
   );
 };

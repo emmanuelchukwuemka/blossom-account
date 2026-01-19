@@ -18,6 +18,9 @@ import { useCartActions } from 'global-hooks/useCartsProductsActions';
 import useUser from 'bloomzonlive/hooks/useUser';
 import ProductService from 'services/products/productServices';
 import { ReelsComments } from '../../bloomzon-reels/types/reels.types';
+import { getErrorMessage } from 'bloomzonlive/logics/date';
+import globStyle from 'bloomzonlive/glob/style';
+import Spinner from 'util/custom/Spinner';
 
 const PostFeeds: React.FC = () => {
   const {user}=useUser();
@@ -30,16 +33,18 @@ const [showComments,setShowComments]=useState<boolean>(false);
   
   const [posts,setPosts]=useState<Post[]>([]);
   const [error,setError]=useState<string>("");
+  const [loadingPosts,setLoadingPosts]=useState<boolean>(false);
   const fetchPosts=async ()=>{
     try{
+      setLoadingPosts(true);
 const posts=await PostServices.getAll();
 setPosts(posts);
     }
     catch(err:any){
-
+setError(getErrorMessage(err))
     }
     finally{
-
+      setLoadingPosts(false);
     }
   }
   
@@ -71,6 +76,12 @@ setAddingToCartIndex(undefined)
     }
   return (
     <View style={styles.container}>
+
+
+{loadingPosts && <View style={[{padding:30}]}><Text style={[globStyle.textItalic,{textAlign:"center"}]}><Spinner size={20}/></Text></View>}
+
+{error && <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexCenter]}><Text style={[globStyle.textItalic,{textAlign:"center"}]}>{error}</Text></View>}
+
       <FlatList
   data={posts}
   keyExtractor={(item, index) => item.id?.toString() || index.toString()}
@@ -100,6 +111,7 @@ export default PostFeeds;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    minHeight:400,
     backgroundColor: '#f5f5f5',
   },
   card: {

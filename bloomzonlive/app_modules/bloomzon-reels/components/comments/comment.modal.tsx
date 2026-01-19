@@ -5,7 +5,6 @@ import { ReelsComments } from "./comments.types";
 import CommentHeader from "./CommentHeader";
 import CommentList from "./CommentList";
 import CommentInput from "./CommentInput";
-import colors from "native-base/lib/typescript/theme/base/colors";
 import { BloomzonReels } from "../../types/reels.types";
 
 interface Props {
@@ -39,7 +38,7 @@ keyboardVerticalOffset={0}
           <CommentHeader loadingComments={loadingComments } count={comments.length} onClose={onClose} />
           {loadingComments  && <View style={{padding:10,display:'flex',alignItems:"center",justifyContent:"center"}}><ActivityIndicator size={20} /></View>}
           <CommentList comments={comments} />
-          <CommentInput onSend={onSend} />
+          <CommentInput allowModal onSend={onSend} />
         </View>
         </KeyboardAvoidingView>
       </View>
