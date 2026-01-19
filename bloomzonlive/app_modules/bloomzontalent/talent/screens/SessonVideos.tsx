@@ -276,7 +276,7 @@ locateFile(url  as string);
 <BR height={10}/>
 <View>
 <SwipableTaps/>
-<BR height={50}/>
+<BR height={150}/>
 
 </View>
 <BR height={50}/>
