@@ -22,7 +22,7 @@ const dispatch=useDispatch()
   return (
     <View  style={[style.nav,globStyle.flexItem,globStyle.flexBetween,globStyle.flexGap10,{padding:10,backgroundColor:Colors.color}]} >
      <View style={[globStyle.flex,globStyle.flexGap10,globStyle.alignCenter]}>
-{user? <Text>{user?.name || (user?.first_name)}</Text>:<TouchableHighlight onPress={async()=>{
+{user? <Text>{user?.first_name }</Text>:<TouchableHighlight onPress={async()=>{
   console.log("login developer running...")
   try{
   const response=await api.get('/loginDeveloper')

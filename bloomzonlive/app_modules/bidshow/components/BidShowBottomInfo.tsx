@@ -51,11 +51,10 @@ fetchMyBid();
     if(!canPlaceABid)return Alert.alert("Can't place bid at the moment","You can no longer place a bid on this auction as it has ended or haven't started.");
 try{
 setBiding(true);
-console.log("placing a bid",user?.name)
 const data:bidshow_live_orders|any={
     userId:user?.id.toString()||"",
-    userPics:user?.avatar||avater,
-    username:user?.name||"Unknown",
+    userPics:user?.picture||avater,
+    username:user?.first_name||"Unknown",
     bidApproved:false,
     bidApprovedAt:new Date().toISOString(),
     bidDeclined:false,

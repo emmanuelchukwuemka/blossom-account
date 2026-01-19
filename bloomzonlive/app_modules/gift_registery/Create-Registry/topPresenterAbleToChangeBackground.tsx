@@ -60,24 +60,13 @@ const TopPresenterAbleToChangeBackground:React.FC<props> = ({showCamera,bg,showR
     // Open the image picker
     const pickerResult = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: false, // Disable cropping to validate aspect ratio
+      allowsEditing: true, // Disable cropping to validate aspect ratio
+      aspect:[2,1]
     });
 
     if (!pickerResult.canceled) {
       const { uri, width, height } = pickerResult.assets[0];
 
-      // Validate if the image is rectangular
-      if (Math.abs(width - height) < 100) {
-        // Alert.alert('Error', 'Please select a rectangular image.');
-      //   toast.show({
-      //     title:'Error',
-      //     variant: "subtle",
-      //     description: 'Please select a rectangular image.',
-        
-      // })
-      Alert.alert("Error","Please select a rectangular image")
-        return;
-      }
 
       // Convert the selected image to an HTML File-like object
 

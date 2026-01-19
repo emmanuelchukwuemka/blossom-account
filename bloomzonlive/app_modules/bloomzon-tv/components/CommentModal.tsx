@@ -38,8 +38,8 @@ const CommentModal: React.FC<Props> = ({ showModal, setShowModal, session }) => 
       const data:ToAiredProductComments={
           commentId:generateRequestId(),
           userId:user?.id.toString(),
-          profilePic:user?.avatar,
-          profileName:user?.name,
+          profilePic:user?.picture,
+          profileName:user?.first_name,
           edited:false,
           content:message,
           editedAt:"",

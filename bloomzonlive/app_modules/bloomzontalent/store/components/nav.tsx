@@ -20,11 +20,11 @@ const StoreNav:React.FC= () => {
     <View style={{borderRadius:30,marginLeft:5}}>
     <FontAwesome size={20} name='map-marker'/>
     </View>
-    {!user?.name ? <TouchableHighlight style={{}} onPress={()=>{
+    {!user?.first_name ? <TouchableHighlight style={{}} onPress={()=>{
 Login()
     }}>
       <Text>{user? user?.first_name+" "+user?.last_name:"Login"}</Text>
-      </TouchableHighlight>:<Text style={{textDecorationLine:"underline",fontWeight:"bold"}}>Deliver to {user?.name}</Text>}
+      </TouchableHighlight>:<Text style={{textDecorationLine:"underline",fontWeight:"bold"}}>Deliver to {user?.first_name}</Text>}
     <Text>-</Text>
     {props?.deliverTo? <View style={[globStyle.alignCenter,globStyle.flexBetween,{gap:2}]}>
     <Text>{props?.deliverTo?.country?.name}</Text>

@@ -28,7 +28,7 @@ const ContributeToGiftCard = () => {
     const amounts = [10, 20, 30, 40, 50];
 
     const [amount, setAmount] = useState<number>();
-    const [username, setUsername] = useState<string>(user?.name||"");
+    const [username, setUsername] = useState<string>(user?.first_name||"");
     const [message, setMessage] = useState<string>("");
     const [ShareMyAddress, setShareMyAddress] = useState<boolean>(false);
     const [giftcardfunds, setGiftcardfunds] = useState<giftCardFundsProps>();

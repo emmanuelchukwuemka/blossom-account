@@ -29,8 +29,7 @@ const dispatch=useDispatch()
         };
     }, []);
     useFocusEffect(useCallback(()=>{
-        if(!user?.name && !loading){
-            console.log(user?.name);
+        if(!user?.id && !loading){
 Alert.alert("Please Login","You most login to access this feature", [
             {
               text: "Noted",

@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   BloomzonTvAppState,
+  CommonUser,
   setUser,
 } from "../app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice";
 import { getErrorMessage } from "../logics/date";
 
 export default function useUser() {
-  const user = useSelector(
+  const user:CommonUser |any = useSelector(
     (state: { bloomzontv: BloomzonTvAppState }) => state.bloomzontv.user
   );
   const dispatch = useDispatch();

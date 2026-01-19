@@ -21,6 +21,7 @@ import { router } from 'expo-router';
 
 const CreateGiftFunds: React.FC = () => {
   const user=useUser();
+  console.log(user);
   const {currentRegistryData,editGiftFund,myShoppingList}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
 
   const [data, setData] = useState<any>(editGiftFund? {...editGiftFund,image:editGiftFund.image_url}:{

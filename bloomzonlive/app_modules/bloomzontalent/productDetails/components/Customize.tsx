@@ -418,7 +418,7 @@ setCustomizations((prev)=>prev.filter((_,index)=>i!==index))
         <View style={[globStyle.flexItem,{gap:10}]}>
           <Feather size={18} name="map-pin" />
           <Text style={{color:Colors.black,fontWeight:"bold",maxWidth:"90%"}}>
-            Deliver to {user?.name || ""} - {deliverTo?.country?.name}{" "}
+            Deliver to {user?.first_name || ""} - {deliverTo?.country?.name}{" "}
           <TouchableHighlight  onPress={()=>{
             console.log("should open deliver selection")
 dispatch(setBottomSheetComponent("deliver-to"))
