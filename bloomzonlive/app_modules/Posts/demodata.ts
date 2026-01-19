@@ -1,4 +1,5 @@
-  export const listings = [
+//@deprecated listings
+export const listings = [
     {
       id: 1,
       user: 're__inspired',
@@ -34,3 +35,8 @@
       comments: 42
     }
   ];
+
+
+
+
+  export const user_avatar="https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg"

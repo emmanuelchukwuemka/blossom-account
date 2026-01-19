@@ -55,7 +55,7 @@ const ProductService = {
       .map((media) => media.url);
   },
 
-  getRetailerProductById: async (id: number): Promise<Product[]> => {
+  getRetailerProductById: async (id: number): Promise<Product> => {
     const url = `${API.BASE_URL}/api/product/${id}?domain=retailer&includeMedia=true&includeOptions=true&includeVariants=true`;
 
     console.log("id=>", id);

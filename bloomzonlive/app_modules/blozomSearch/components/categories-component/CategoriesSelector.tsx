@@ -80,7 +80,7 @@ onPress={()=>{
                   width={30}
                   height={30}
                   style={{ borderRadius: 5, backgroundColor: Colors.lightGray }}
-                  source={{ uri: category?.icon || category?.image }}
+                  source={{ uri: category?.image }}
                 />
                 <Text style={{ flexShrink: 1 }}>{category.name}</Text>
 </View>

@@ -45,6 +45,7 @@ import useRealtimeLiveOrders from "../../bloomzon-live/hooks/useRealtimeLiveOrde
 import AuctionWinnerModal from "../components/AuctionWinnerModal";
 import LiveVideoSelling from "../components/LiveVideoSelling";
 import { router, useLocalSearchParams, useRouter } from "expo-router";
+import { CommonUser } from "bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice";
 
 const BG_COLOR="#555050ff";
 const BidShowLiveScreen = () => {
@@ -263,8 +264,8 @@ if(settingsRemote){
     const data={
         userId: user?.id?.toString(),
       parentId: item.id?.toString(),
-      profilePicture:  avater,
-      username: (user?.name|| "Unknown"),
+      profilePicture: (user as CommonUser).picture|| avater,
+      username: ((user as any)?.name|| (user as CommonUser).first_name+" "+(user as CommonUser).last_name) || "unknown",
       content:text,
       isStreamer:false,
       // replyId:0,

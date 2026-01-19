@@ -7,7 +7,6 @@ import { formatToDollars } from "../../../logics/format";
 import { formatToNaira } from "../../../logics/lib";
 import { BidShow, bidShowProducts } from "../types/types";
 import { MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
-import colors from "native-base/lib/typescript/theme/base/colors";
 import ListingProductCard from "./ListingProductCard";
 import { height } from "../../../glob/style";
 import { Product } from "../../types/product.interface";

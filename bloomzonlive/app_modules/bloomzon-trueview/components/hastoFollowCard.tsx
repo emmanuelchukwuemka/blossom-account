@@ -1,14 +1,13 @@
 import React from "react";
 import { View, Text, Image, StyleSheet, Pressable } from "react-native";
 import { inspirationStyles as styles } from "../components/Inspiration";
-import { Ionicons } from "@expo/vector-icons";
+import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import Skeleton from "../../../utils/skeleton";
 import { BR } from "../../../utils/height";
 import { width } from "../../../glob/style";
 import { TrueViewStream } from "../types/trueview.types";
 import { formatNumberToReadable } from "../../../logics/lib";
 import { router } from "expo-router";
-
 /** Real card (unchanged) */
 const HastoFollowCard:React.FC<{item:TrueViewStream}> = ({item}) => {
    const showVideo=async (item:TrueViewStream)=>{
@@ -43,12 +42,11 @@ width:(width/2)-28,
         }]}>
           <Text style={styles.username}>{item?.profile?.fullName||"unknown"} </Text>
           <View style={styles.likes}>
-            <Ionicons name="heart-outline" size={14} color="#555" />
+            <FontAwesome name="thumbs-o-up" size={14} color="#555" />
             <Text style={styles.likeCount}>{formatNumberToReadable(item?.likesCount||0)}</Text>
           </View>
         </View>
       </View>
-
       <View style={{ maxWidth:"80%" }}>
         <Image source={{uri:item?.coverUrl||""}} style={styles.folloImage} />
         <View style={styles.userTextCon}>
@@ -59,7 +57,9 @@ width:(width/2)-28,
         <View style={styles.userRow2}>
           <Text style={styles.username}>{item?.profile?.fullName||"unknown"}</Text>
           <View style={styles.likes}>
-            <Ionicons name="heart-outline" size={14} color="#555" />
+            <FontAwesome
+             name="thumbs-o-up"
+             size={14} color="#555" />
             <Text style={styles.likeCount}>{formatNumberToReadable(item?.likesCount||0)}</Text>
           </View>
         </View>
@@ -84,7 +84,7 @@ export const HastoFollowCardSkeleton = () => {
         <View style={styles.userRow2}>
           <Skeleton style={skeletonStyles.username} />
           <View style={styles.likes}>
-            <Ionicons name="heart-outline" size={14} color="#ccc" />
+            <FontAwesome name="thumbs-o-up" size={14} color="#ccc" />
             <Skeleton style={skeletonStyles.likeCount} />
           </View>
         </View>
@@ -99,7 +99,7 @@ export const HastoFollowCardSkeleton = () => {
         <View style={styles.userRow2}>
           <Skeleton style={skeletonStyles.username} />
           <View style={styles.likes}>
-            <Ionicons name="heart-outline" size={14} color="#ccc" />
+            <FontAwesome name="thumbs-o-up" size={14} color="#ccc" />
             <Skeleton style={skeletonStyles.likeCount} />
           </View>
         </View>

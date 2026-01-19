@@ -36,6 +36,7 @@ import { Product, Store } from "../../types/product.interface";
 import TrueViewLiveMain from "./Live/main";
 import { router, useLocalSearchParams } from "expo-router";
 import { useIsFocused } from "bloomzonlive/hooks/useIsFocused";
+import { CommonUser } from "bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice";
 
 export default function ReplayScreen () {
   const [showPopup, setShowPopup] = useState(false);
@@ -68,7 +69,7 @@ const params=useLocalSearchParams();
       userId: user?.id?.toString(),
     parentId: item.id?.toString(),
     profilePicture:  avater,
-    username: (user?.name|| "Unknown"),
+    username: ((user as CommonUser)?.first_name +" "+(user as CommonUser)?.last_name) ||((user as any)?.name|| "Unknown"),
     content:text,
     isStreamer:true,
     // replyId:0,
@@ -381,57 +382,7 @@ setAudience(audiences)
         </Pressable>
 
         {/* Popup card (bottom) */}
-        {showPopup && (
-          <Animated.View
-            style={[
-              styles.popupContainer,
-              { transform: [{ translateY: slideAnim }] },
-            ]}
-          >
-            <TouchableOpacity
-              onPress={() => setShowPopup(false)}
-              style={styles.popupClose}
-            >
-              <Text style={styles.close}>✕</Text>
-            </TouchableOpacity>
-            <Text style={styles.popupText}>
-              Hello, Imobighe Uanzekin, the merchant handed you a business card,
-              please check
-            </Text>
-            <View style={styles.businessCard}>
-              <Image
-                source={require("../assets/icons/Ellipse -2.png")}
-                style={styles.cardImage}
-              />
-              <View style={{ flex: 1 }}>
-                <Text style={styles.cardTitle}>
-                  Shenzhen Wenjie Technology Co., Ltd.
-                </Text>
-                <View style={styles.cardTags}>
-                  <Text style={styles.cardTag}>1 YR</Text>
-                  <Image
-                    source={require("../assets/icons/china-flag-icon.png")}
-                    style={styles.flag}
-                  />
-                  <Text style={styles.cardTag2}>CN</Text>
-                  <Image
-                    source={require("../assets/icons/crown-dollar.png")}
-                    style={styles.moneyIcon}
-                  />
-                </View>
-              </View>
-            </View>
-            <Text style={styles.tipText}>
-              Tip: After receiving, you can view the business card on the chat
-              page.
-            </Text>
-            <TouchableOpacity style={styles.checkBtn}>
-              <Text style={{ color: "#fff", fontWeight: "bold" }}>
-                Check and thanks
-              </Text>
-            </TouchableOpacity>
-          </Animated.View>
-        )}
+        
 
         {/* Contact modal */}
         {storeDetails && <ContactusModal
@@ -441,6 +392,7 @@ setAudience(audiences)
         />}
         {/* More Actions modal */}
         <MoreActionsModal
+          item={{} as any}
           visible={moreVisible}
           onClose={() => setMoreVisible(false)}
         />

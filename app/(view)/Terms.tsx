@@ -3,11 +3,24 @@ import { ScrollView } from "react-native-virtualized-view";
 import Header from "../../components/TermsHeader";
 import TermsSection from "../../components/TermsSection";
 import { M } from "../../components/Styles/style";
+import { GENERAL } from "bloomzonlive/app_modules/bloomzon-trueview/constant/colors";
+import SearchInputDefault from "bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault";
+import useNavHeight from "bloomzonlive/hooks/useNavHeight";
+import { Colors } from "bloomzonlive/constants/Colors";
 
 const Terms = () => {
+  const h=useNavHeight();
   return (
-    <View style={{ flex: 1 }}>
-      <Header />
+    <View style={{ flex: 1,backgroundColor:Colors.white }}>
+      <View style={{height:h,backgroundColor:GENERAL}}/>
+      <View style={{
+        backgroundColor:GENERAL,
+        paddingBottom:10
+      }}>
+
+      <SearchInputDefault allowBack />
+      
+      </View>
 
       <ScrollView style={styles.scrollview}>
         <Text style={styles.mainTitle}>

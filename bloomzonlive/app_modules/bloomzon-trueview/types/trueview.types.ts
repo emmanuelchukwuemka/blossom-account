@@ -73,6 +73,11 @@ export interface TrueViewLiveSession{//this component produces a trueview stream
         enablePromotion:boolean,
         eneblaQuestions:boolean,
         adultOnly:boolean,
+        reports:{
+           reason: string,
+          userId: string,
+          createdAt: string,
+        }[]
         
      },
      profile?:ReelUserProfile,

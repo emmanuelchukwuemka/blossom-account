@@ -9,6 +9,7 @@ import {
   FlatList,
   StyleSheet,
   TouchableHighlight,
+  ActivityIndicator,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { GENERAL } from 'bloomzonlive/app_modules/bloomzon-trueview/constant/colors';
@@ -18,7 +19,7 @@ import { Colors } from 'bloomzonlive/constants/Colors';
 import globStyle from 'bloomzonlive/glob/style';
 import { Divider } from 'react-native-elements';
 import useUser from 'bloomzonlive/hooks/useUser';
-import { Post } from '../../types/post.types';
+import { Post, PostProfile } from '../../types/post.types';
 import { RetailedProduct } from 'bloomzonlive/app_modules/blozomSearch/staticData/products.interface';
 import { uploadImage } from 'bloomzonlive/logics/uploadImage';
 import { api } from 'bloomzonlive/configs/api';
@@ -26,6 +27,9 @@ import ProductService from 'services/products/productServices';
 import { router, useLocalSearchParams } from 'expo-router';
 import { formatToNaira } from 'bloomzonlive/logics/lib';
 import { AxiosError } from 'axios';
+import { getErrorMessage } from 'bloomzonlive/logics/date';
+import { CommonUser } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice';
+import PostProfileServices from '../profile/profile.services';
 
 const CreateSuccess: React.FC = () => {
   const height = useNavHeight();
@@ -40,19 +44,39 @@ const CreateSuccess: React.FC = () => {
   const [currentOperation,setCurrentOperation]=useState<string>("")
   const [postTitle, setPostTitle]=useState<string>("")
 
+  const [fetchingProducts,setFetchingProducts]=useState<boolean>(false);
+  const [fetchProductError,setFetchProductError]=useState<string>("");
+
+  const [profile,setProfile]=useState<PostProfile>();
+   const fetchProfileDetails=async (userId:string)=>{
+      try{
+        const data=await PostProfileServices.getProfileByUserId(userId,user as CommonUser);
+        if(data)setProfile(data);
+      }
+      catch{
+      }
+    }
+    
+    console.log(profile)
   const fetchProducts = async () => {
     try {
       console.log("fetching products");
+      setFetchingProducts(true)
       const { data } = (await ProductService.getRetailerProducts()) as any;
       setProductsList(data);
     } catch (er: any) {
       console.error(er);
+      setFetchProductError(getErrorMessage(er));
+    }
+    finally{
+      setFetchingProducts(false)
     }
   };
 
   useEffect(() => {
     fetchProducts();
-  }, []);
+    if(user)fetchProfileDetails(user?.id.toString() as string);
+  }, [user]);
 
   const submit = async () => {
     try {
@@ -61,13 +85,15 @@ const CreateSuccess: React.FC = () => {
 setCurrentOperation("uploading...")
       setPleaseWait(true);
 
-      const { fileUrl } = await uploadImage(file as string);
+      const { url:fileUrl } = await uploadImage(file as string);
       setCurrentOperation("publishing...")
       const postData: Post | any = {
         user: user?.id.toString(),
-        userImage: user?.avatar || "https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg",
+        userImage: profile ? profile?.profilePic:(user as CommonUser).picture || "https://res.cloudinary.com/dms52tipw/image/upload/v1768572180/download_11_uafhcs.jpg",
         productImage: selectedProduct.productMedia[0]?.url || fileUrl ,
+        userName:profile? profile?.publicName : (user as CommonUser).first_name+" "+(user as CommonUser).first_name,
         productId: selectedProduct.id,
+        productCurrency:selectedProduct?.currency?.code,
         extraVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         extraPostUrl: fileUrl,
         title: postTitle ||selectedProduct.name,
@@ -191,9 +217,22 @@ setCurrentOperation("uploading...")
       >
         <View style={styles.modalBackground}>
           <View style={styles.modalContainer}>
+            
             <Text style={{ fontSize: 18, fontWeight: "bold", marginBottom: 10 }}>
               Select a product
             </Text>
+
+
+            {fetchProductError ? <Text style={{
+              color:"red",
+              textAlign:"center",
+              width:"100%"
+            }}>{fetchProductError}</Text>:fetchingProducts ? <Text 
+            style={{
+              
+              width:"100%"
+            }}
+            >loading bloomzon products <ActivityIndicator size={20}/></Text>:null}
             <FlatList
               data={productsList}
               keyExtractor={(item) => item.id.toString()}

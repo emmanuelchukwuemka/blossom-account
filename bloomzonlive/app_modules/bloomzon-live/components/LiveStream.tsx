@@ -26,6 +26,7 @@ import PostCommentModal from "./postCommentModal";
 import ProductsRenderOnModal from "./ProductsRederOnModal";
 import Video from "react-native-video";
 import { router, useLocalSearchParams } from "expo-router";
+import { CommonUser } from "bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice";
 
 
 export const SampleVideoUrl="https://www.w3schools.com/html/mov_bbb.mp4";
@@ -203,8 +204,8 @@ const handleCommentSubmit=async (text:string)=>{
 const data={
     userId: user?.id,
   parentId: streamItem?.id,
-  profilePicture: user?.avatar || avater,
-  username: (user?.name|| "Unknown"),
+  profilePicture: (user as any)?.picture || avater,
+  username:((user as CommonUser).first_name+" "+(user as CommonUser).last_name) ||  ((user as any)?.name|| "Unknown"),
   content:text,
   isStreamer:true,
   // replyId:0,

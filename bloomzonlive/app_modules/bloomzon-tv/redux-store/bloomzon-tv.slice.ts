@@ -2,6 +2,19 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { ReelsComments } from '../../bloomzon-reels/types/reels.types';
 
+
+export interface CommonUser {
+  id: number;
+  city_id: number;
+  email: string;
+  first_name: string;
+  last_name: string;
+  phone: string;
+  picture: string | null;
+  is_verified: number; // 0 | 1 if you want to tighten it
+  status: "active" | "inactive" | string;
+}
+
 export interface User {
   id: number | string;
   name: string;
@@ -47,7 +60,7 @@ export interface User {
 
 export interface BloomzonTvAppState {
   agoraToken:string| null,
-  user:User | null,
+  user:User | null | CommonUser, 
   replyComment:ReelsComments | null,
   hasJoinedCallEmiter:boolean
 }

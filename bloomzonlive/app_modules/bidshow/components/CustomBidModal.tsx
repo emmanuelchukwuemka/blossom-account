@@ -7,7 +7,6 @@ import { formatToDollars } from "../../../logics/format";
 import { formatToNaira } from "../../../logics/lib";
 import { BidShow, bidShowProducts } from "../types/types";
 import { MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
-import colors from "native-base/lib/typescript/theme/base/colors";
 
 interface PostCommentModalProps {
   productDetails:bidShowProducts,

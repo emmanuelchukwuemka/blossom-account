@@ -10,7 +10,6 @@ import { bloomzonlive_api } from '../../../configs/api';
 import { getErrorMessage, parse } from '../../../logics/date';
 import useUser from '../../../hooks/useUser';
 import { Colors } from '../../../constants/Colors';
-import { useCategories } from '../../../hooks/useCategories';
 import Tabs from '../components/home/Tabs';
 import Browse from './Browse';
 import { BR } from '../../../utils/height';
@@ -25,7 +24,6 @@ const BloomzonliveHome = () => {
     const [products,setProducts]=useState<Product[]>([]);
     const [productError,setProductError]=useState<string>("");
     const [loadingProduct,setLoadingProduct]=useState<boolean>(false);
-    const {categories}=useCategories();
 
     const {user}=useUser();
     const token=(user as any)?.token||"";

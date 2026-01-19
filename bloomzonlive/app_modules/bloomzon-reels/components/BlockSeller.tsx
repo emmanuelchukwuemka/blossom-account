@@ -2,10 +2,12 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 import React from 'react'
 import globStyle from '../../../glob/style'
 interface props{
-  onCancel:()=>void
+  onCancel:()=>void,
+  onBlock:()=>void
 }
 const BlockSeller: React.FC<props> = ({
-onCancel
+onCancel,
+onBlock
 }) => {
   return (
     <View>
@@ -19,7 +21,7 @@ onCancel
         <TouchableOpacity onPress={()=>onCancel()} style={[styles.button, styles.cancelButton]}>
           <Text style={styles.buttonText} >Cancel</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.button, styles.blockButton]}>
+        <TouchableOpacity onPress={()=>onBlock()} style={[styles.button, styles.blockButton]}>
           <Text style={styles.buttonText}>Block</Text>
         </TouchableOpacity>
     </View>

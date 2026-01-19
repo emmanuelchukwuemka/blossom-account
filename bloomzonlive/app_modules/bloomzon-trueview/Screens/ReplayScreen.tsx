@@ -35,6 +35,8 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useIsFocused } from "bloomzonlive/hooks/useIsFocused";
 import useLiveComments from "bloomzonlive/app_modules/bloomzon-live/hooks/useLiveComments";
 import { bloomzonSellerAppApi } from "bloomzonlive/configs/sellerAppApi";
+import { CommonUser } from "bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice";
+import ProductService from "services/products/productServices";
 
 export default function ReplayScreen () {
   const [isLive,setIsLive]=useState<boolean>(false)
@@ -48,15 +50,7 @@ export default function ReplayScreen () {
   const [postCommentOpen,setPostCommentOpen]=useState<boolean>(false);
 
   useEffect(() => {
-    // const timer = setTimeout(() => {
-    //   setShowPopup(true);
-    //   Animated.timing(slideAnim, {
-    //     toValue: 0,
-    //     duration: 400,
-    //     useNativeDriver: true,
-    //   }).start();
-    // }, 9000);
-    // return () => clearTimeout(timer);
+console.log("reply mounted...")
   }, []);
 
   const item  = parse((useLocalSearchParams() as any).item)
@@ -70,7 +64,7 @@ item.videoUrl=item?.videoUrl||  parse(item?.moreOptions).videoUrl||""
       userId: user?.id?.toString(),
     parentId: item.id?.toString(),
     profilePicture:  avater,
-    username: (user?.name|| "Unknown"),
+    username: ((user as CommonUser)?.first_name +" "+(user as CommonUser)?.last_name) || ((user as any)?.name|| "Unknown"),
     content:text,
     isStreamer:true,
     // replyId:0,
@@ -107,8 +101,9 @@ item.videoUrl=item?.videoUrl||  parse(item?.moreOptions).videoUrl||""
  const fetchProducts=async ()=>{
       try{
         setLoading(true);
-        const data=JSON.stringify(item.productIds||item?.moreOptions?.productIds||[87,88,89]);
-        // console.log({data})
+        const data=JSON.stringify(item.productIds||item?.moreOptions?.productIds||[63,91,92]);
+     
+
     if(data.length==0)return setLoading(false);
     const res=await bloomzonlive_api.get("/product-ids/"+data);
     if(res?.data?.data && res?.data?.data?.length>0)setProducts(res.data.data);
@@ -304,7 +299,9 @@ const focused=useIsFocused();
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => setContactVisible(true)}
+            onPress={() =>{ 
+              if(!storeDetails)return Alert.alert("Store not found","Store details not found for this live session. probably because there is no product linked to this live session yet.");
+              setContactVisible(true)}}
             style={styles.sideItem}
           >
             <Image
@@ -409,7 +406,7 @@ const focused=useIsFocused();
         </Pressable>
 
         {/* Popup card (bottom) */}
-        {showPopup && (
+        {/* {showPopup && (
           <Animated.View
             style={[
               styles.popupContainer,
@@ -459,7 +456,7 @@ const focused=useIsFocused();
               </Text>
             </TouchableOpacity>
           </Animated.View>
-        )}
+        )} */}
 
         {/* Contact modal */}
         {storeDetails && <ContactusModal
@@ -470,6 +467,7 @@ const focused=useIsFocused();
         {/* More Actions modal */}
         <MoreActionsModal
           visible={moreVisible}
+          item={item}
           onClose={() => setMoreVisible(false)}
         />
       </ImageBackground>

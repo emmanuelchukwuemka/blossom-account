@@ -3,21 +3,24 @@ import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "rea
 import { talentCatchStyles } from "../style";
 import globStyle, { iconButtonStyle, width } from "../../../../glob/style";
 import { BR } from "../../../../utils/height";
-import { AntDesign, Feather, MaterialIcons, SimpleLineIcons } from "@expo/vector-icons";
+import { AntDesign, Feather, FontAwesome, MaterialIcons, SimpleLineIcons } from "@expo/vector-icons";
 import { setBottomSheet } from "../../../../redux/slices/blozomSearchSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { formatString } from "../../../blozomSearch/components/categories-component/category-item";
-import { truncateString } from "../../../../logics/date";
+import { parse, truncateString } from "../../../../logics/date";
 import { Rating, AirbnbRating } from 'react-native-elements';
 import { blozomTalentState, setCurrentVideo, setCurrentVideosList } from "../../../../redux/slices/bloomzonTalentSlice";
 import { shareFile } from "../logics/shareFile";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../../../../configs/api";
+import { Colors } from "bloomzonlive/constants/Colors";
+import useUser from "bloomzonlive/hooks/useUser";
 export const ViewButtonsControls =memo(() => {
   const {CurrentSession,currentVideo,currentVideosList}=useSelector((root:{bloomzonTalent:blozomTalentState})=>root.bloomzonTalent)
 
   const tags=[(CurrentSession?.minYearOld||13)+"+", "UHD", "X-RAY", "HDR"]
 const [likeStatus,setLikeStatus]=useState<"like" | "dislike">()
+
   const renderFormattedText = useCallback((text: string) => {
     const { firstLine, secondLine } = formatString(text);
 
@@ -32,37 +35,18 @@ const [likeStatus,setLikeStatus]=useState<"like" | "dislike">()
       </View>
     );
   },[]);
-  const likeSeverRequest=async ()=>{
-    try{
-    const res = await api.put(
-      `/SessionForMe/${CurrentSession?.id||""}/?videoId=${currentVideo?.id||""}&listName=${ currentVideosList|| ""}`
-    );
-    }
-    catch(err){
-      console.log({err})
-    }
-    finally{
-      console.log("complete operations")
-    }
-  }
 
 
 
-  const disLikeSeverRequest=async ()=>{
-    try{
-    const res = await api.put(
-      `/SessionNotForMe/${CurrentSession?.id||""}/?videoId=${currentVideo?.id||""}&listName=${ currentVideosList|| ""}`
-    );
-    }
-    catch(err){
-      console.log({err})
-    }
-    finally{
-      console.log("complete operations")
-    }
-  }
-  
+ 
 
+
+
+
+const {user,token}=useUser();
+const [likedVideos,setLikedVideos]=useState<string[]>([]);
+const [disLikedVideos,setDisLikedVideos]=useState<string[]>([]);
+const [watchList,setWatchList]=useState<string[]>([]);
 
 
 
@@ -78,27 +62,27 @@ const [likeStatus,setLikeStatus]=useState<"like" | "dislike">()
         },
       },
       {
-        icon: <Feather style={{ fontSize: 20 }} name="plus" />,
-        name: "WatchList",
+        icon: watchList.includes(CurrentSession?.id?.toString()||"") ? <FontAwesome style={{ fontSize: 20 }} name="check-circle" color={Colors.color2} /> :<Feather style={{ fontSize: 20 }} name="plus" />,
+        name: watchList?.includes(CurrentSession?.id?.toString()||"")? "Added":"Watch List",
         click: () => {
-          console.log("");
+         setWatchList(watchList?.includes(CurrentSession?.id?.toString()) ? watchList?.filter((e)=>e!==CurrentSession?.id?.toString()||""): [...(watchList||[]),CurrentSession?.id?.toString()||""]);
+
         },
       },
       {
-        icon: <AntDesign style={{ fontSize: 20 }} name={likeStatus=='like' ? "like1":'like2'} />,
+        icon:  <FontAwesome style={{ fontSize: 20 }} name={likeStatus=='like' ? "thumbs-up":'thumbs-o-up'} />,
         name: "Like",
         click: () => {
           if(!likedVideos?.includes(CurrentSession?.id?.toString()||"")){
           setLikeStatus('like')
           likedVideos?.push(CurrentSession?.id.toString()||"");
           setLikedVideos([...(likedVideos||[])]);
-           likeSeverRequest()
            setDisLikedVideos(disLikedVideos?.filter((e)=>e!==CurrentSession?.id?.toString()||""));
           }
         },
       },
       {
-        icon: <AntDesign style={{ fontSize: 20 }} name={likeStatus=='dislike' ? "dislike1":'dislike2'} />,
+        icon: <FontAwesome style={{ fontSize: 20 }} name={likeStatus=='dislike' ? "thumbs-down":'thumbs-o-down'} />,
         name: "Not for me",
         click: () => {
        
@@ -108,7 +92,6 @@ const [likeStatus,setLikeStatus]=useState<"like" | "dislike">()
             setDisLikedVideos([...(disLikedVideos||[])])
             //remove like
             setLikedVideos(likedVideos?.filter((e)=>e!==CurrentSession?.id?.toString()||""));
-           disLikeSeverRequest()
 
             }
         },
@@ -135,30 +118,67 @@ const [likeStatus,setLikeStatus]=useState<"like" | "dislike">()
         },
       },
     ];
-  }, [likeStatus]);
+  }, [likeStatus,likedVideos,disLikedVideos,watchList]);
 
   const [pressedButtonIndex, setPressedButtonIndex] = useState<number | null>(
     null
   );
   const dispatch = useDispatch();
 
-
-const [likedVideos,setLikedVideos]=useState<string[]>();
-const [disLikedVideos,setDisLikedVideos]=useState<string[]>();
 const fetchLikeVideos=async ()=>{
+  try{
+  if(!user?.id){
 const likedVideos=await AsyncStorage.getItem("likedVideos");
 const disLikedVideos=await AsyncStorage.getItem("disLikedVideos");
+const watchList=await AsyncStorage.getItem("watchList");
 setLikedVideos(JSON.parse(likedVideos||"[]"));
 setDisLikedVideos(JSON.parse(disLikedVideos||"[]"));
+setWatchList(JSON.parse(watchList||"[]"));
+//try loading from server if user is login
+  }
+  else{
+    console.log("fetching from server...")
+const res=await api.get("/bloomzon-talent/likes-data/"+user?.id.toString(),{
+  headers:{
+    "Authorization":"Bearer "+token
+  }
+});
+ const data=res.data?.data;
+setLikedVideos(parse(data.likedVideos));
+setDisLikedVideos(parse(data.disLikedVideos));
+setWatchList(parse(data.watchList));
+  }
+}
+catch(err:any){
+console.error("fetch likes error:",err);
+}
 }
 const storeLikeVideos=async ()=>{
   try{
-    console.log(likedVideos,disLikedVideos);
   await AsyncStorage.setItem("likedVideos",JSON.stringify(likedVideos));
   await AsyncStorage.setItem("disLikedVideos",JSON.stringify(disLikedVideos));
+  await AsyncStorage.setItem("watchList",JSON.stringify(watchList));
+  if(user?.id){
+  const res=await api.put("/bloomzon-talent/likes-data/",{
+likedVideos:likedVideos,
+disLikedVideos:disLikedVideos,
+watchList:watchList,
+userId:user?.id.toString()
+  },{
+    headers: {
+      'Content-Type': 'application/json',
+      "Authorization":"Bearer "+token
+    },
+  });
+
+  console.log(res.data);
+  }
+  else{
+    //ignore server sync when user is not logged in
+  }
   }
   catch(err:any){
-    console.log(err);
+    console.error("store likes error:",err);
     Alert.alert(err.message ||"Something went wrong")
   }
   }
@@ -175,7 +195,7 @@ useEffect(()=>{
   if(t2)setLikeStatus("dislike")
     if(!t && !t2)setLikeStatus(undefined);
  }
-},[disLikedVideos,likedVideos,CurrentSession])
+},[disLikedVideos,likedVideos,CurrentSession,watchList])
   return (
     <View>
       <View style={[globStyle.flexItem, globStyle.alignCenter, { gap: 5 }]}>

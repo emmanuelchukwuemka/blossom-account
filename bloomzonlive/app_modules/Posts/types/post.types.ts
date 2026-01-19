@@ -10,6 +10,8 @@ export interface Post {
   productId: number;
   extraVideoUrl: string;
   extraPostUrl: string;
+  userName:string,
+  productCurrency:string,
   title: string;
   price: number;
   size: string;
@@ -24,6 +26,7 @@ export interface PostProfile{
     uid:string,
     user: string;
     profilePic: string;
+    publicInfo?:string,
     profileCover: string;
     followers:string[],
     following:string[],

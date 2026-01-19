@@ -51,6 +51,7 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
   
     const generateAgoraToken = async () => {
       try {
+        if(!UID||!CHANNEL_NAME)return
         setLoading(true);
         const res = await bloomzonlive_api.post(`/get-agora-token/`, {
           channelName: CHANNEL_NAME||"bloomzon-tv",
@@ -69,6 +70,7 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
       }
     };
     const initAgora = async () => {
+             if(!UID||!CHANNEL_NAME)return
       const permissionGranted = await requestPermissions();
       if (!permissionGranted) {
         Alert.alert('Permission denied');
@@ -140,6 +142,12 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
       }
     },[muted])
 
+
+
+    useEffect(()=>{
+      
+    setIsLive(UID && CHANNEL_NAME ? true:false);
+    },[UID,CHANNEL_NAME])
   return (
     <>
     <View style={isFullScreen ? styles.fullScreenContainer : styles.container}>
@@ -149,7 +157,14 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
         </View>
       )}
 
-      {remoteUid !== null ? (
+       {!UID||!CHANNEL_NAME ? <>
+       <View
+
+             style={[styles.video, isFullScreen ? styles.fullScreenContainer : styles.container, globStyle.flexItem, globStyle.alignCenter, globStyle.justifyCenter]}
+    >
+       <WaitingForHost text="No video stream available"/>
+       </View>
+       </>:remoteUid !== null ? (
         <RtcSurfaceView
           style={[styles.video, isFullScreen ? styles.fullScreenContainer : styles.container]}
           canvas={{ uid: remoteUid }}
@@ -173,7 +188,7 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
           color="#fff"
         />
       </TouchableOpacity>
-      <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,styles.mute,{gap:10}]}>
+      {isLive &&<View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter,styles.mute,{gap:10}]}>
 
       <TouchableOpacity onPress={() => setMuted(!muted)}>
         <Ionicons name={muted ? "volume-mute" : "volume-high"} size={20} color="#fff" />
@@ -182,11 +197,11 @@ const LiveVideoCard: React.FC<LiveVideoCardProps> = ({
        <TouchableOpacity onPress={() =>{
       onCommentIconClick();
       }} >
-        <AntDesign name={'message1'} size={20} color="#fff" />
+        <AntDesign name={'message'} size={20} color="#fff" />
       </TouchableOpacity>
 
 
-      </View>
+      </View>}
 
 
     </View>

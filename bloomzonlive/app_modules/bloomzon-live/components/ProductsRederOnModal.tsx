@@ -9,6 +9,7 @@ import {
   Dimensions,
   Modal,
   Pressable,
+  ActivityIndicator,
 } from "react-native";
 import { Product } from "../../types/product.interface";
 import { Colors } from "../../../constants/Colors";
@@ -22,6 +23,8 @@ interface ProductSelectModalProps {
   open: boolean;
   onClose: () => void;
   products: Product[];
+  loading?:boolean,
+  error:string
 }
 
 const { width } = Dimensions.get("window");
@@ -31,6 +34,8 @@ const ProductsRenderOnModal: React.FC<ProductSelectModalProps> = ({
   open,
   onClose,
   products,
+  loading,
+  error
 }) => {
  
   const renderItem = ({ item }: { item: Product }) => (
@@ -54,6 +59,12 @@ const ProductsRenderOnModal: React.FC<ProductSelectModalProps> = ({
         </View>
 
 <BottomNavHeading  text="Products" textStyle={{fontSize:20}} onClose={onClose}/>
+
+{loading ? <View style={{flex:1,padding:30,display:"flex",alignItems:"center",justifyContent:"center"}}>
+<ActivityIndicator size={30}/>
+  
+  </View>:(products.length == 0 || error) && <View style={{padding:20}}><Text style={{fontSize:18,textAlign:'center',fontStyle:"italic",marginVertical:20}}>{error||"No products found on this list"}</Text></View>}
+
         <FlatList
           showsVerticalScrollIndicator={false}
           data={products}

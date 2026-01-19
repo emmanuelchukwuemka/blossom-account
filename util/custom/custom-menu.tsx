@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   View,
   Text,
@@ -17,17 +17,56 @@ export const CustomMenu: React.FC<CustomMenuProps> & {
   Item: React.FC<MenuItemProps>;
 } = ({ trigger, children }) => {
   const [visible, setVisible] = useState(false);
+  const [layout, setLayout] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
 
-  const open = () => setVisible(true);
-  const close = () => setVisible(false);
+  const triggerRef = useRef<View>(null);
+
+  const open = () => {
+    triggerRef.current?.measureInWindow((x, y, width, height) => {
+      setLayout({ x, y, width, height });
+      setVisible(true);
+    });
+  };
+
+  const close = () => {
+    setVisible(false);
+    setLayout(null);
+  };
 
   return (
     <>
-      {trigger({ onPress: open })}
+      {/* Trigger */}
+      <View ref={triggerRef}>
+        {trigger({ onPress: open })}
+      </View>
 
-      <Modal transparent visible={visible} animationType="fade">
-        <Pressable style={styles.backdrop} onPress={close}>
-          <View style={styles.menu}>{children}</View>
+      {/* Modal Menu */}
+      <Modal
+        transparent
+        visible={visible}
+        animationType="fade"
+        onRequestClose={close}
+      >
+        <Pressable style={styles.overlay} onPress={close}>
+          {layout && (
+            <View
+              style={[
+                styles.menu,
+                {
+                  top: layout.y + layout.height+45,
+                  left: layout.x,
+                  minWidth: layout.width,
+                },
+              ]}
+            >
+              {children||<Text>No Content yet</Text>}
+            </View>
+          )}
         </Pressable>
       </Modal>
     </>
@@ -60,18 +99,18 @@ export const Menu=CustomMenu;
 CustomMenu.Item = MenuItem;
 
 const styles = StyleSheet.create({
-  backdrop: {
+  overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.1)",
-    justifyContent: "flex-start",
-    paddingTop: 60,
-    paddingHorizontal: 16,
   },
   menu: {
+    position: "absolute",
     backgroundColor: "#fff",
     borderRadius: 8,
     paddingVertical: 6,
-    elevation: 4,
+    elevation: 6, // Android shadow
+    shadowColor: "#000", // iOS shadow
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
   },
   item: {
     paddingVertical: 10,

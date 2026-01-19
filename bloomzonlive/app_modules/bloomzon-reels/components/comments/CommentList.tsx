@@ -35,6 +35,7 @@ return ()=>{
             {/* Comment item */}
             <CommentItem
               item={reply}
+              noLikes
               onReply={() => {
                 dispatch(setReplyComment({ ...reply } as ReelsComments));
               }}
@@ -43,7 +44,7 @@ return ()=>{
             {/* If beyond 2nd level, show "replying to" indicator */}
             {isThirdLevelOrMore && reply.replyId && (
               <Text style={{ fontSize: 12, color: "#888", marginTop: 2 }}>
-                ↳ Replying to comment #{reply.replyId}
+                ↳ Replying to comment #{comments.find((c)=>c.id==reply.replyId)?.username||reply.replyId}
               </Text>
             )}
 
@@ -61,6 +62,7 @@ return ()=>{
         <View>
           <CommentItem
             item={item}
+            noLikes
             onReply={() => {
               dispatch(setReplyComment({ ...item } as ReelsComments));
             }}

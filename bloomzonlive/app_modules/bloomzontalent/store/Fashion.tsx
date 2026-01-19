@@ -405,7 +405,7 @@ const [isFocused,setIsFocused]=useState<boolean>(false);
       
     <ScrollView style={{backgroundColor:"white"}} ref={scrollRef}>
       <BR height={10} />
-      <ScrollView horizontal>
+      <ScrollView horizontal >
       <View style={{ padding: 10,gap:10,display:"flex",flexDirection:"row" }}>
       {categoriesServer.loading
   ? [1, 2, 3, 4,5,6].map((_, i) => (
