@@ -3,7 +3,7 @@ import globStyle, { screenPadding } from '../../../../glob/style';
 import React, { memo } from 'react';
 import { Image, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { CategoryItem } from './category-item';
-import useCategories from '../../Hooks/useCategories';
+import useCategories, { noneCategoryItem } from '../../Hooks/useCategories';
 import { CategoryItemSkeleton } from './categoryItem-Skeleton';
 import { truncateString } from '../../../../logics/date';
 import { router } from 'expo-router';
@@ -41,8 +41,7 @@ const {categories,error,loading}=useCategories('/Categories')
         {loading ? [1,2,3,4,5].map((i:number)=><CategoryItemSkeleton key={i}/>):<>
        
         <CategoryItem
-          category={{"banner": "60", "commision_rate": 0, "created_at": "2022-12-25T20:57:51.000Z", "deleted_at": "2021-11-14T07:53:00.000Z", "digital": 1, "featured": 1, 
-            "food": 0, "icon": "11", "id": 123456789, "image":'', "level": 1, "meta_description": "", "meta_title": "COMPUTING", "name": "electronics", "parent_id": 0, "slug": "computing", "top": 1, "updated_at": "2021-11-14T07:53:00.000Z"}}
+          category={noneCategoryItem}
             imageSource={require('../../assets/none.png')}
             name={'All'}
           />

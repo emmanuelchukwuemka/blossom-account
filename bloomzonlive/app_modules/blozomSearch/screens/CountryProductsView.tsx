@@ -12,7 +12,7 @@ import { BR } from '../../../utils/height';
 import ProductList from '../components/product-components/productList';
 import { generateProducts } from '../staticData/productsGenerator';
 import useProducts from '../Hooks/useProducts';
-import useCategories from '../Hooks/useCategories';
+import useCategories, { noneCategoryItem } from '../Hooks/useCategories';
 import { CategoryItemSkeleton } from '../components/categories-component/categoryItem-Skeleton';
 import { blozomSearchState, setSelectedCountry } from '../../../redux/slices/blozomSearchSlice';
 import {useDispatch, useSelector} from 'react-redux'
@@ -176,8 +176,7 @@ if(selectedCountry){
           />
         </VStack>):<>
         <CategoryItemUp
-             category={{"banner": "60", "commision_rate": 0, "created_at": "2022-12-25T20:57:51.000Z", "deleted_at": "2021-11-14T07:53:00.000Z", "digital": 1, "featured": 1, 
-              "food": 0, "icon": "11", "id": 123456789, "image":'', "level": 1, "meta_description": "", "meta_title": "COMPUTING", "name": "electronics", "parent_id": 0, "slug": "computing", "top": 1, "updated_at": "2021-11-14T07:53:00.000Z"}}
+             category={noneCategoryItem}
               imageSource={require('../assets/none.png')}
               name={'All'}
           />

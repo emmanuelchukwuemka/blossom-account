@@ -3,7 +3,7 @@ import React from 'react'
 import { useCategories } from '../../../../hooks/useCategories'
 
 const CategoriesV = () => {
-    const {loading,categories}=useCategories();
+    // const {loading,categories}=useCategories();
   return (
     <View style={{flex:1}}>
       <Text>CategoriesV</Text>
