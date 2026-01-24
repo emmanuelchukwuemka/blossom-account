@@ -45,7 +45,7 @@ followerId:user?.id
             }
             else{
 const res=await bloomzonSellerAppApi.post("/api/v1/reels/unfollow-page",{
-followingId:reel?.userId.toString(),
+followingId:reel?.userId?.toString(),
 followerId:user?.id.toString()
 },{
     headers:{
@@ -58,8 +58,8 @@ followerId:user?.id.toString()
 
         }
         catch(err:any){
-            console.log(getErrorMessage(err));
-Alert.alert(getErrorMessage(err));
+            console.log(err.response.data);
+Alert.alert("Unfollow not succcessful","Something went wrong please try again");
         }
         finally{
 setFollowLoading(false);

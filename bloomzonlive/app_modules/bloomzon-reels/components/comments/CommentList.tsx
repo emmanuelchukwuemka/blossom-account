@@ -55,6 +55,12 @@ return ()=>{
       });
   };
 
+  if(comments.length == 0 ){
+    return <>
+    <Text style={{textAlign:"center",padding:20}}>No comments</Text>
+    </>
+  }
+
   return (
     <FlatList
       data={comments.filter((c) => !c.replyId)} // only top-level comments

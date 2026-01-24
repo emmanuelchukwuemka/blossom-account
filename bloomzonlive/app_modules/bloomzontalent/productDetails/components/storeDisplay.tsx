@@ -61,7 +61,7 @@ const StoreDisplay: React.FC<Props> = ({ store }) => {
 
             {/* {' borderWidth:1,borderColor:Colors.color2'} */}
             <View style={[{borderRadius:30,padding:2},globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap5]}>
-            <AntDesign name="checkcircle" style={{ color: Colors.color2 }} size={14} />
+            <AntDesign name="check-circle" style={{ color: Colors.color2 }} size={14} />
             <Text style={[styles.verified]}>Verified</Text>
 </View>
           

@@ -6,7 +6,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
 import { AntDesign, Feather } from "@expo/vector-icons";
 import { AirbnbRating } from "react-native-elements";
@@ -129,7 +129,7 @@ Alert.alert("Something went wrong",err.message)
             try{
             await AsyncStorage.setItem("productId",product.id.toString());
             // navigate.navigate("WinnersProductDetails" as never)
-            router.push("/product-details/winners-product-details" as never)
+            router.push("/product-details/winners-products-details" as never)
             }
             catch(err:any){
 Alert.alert("Something went wrong",err.message)

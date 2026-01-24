@@ -2,6 +2,7 @@ import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from "rea
 import React from "react";
 import { Feather } from "@expo/vector-icons"; 
 import { FontAwesome } from "@expo/vector-icons";
+import { Alert } from "react-native";
 
 interface Props {
   onFollow: () => void;
@@ -41,24 +42,28 @@ const ProfileActions: React.FC<Props> = ({
       <View style={styles.rightGroup}>
         <TouchableOpacity
           style={styles.socialBox}
-          onPress={() => onSocialPress("youtube")}
+          onPress={() =>{
+                 Alert.alert("Not connected","This seller has not yet connect his Youtube account ")
+
+            onSocialPress("youtube")
+          }}
         >
           <FontAwesome name="youtube-play" size={20} color="#fff" />
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.socialBox}
-          onPress={() => onSocialPress("instagram")}
+          onPress={() => {
+            onSocialPress("instagram")
+            Alert.alert("Not connected","This seller has not yet connect his Instagram account ")
+
+          }
+        }
         >
           <FontAwesome name="instagram" size={20} color="#fff" />
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.socialBox}
-          onPress={() => onSocialPress("tiktok")}
-        >
-          <FontAwesome name="music" size={20} color="#fff" />
-        </TouchableOpacity>
+    
       </View>
     </View>
   );

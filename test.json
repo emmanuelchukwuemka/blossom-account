@@ -1,16 +1,1 @@
-[
-    {
-        "id": 46,
-        "image": "https://example.com/clothing.jpg",
-        "label": "clothing",
-        "name": "Clothing",
-        "status": 1
-    },
-    {
-        "id": 14,
-        "image": "https://res.cloudinary.com/deqrm6ki6/image/upload/v1723763027/he921shznpjgalgrduml.png",
-        "label": "Bags & Luggage",
-        "name": "Bags, luggage and accessories",
-        "status": 1
-    }
-]
+{}

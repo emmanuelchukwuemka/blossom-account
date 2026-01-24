@@ -1,6 +1,5 @@
-import { View, Text, StyleSheet, ActivityIndicator, StatusBar, Image, Alert } from 'react-native'
+import { View, Text, StyleSheet, ActivityIndicator, Alert } from 'react-native'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import HeaderBar from '../components/headerBar'
 import SellerProfile from '../components/sellerProfile'
 import globStyle, { height, screenPadding, statusBarHeight, width } from '../../../glob/style'
 import VideoControls from '../components/PlayerControls'
@@ -59,7 +58,7 @@ const fetchAllProducts=async ()=>{
   try{
     setAllProductsError("")
     setLoadingAllProducts(true);
-     const UserId=products?.[0]?.sellerId;
+     const UserId=products.find((e)=>e.sellerId)?.sellerId;
     if(!UserId)return;
  const res=await bloomzonlive_api.get("/product/seller/"+UserId, {
       headers:{
@@ -232,9 +231,7 @@ console.log('posting comment',err)
 
   const [products,setProducts]=useState<Product[]>([]);
   
-const goNext = ()=>{
-  console.log("play next video")
-}
+
   // Register listener for status updates
   // Listen for playback updates (progress, duration & mute)
 
@@ -304,7 +301,6 @@ else if(status.status==='readyToPlay'){
 useEffect(()=>{
   if(!VideoPlayer)return
 if(VideoPlayer?.status==="readyToPlay" && isActive){
-  console.log("ready to play")
 if(!isPlaying)setIsPlaying(true)//start playing
 }
 else if(!isActive){
@@ -338,7 +334,7 @@ useEffect(() => {
 toggleLike();
           },
             value: numberToSocialMediaFormat(liked && !likedIncluded ? item.likesCount+1 : item.likesCount),
-            icon: <Ionicons name={liked ? "heart" : "heart-outline"} size={24} color={Colors.white} />,
+            icon: <Ionicons name={liked ? "heart" : "heart-outline"} size={30} color={Colors.white} />,
         },
         {
           onPress:()=>{
@@ -346,23 +342,24 @@ toggleLike();
 setCommentModal(true);
           },
             value: numberToSocialMediaFormat(comments.length||item.commentsCount),
-            icon: <FontAwesome name="commenting-o" size={24} color={Colors.white} />
+            icon: <FontAwesome name="commenting-o" size={30} color={Colors.white} />
         },
         // {
         //     value: numberToSocialMediaFormat(50000),
-        //     icon: <Ionicons name="arrow-redo-sharp" size={24} color={Colors.white} />
+        //     icon: <Ionicons name="arrow-redo-sharp" size={30} color={Colors.white} />
         // },
         {
             value: 'Start Order',
-            icon: <AntDesign name="inbox" size={24} color={Colors.white} />,
+            icon: <AntDesign name="inbox" size={30} color={Colors.white} />,
             onPress:()=>{
-
+              setShowAllProducts(false)
 setReelProductsModal(true);
+if(!products.length)fetchProducts();
           }
         },
         {
             value: "All",
-            icon: <AntDesign name="shopping-cart" size={24} color={Colors.white} />,
+            icon: <AntDesign name="shopping-cart" size={30} color={Colors.white} />,
             onPress:()=>{
               fetchAllProducts();
               setShowAllProducts(true);
@@ -374,7 +371,7 @@ setReelProductsModal(true);
 setShowMoreOptions(true);
           },
             value: "More",
-            icon: <FontAwesome5 name="ellipsis-h" size={24} color={Colors.white} />
+            icon: <FontAwesome5 name="ellipsis-h" size={30} color={Colors.white} />
         }
     ], [liked,user,comments])
 const [fetchingProduct,setFetchingProduct]=useState<boolean>(true);
@@ -383,23 +380,16 @@ const fetchProducts=async ()=>{
   try{
     setFetchingProduct(true);
     const data=parse(item.productIds)?.length >0? parse(item?.productIds):(typeof parse(item.moreOptions).productIds=='string'?parse(item.moreOptions).productIds:JSON.stringify(parse(item.moreOptions).productIds));
-
 if(data && data?.length==0 && !data)return setFetchingProduct(false);
-console.log(data);
-const res=await bloomzonlive_api.get("/product-ids/"+data);
+
+const res=await bloomzonlive_api.get("/product-ids/"+JSON.stringify(data));
 // setProducts(res.data.data);
-console.log(res.data)
+console.log(res.data.data?.length)
 if(res?.data?.data && res?.data?.data?.length>0)setProducts(res.data.data);
-//test
-if(data?.[0])ProductService.getRetailerProductById(data?.[0]).then((res:any)=>{
-  console.log(res);
-}).catch((err)=>{
-  console.log(err);
-});
 
   }
   catch(err:any){
-//  console.error('error fetching reels products',{err});
+ console.error('error fetching reels products',{err:err.response.data});
   }
   finally{
     setFetchingProduct(false)

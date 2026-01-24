@@ -36,7 +36,7 @@ const VideoControls: React.FC<VideoControlsProps> = ({
       <TouchableOpacity style={styles.roundBtn} onPress={onPlayPause}>
         <Ionicons
           name={isPlaying ? "pause" : "play"}
-          size={22}
+          size={30}
           color="#fff"
         />
       </TouchableOpacity>
@@ -64,7 +64,7 @@ const VideoControls: React.FC<VideoControlsProps> = ({
       <TouchableOpacity style={styles.roundBtn} onPress={onToggleMute}>
         <Ionicons
           name={isMuted ? "volume-mute" : "volume-high"}
-          size={22}
+          size={30}
           color="#fff"
         />
       </TouchableOpacity>
@@ -84,11 +84,11 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255, 255, 255, 0)",
   },
   roundBtn: {
-    width: 34,
-    height: 34,
+    width: 44,
+    height: 44,
     justifyContent: "center",
     alignItems: "center",
-    borderRadius: 34 / 2,
+    borderRadius: 44 / 2,
     backgroundColor: "rgba(0,0,0,0.6)",
   },
   timeText: {

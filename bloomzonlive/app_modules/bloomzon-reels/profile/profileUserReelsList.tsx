@@ -22,7 +22,7 @@ interface Props {
 }
 
 const { width } = Dimensions.get("window");
-const ITEM_WIDTH = width / 2; // 2 items per row
+const ITEM_WIDTH = width / 3 ; // 2 items per row
 
 const ReelsGrid: React.FC<Props> = ({ profile, onReelPress,search }) => {
   const [reels, setReels] = useState<BloomzonReels[]>([]);
@@ -65,10 +65,11 @@ setLoading(false);
   if(loading){
     return <UserReelsSkeleton/>
   }
+
   return (
     <FlatList
       data={[...filteredReels]}
-      numColumns={2}
+      numColumns={3}
       scrollEnabled={false}
       keyExtractor={(item) => item.id}
       renderItem={({ item }) => {
@@ -107,6 +108,7 @@ const styles = StyleSheet.create({
     width: ITEM_WIDTH,
     height: ITEM_WIDTH * 1.3,
     marginBottom: 3,
+    padding:3
   },
   title:{
 fontWeight:"bold",  

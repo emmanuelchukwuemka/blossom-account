@@ -6,8 +6,7 @@ import { PersistGate } from "redux-persist/integration/react";
 
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import IncomingCall from 'bloomzonlive/app_modules/voice-call/screens/IncommingCall';
-import { Appearance, Platform } from 'react-native';
-import Sheet from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/Sheet';
+import { Appearance } from 'react-native';
 import SheetIos from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SheetIos';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import SelectedProductListener from 'bloomzonlive/app_modules/gift_registery/components/SelectedProductListener';

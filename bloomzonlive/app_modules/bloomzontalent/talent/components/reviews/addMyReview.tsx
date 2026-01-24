@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View, StyleSheet, Alert } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { setBottomSheet } from '../../../../../redux/slices/blozomSearchSlice';
-import globStyle, { iconButtonStyle, width } from '../../../../../glob/style';
-import { AirbnbRating, Rating } from 'react-native-elements';
+import globStyle, { iconButtonStyle } from '../../../../../glob/style';
+import { Rating } from 'react-native-elements';
 import { BR } from '../../../../../utils/height';
 import MyButton from '../../../../../utils/button';
 import { Colors } from '../../../../../constants/Colors';
@@ -45,7 +45,7 @@ setSubmmited(true);
 setTimeout(() => {
   setSubmitting(false);
   dispatch(setBottomSheet(false));
-}, 3000);
+},0);
     }
     catch(err:any){
       Alert.alert("Something went wrong",err.message)
@@ -103,7 +103,7 @@ setSubmitting(false);
       />
       <BR height={10}/>
       <MyButton onPress={submit} style={{backgroundColor:submmited ? Colors.green:Colors.yellow}}>
-        {submmited ? <Text style={{color:"white"}}>Submitted successfully <AntDesign size={20} name="checkcircle" color="white"/></Text>:submitting ? <Text style={{color:Colors.white}}>Please wait <Spinner size={18} color="white"/></Text>:<Text  style={{color:Colors.white}}>Submit Review</Text>}
+        {submmited ? <Text style={{color:"white"}}>Submitted successfully <AntDesign size={20} name="check-circle" color="white"/></Text>:submitting ? <Text style={{color:Colors.white}}>Please wait <Spinner size={18} color="white"/></Text>:<Text  style={{color:Colors.white}}>Submit Review</Text>}
       </MyButton>
     </View>
   );
