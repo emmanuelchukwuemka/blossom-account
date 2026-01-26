@@ -20,7 +20,7 @@ const HomeBox = () => {
       <View style={styles.bottomSection}>
         <View style={styles.buttonsRow}>
           <TouchableOpacity onPress={()=>{
-            router.push("/talent-catch-screens")
+            router.push("/(tabs)/bloomzon-talent-catch")
           }} style={[styles.button]}>
             <Text style={styles.buttonText}>View Bloomzon Talent Catch</Text>
           </TouchableOpacity>
@@ -33,7 +33,7 @@ const HomeBox = () => {
           }  
 }/>
           <TouchableOpacity onPress={()=>{
-            router.push("/product-details")
+            router.push("/(tabs)/bloomzon-product-details")
           }} style={styles.button}>
             <Text style={styles.buttonText}>View Bloomzon Talent Store</Text>
           </TouchableOpacity>

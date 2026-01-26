@@ -216,7 +216,7 @@ if(success){
               uri:
                 typeof item.images === "object"
                   ? item.images[0]
-                  : (item.images as any).split(",")[0],
+                  : (item.images as any)?.split(",")[0],
             }}
             style={styles.productImage}
             resizeMode="contain"

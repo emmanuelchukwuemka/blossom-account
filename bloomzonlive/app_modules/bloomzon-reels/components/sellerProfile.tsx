@@ -124,12 +124,13 @@ if(loading )return <SellerProfileSkeleton/>
             globStyle.flexItem,
             globStyle.alignCenter,
             globStyle.flexBetween,
-styles.Xcontainer
-
+styles.Xcontainer,{
+    zIndex:2
+}
         ]}>
         <Pressable onPress={()=>{
             router.push({
-                pathname:"/bloomzon-reels/user_profile",
+               pathname:"/bloomzon-reels/user_profile",
                 params:{
                     sellerId:reel.userId}
             })

@@ -18,7 +18,7 @@ export const data =[
       { id:1,
       title:"Bloomzon Live",
       image:live,
-      path:"/bloomzon-live"
+      path:"/(tabs)/bloomzon-live"
       
 },
 
@@ -26,7 +26,7 @@ export const data =[
      { id:2,
       title:"Bloomzon TV",
       image:bloomzonTV,
-      path:"/bloomzon-tv"
+      path:"/(tabs)/bloomzon-tv"
       
 },
 
@@ -34,14 +34,14 @@ export const data =[
      { id:91,
       title:"Bloomzon Reels",
       image:reels,
-      path:"/bloomzon-reels"
+      path:"/(tabs)/bloomzon-reels"
 
       
 },
      { id:3,
       title:"Bidshows",
       image:bidshow,
-      path:"/bidshow"
+      path:"/(tabs)/bloomzon-bidshow"
       
 },
 

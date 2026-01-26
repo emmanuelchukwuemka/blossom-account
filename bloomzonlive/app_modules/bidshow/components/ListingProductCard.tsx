@@ -26,7 +26,7 @@ const ListingProductCard: React.FC<Props> = ({ product,loved ,onLovePress}) => {
       }}
     >
       <Image
-        source={{ uri: (product.images as any).split(',')?.[0] }}
+        source={{ uri: (product.images as any)?.split(',')?.[0] }}
         style={{
           width: 80,
           height: 80,

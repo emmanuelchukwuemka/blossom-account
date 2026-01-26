@@ -3,6 +3,7 @@ import { AntDesign, Feather, FontAwesome5 } from "@expo/vector-icons"
 import { useSelector } from "react-redux"
 import { useGetCartQuery } from "../../Redux/Stores/cartApi"
 import React from "react"
+import { usePathname } from "expo-router"
 
 export default function TabLayout() {
   const iconSize = 20
@@ -18,12 +19,30 @@ export default function TabLayout() {
 
   const cartCount =
     isLoggedIn && Array.isArray(cart) ? cart.length : 0
+  const pathname = usePathname(); // 👈 current route path
+
+  const isDarkPage = pathname === '/bloomzon-reels' || pathname === '/bloomzon-live-stream'
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: 'rgb(255,145,0)', // iOS blue
+
+        // ICON + TEXT COLORS
+        tabBarActiveTintColor: isDarkPage ? '#fff' : 'rgb(255,145,0)',
+        tabBarInactiveTintColor: isDarkPage ? '#aaa' : '#666',
+
+        // TAB BAR BACKGROUND
+        tabBarStyle: {
+          backgroundColor: isDarkPage ? '#000' : '#fff',
+          borderTopWidth: 0,
+        },
+
+        // LABEL STYLE (optional cleaner look)
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '500',
+        },
       }} >
       <Tabs.Screen
         name="home"
@@ -100,11 +119,65 @@ export default function TabLayout() {
 
       <Tabs.Screen
         name="source-by-region"
-        options={{ 
-         href:null
-    }}
+        options={{
+          href: null
+        }}
+      />
+      <Tabs.Screen
+        name="bloomzon-live"
+        options={{
+          href: null
+        }}
       />
 
+      <Tabs.Screen
+        name="bloomzon-tv"
+        options={{
+          href: null
+        }}
+      />
+      <Tabs.Screen
+        name="bloomzon-reels"
+        options={{
+          href: null
+        }}
+      />
+      <Tabs.Screen
+        name="bloomzon-bidshow"
+        options={{
+          href: null
+        }}
+      />
+      <Tabs.Screen
+        name="bloomzon-talent-catch"
+        options={{
+          href: null
+        }}
+      />
+
+      <Tabs.Screen
+        name="bloomzon-talent-session-videos"
+        options={{
+          href: null
+        }}
+      />
+
+
+      <Tabs.Screen
+        name="bloomzon-product-details"
+        options={{
+          href: null
+        }}
+      />
+
+
+
+      <Tabs.Screen
+        name="bloomzon-live-stream"
+        options={{
+          href: null
+        }}
+      />
     </Tabs>
   )
 }

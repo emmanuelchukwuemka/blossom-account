@@ -46,6 +46,8 @@ import AuctionWinnerModal from "../components/AuctionWinnerModal";
 import LiveVideoSelling from "../components/LiveVideoSelling";
 import { router, useLocalSearchParams, useRouter } from "expo-router";
 import { CommonUser } from "bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice";
+import ProductService from "services/products/productServices";
+import globStyle from "bloomzonlive/glob/style";
 
 const BG_COLOR="#555050ff";
 const BidShowLiveScreen = () => {
@@ -77,7 +79,7 @@ const BidShowLiveScreen = () => {
   const [secs,setSecs]=useState<number>(0);
 const {adminSettings,loading:adminSettingsLoading}=useAdminSettings();
 
-useLiveComments(item.id.toString(),setComments);
+useLiveComments(item?.id.toString(),setComments);
 const {settings:settingsRemote}=useRealtimeLiveOrders(item?.id.toString());
 
   const [bidShow, setBidShow] = useState<BidShow | null>(null);
@@ -147,9 +149,14 @@ console.log(res.data);
   const fetchProductDetails=async (productId:string)=>{
     if(!productId)return console.log("no product id",{productId});
     try{
+      console.log("getting product with id",{productId})
       setLoadingProduct(true);
 setLoadingProductError("");
+
+
 const res=await bloomzonlive_api.get("/product/"+productId);
+
+
 // console.log("product fetched successfully");
 if(res?.data?.product)setCurrentProduct(res.data.product);
 else{
@@ -435,10 +442,16 @@ toggleLike()
 
 
         {/* Product & Auction Info */}
-        {currentProduct ? <BidShowBottomInfo onSendComment={handleCommentSubmit} productIdDetails={parse(bidShow?.productsIds)?.[currentProductIndex||0]} currentProduct={currentProduct as Product} auctionEnded={false} bidShow={bidShow} />:
+        {loadingProduct ? 
         <View style={[{width:"100%",height:140,display:"flex",alignItems:"center",justifyContent:"center"},{
           
-        }]}><ActivityIndicator size="large" color={Colors.primary} /></View>}
+        }]}><ActivityIndicator size="large" color={Colors.primary} /></View>:
+        loadingProductError ? <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter]}>
+<Text style={{padding:20,color:"#d9cfcfff"}}>{loadingProductError}</Text>
+          </View>:
+        
+        <BidShowBottomInfo onSendComment={handleCommentSubmit} productIdDetails={parse(bidShow?.productsIds)?.[currentProductIndex||0]} currentProduct={currentProduct as Product} auctionEnded={false} bidShow={bidShow} />
+        }
 
         <View style={{height:navBottomHeight}}/>
       </View>

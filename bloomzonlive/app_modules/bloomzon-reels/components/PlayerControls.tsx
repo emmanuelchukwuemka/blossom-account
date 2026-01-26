@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
   container: {
     width: "100%",
     padding: 8,
+    paddingBottom:40,
     flexDirection: "row",
     borderRadius:10,
     alignItems: "center",

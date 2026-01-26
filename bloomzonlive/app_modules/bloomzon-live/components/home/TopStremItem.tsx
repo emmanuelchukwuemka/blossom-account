@@ -53,7 +53,7 @@ useEffect(()=>{
         {/* Play / Pause */}
         <TouchableOpacity style={styles.controlsButton} onPress={() => {
           router.push({
-            pathname:"/bloomzon-live/live",
+         pathname:"/(tabs)/bloomzon-live-stream",
             params: {item:JSON.stringify(item)} as any
           })
         }}>

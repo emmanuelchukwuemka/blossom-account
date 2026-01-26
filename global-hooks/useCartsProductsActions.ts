@@ -35,7 +35,7 @@ export const useCartActions = (userId: number) => {
       {
       product_id: Number((product as Product).id),
       product_title: (product as Product).title,
-      product_image: Array.isArray((product as Product).images) ? (product as Product).images[0]: ((product as Product).images as any).split(",")[0],
+      product_image: Array.isArray((product as Product).images) ? (product as Product).images[0]: ((product as Product).images as any)?.split(",")[0],
       product_price: (product as Product).price,
       product_variation: [], 
       quantity: 1

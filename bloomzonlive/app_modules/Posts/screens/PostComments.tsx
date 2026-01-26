@@ -26,6 +26,7 @@ import CommentInput from 'bloomzonlive/app_modules/bloomzon-reels/components/com
 import { AlphaToNumerics } from 'util/func/AlphaToNumerics';
 import { useDispatch, useSelector } from 'react-redux';
 import PostServices from './profile/posts.services';
+import Spinner from 'util/custom/Spinner';
 
 const PostComments:React.FC= () => {
     const {post:postData}=useLocalSearchParams();
@@ -39,7 +40,7 @@ const PostComments:React.FC= () => {
   );
  const loadComments=async (noCommentsLoading?:boolean)=>{
         try{
-            if(noCommentsLoading)setLoadingComments(true);
+            if(!noCommentsLoading)setLoadingComments(true);
           const res=await bloomzonlive_api.get("/comments/"+AlphaToNumerics(post?.uid));
            setComments(res.data.comments.reverse());
           if(post && post.comments !== res.data.comments.length) PostServices.updatePost(post.id.toString(),{comments:res.data.comments.length})
@@ -141,12 +142,12 @@ return <>
 
 {post && <PostItem  item={post}/>}
 
-{loadingComments && <View style={{flex:1,justifyContent:"center",alignItems:"center"}}>
-    <Text style={{fontSize:16,textAlign:"center",color:Colors.darkGray}}>Loading comments...</Text>
-    </View>}
+{loadingComments ? <View style={{flex:1,justifyContent:"center",alignItems:"center"}}>
+    <Text style={{fontSize:14,textAlign:"center",color:Colors.darkGray}}> <Spinner size={20}/></Text>
+    </View>:
 
 
-      <CommentList comments={comments} />
+      <CommentList comments={comments} />}
       <View style={{height:50}}/>
 
 

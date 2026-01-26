@@ -62,7 +62,7 @@ const ModalProductCard = ({ item }) => {
 
       {item.images ? (
         <Image
-          source={{ uri: (item.images as any).split(",")[0] }}
+          source={{ uri: (item.images as any)?.split(",")[0] }}
           style={styles.image}
           resizeMode="cover"
         />

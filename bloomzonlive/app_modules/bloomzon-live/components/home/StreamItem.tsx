@@ -18,7 +18,7 @@ const StreamItem: React.FC<Props> = ({ item }) => {
   return (
     <TouchableOpacity style={styles.card} activeOpacity={0.85} onPress={()=>{
 router.push({
-  pathname:"/bloomzon-live/live",
+  pathname:"/(tabs)/bloomzon-live-stream",
   params:{item:JSON.stringify(item)} as any
 })
     }}>

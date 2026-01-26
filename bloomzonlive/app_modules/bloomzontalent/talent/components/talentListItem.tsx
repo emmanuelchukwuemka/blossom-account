@@ -26,7 +26,7 @@ const thumbnail_video:Video | undefined=(item?.videos||[] as Video[]).filter((e:
               dispatch(setCurrentVideosList('videos'))
     dispatch(setCurrentVideo(item[currentVideosList||'videos' as "videos"]?.[0]));
     // navigation.navigate("SeasonVideos" as never);
-    router.push("/talent-catch-screens/season-videos" as never)
+    router.push("/(tabs)/bloomzon-talent-session-videos" as never)
 }
   return (
    <View style={[style.container,globStyle.flexItem,globStyle.flexStart,globStyle.flexGap10]}>

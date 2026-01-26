@@ -61,7 +61,7 @@ const data:bidshow_live_orders|any={
     bidDeclinedAt:new Date().toISOString(),
     bidShowId:bidShow?.id.toString()||"",
     bidPrice:price||(parse(bidShow?.productsIds||"[]").find((e:any)=>currentProduct.id==e.productId) as bidShowProducts).listingDiscount,
-    productImage:(currentProduct.images as any).split(",")?.[0],
+    productImage:(currentProduct.images as any)?.split(",")?.[0],
     productPrice:currentProduct?.price||0,
     productName:currentProduct?.title,
     productId:currentProduct?.id.toString()||"",
@@ -122,7 +122,7 @@ finally{
     >
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <Image
-          source={{ uri: (currentProduct?.images as any).split(",")?.[0] }}
+          source={{ uri: (currentProduct?.images as any)?.split(",")?.[0] }}
           style={{ width: 50, height: 50, borderRadius: 6,backgroundColor:"#cdcacaff"}}
         />
         <View style={{ marginLeft: 10 }}>

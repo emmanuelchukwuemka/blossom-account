@@ -496,13 +496,14 @@ player={VideoPlayer as any}
 
 nativeControls={false}
 contentFit='contain'
-contentPosition={{dy:-(statusBarHeight*2),dx:0}}
                             style={[styles.video,{
-        height:height+statusBarHeight,
-        // marginTop:-(statusBarHeight)
+        transform:[{
+          translateY:-80
+        }]
                             }]}
                           
                         />}
+
                         {loading && <View style={[styles.video,globStyle.flexItem,globStyle.justifyCenter,globStyle.alignCenter,
                           {
         height:height+statusBarHeight,

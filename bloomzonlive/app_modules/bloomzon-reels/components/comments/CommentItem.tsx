@@ -86,7 +86,6 @@ const CommentItem: React.FC<Props> = ({ item, onReply ,noLikes}) => {
           <Text style={styles.username}>{item.username}</Text>
           {item.isStreamer && <Text style={styles.creator}> · Creator</Text>}
         </View>
-
         {!item?.loading ? <Text style={styles.text}>{item.content}</Text> : <Skeleton width={width * 0.4} height={40} style={{
           borderRadius: 10
         }} />}
