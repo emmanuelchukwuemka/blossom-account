@@ -56,7 +56,7 @@ if(datePickerDefault  && selectionType=='date'){
 setSelectedDate(datePickerDefault);
 onTextChange(datePickerDefault);
 }
-  },[datePickerDefault])
+  },[datePickerDefault,selectionType])
 
   useEffect(()=>{
         //  console.log({addressAutoCompleteData},selectionType)

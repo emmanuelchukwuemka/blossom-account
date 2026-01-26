@@ -44,7 +44,7 @@ const Step1:React.FC<props>= ({editabledata,onEditChange}) => {
 // if(editabledata)setCollectedData({...editabledata})
   // },[editabledata])
   const validateField = (field: string, value: string) => {
-    if(value=='')return ''
+
     switch (field) {
       case "firstAndLastName":
         if (!value) return "First and last name is required.";
@@ -159,9 +159,12 @@ const Step1:React.FC<props>= ({editabledata,onEditChange}) => {
       state: validateField("state",editabledata?.state|| collectedData.state),
     };
   
+    console.log(errors);
+
     // Check if any of the errors is not null or undefined
     const hasErrors = Object.values(errors).some((error) => error !== null && error !== "");
-  
+
+
     return !hasErrors; // Return true if no errors, false otherwise
   };
   
