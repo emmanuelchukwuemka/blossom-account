@@ -29,15 +29,15 @@ const CommentInput: React.FC<Props> = ({ onSend, allowModal }) => {
   );
 
   const [value, setValue] = useState("");
-  const [focused, setFocused] = useState(false);
+  const [isInputActive, setIsInputActive] = useState(false);
   const inputRef = useRef<TextInput>(null);
+  const h = useNavHeight();
+  const dispatch = useDispatch();
 
-  const h=useNavHeight();
-  const dispatch=useDispatch();
   useEffect(() => {
     if (replyComment && allowModal) {
-      setFocused(true);
-      setTimeout(() => inputRef.current?.focus(), 50);
+      setIsInputActive(true);
+      setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [replyComment]);
 
@@ -45,46 +45,71 @@ const CommentInput: React.FC<Props> = ({ onSend, allowModal }) => {
     if (!value.trim()) return;
     onSend(value);
     setValue("");
-    setFocused(false);
+    closeInput();
   };
 
-  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+  const closeInput = () => {
+    Keyboard.dismiss();
+    setIsInputActive(false);
+    if (replyComment) {
+      dispatch(setReplyComment(null));
+    }
+  };
 
- useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
-      () => {
-        setKeyboardVisible(true); // or some other action
-      }
-    );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        setKeyboardVisible(false); // or some other action
-      }
-    );
+  const openInput = () => {
+    setIsInputActive(true);
+    setTimeout(() =>{
+       inputRef.current?.focus()
+      console.log("focused fired");
+    }, 100);
+  };
 
-    return () => {
-      keyboardDidHideListener.remove();
-      keyboardDidShowListener.remove();
-    };
-  }, []);
+  // Static placeholder view (Facebook-style)
+  const PlaceholderView = (
+    <TouchableOpacity 
+      style={styles.placeholderContainer} 
+      onPress={openInput}
+      activeOpacity={0.7}
+    >
+      <View style={styles.placeholderContent}>
+        <Text style={styles.placeholderText}>
+          {replyComment
+            ? `Reply to ${replyComment.username}`
+            : "Add comment..."}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
 
-  const Input = (
+  // Active input view
+  const ActiveInput = (
     <View style={styles.row}>
       {replyComment && (
-    <TouchableOpacity style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexCenter,{
-
-backgroundColor:Colors.primary,
-width:30,height:30,
-borderRadius:15
-    }]} onPress={()=>{
-dispatch(setReplyComment(null));
-    }}>
-        <Text style={{color:"white",fontSize:20}}>x</Text>
-      </TouchableOpacity>
-      )
-        }
+        <TouchableOpacity
+          style={[
+            globStyle.flexItem,
+            globStyle.alignCenter,
+            globStyle.flexCenter,
+            {
+              backgroundColor: Colors.primary,
+              width: 30,
+              height: 30,
+              borderRadius: 15,
+              marginRight: 8,
+            },
+          ]}
+          onPress={() => {
+            dispatch(setReplyComment(null));
+            if (!value) {
+              closeInput();
+            }
+          }}
+        >
+          <Text style={{ color: "white", fontSize: 18, fontWeight: "600" }}>
+            ×
+          </Text>
+        </TouchableOpacity>
+      )}
       <TextInput
         ref={inputRef}
         style={styles.input}
@@ -95,65 +120,103 @@ dispatch(setReplyComment(null));
         }
         value={value}
         multiline
-        placeholderTextColor="#4c4444ff"
-        onFocus={() => allowModal && setFocused(true)}
-        onBlur={() => !value && setFocused(false)}
+        placeholderTextColor="#999"
         onChangeText={setValue}
+          autoFocus={false}
+  showSoftInputOnFocus={true} // important on some Android devices
       />
 
-      <TouchableOpacity onPress={send}>
-        <Ionicons name="send" size={28} color="#F67F00" />
+      <TouchableOpacity 
+        onPress={send}
+        disabled={!value.trim()}
+        style={styles.sendButton}
+      >
+        <Ionicons 
+          name="send" 
+          size={24} 
+          color={value.trim() ? "#F67F00" : "#ccc"} 
+        />
       </TouchableOpacity>
     </View>
   );
 
-  // ✅ Modal opens ONLY when focused
-  if (allowModal && focused) {
+  // Modal mode (full screen with keyboard)
+  if (allowModal && isInputActive) {
     return (
       <Modal
         visible
         transparent
-        animationType="slide"
+        animationType="fade"
         statusBarTranslucent
-        onRequestClose={() => setFocused(false)}
+        onRequestClose={closeInput}
       >
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           style={styles.modalRoot}
-          keyboardVerticalOffset={Platform.OS === "ios" ? 20 : 0}
+          keyboardVerticalOffset={0}
         >
-          {/* Tap outside to close */}
-          <Pressable style={styles.overlay} onPress={() => {
-            console.log("pressed outside")
-            setFocused(false)}
-           } />
-
-          {Input}
-          {!isKeyboardVisible && <View style={{height:h||50}}/>}
-
+          <Pressable 
+            style={styles.overlay} 
+            onPress={closeInput}
+          />
+          <View style={styles.inputWrapper}>
+            {ActiveInput}
+          </View>
         </KeyboardAvoidingView>
       </Modal>
     );
   }
 
-  // ✅ Inline (tab view or non-modal usage)
-  return Input;
+  // Inline mode - show placeholder when not active
+  if (allowModal) {
+    return PlaceholderView;
+  }
+
+  // Non-modal usage (always show input)
+  return ActiveInput;
 };
 
 export default CommentInput;
+
 const styles = StyleSheet.create({
+  // Placeholder styles (Facebook-like)
+  placeholderContainer: {
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: "#fff",
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: "#ddd",
+  },
+  placeholderContent: {
+    backgroundColor: "#f0f0f0",
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    minHeight: 40,
+    justifyContent: "center",
+  },
+  placeholderText: {
+    color: "#65676b",
+    fontSize: 15,
+  },
+
+  // Modal styles
   modalRoot: {
     flex: 1,
     justifyContent: "flex-end",
-    alignItems:"flex-end"
   },
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.2)",
+    backgroundColor: "rgba(0,0,0,0.4)",
   },
+  inputWrapper: {
+    backgroundColor: "#fff",
+  },
+
+  // Input styles
   row: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "flex-end",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
@@ -162,9 +225,18 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-
     minHeight: 40,
     maxHeight: 120,
-    paddingVertical: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    fontSize: 15,
+    backgroundColor: "#f0f0f0",
+    borderRadius: 20,
+    marginRight: 8,
+  },
+  sendButton: {
+    padding: 8,
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
