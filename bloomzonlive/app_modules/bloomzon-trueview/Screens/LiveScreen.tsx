@@ -15,6 +15,8 @@ import { TrueViewLiveSession, TrueViewStream } from "../types/trueview.types";
 import { filter } from "lodash";
 import { formatToCamelCase } from "../../../logics/lib";
 import { router } from "expo-router";
+import { Colors } from "bloomzonlive/constants/Colors";
+import globStyle, { height } from "bloomzonlive/glob/style";
 
 const liveData = [
   {
@@ -188,6 +190,7 @@ if(res.data.data){
       </ScrollView>
 
 {error && !loading && <Text style={{width:"100%",color:"#444",padding:30,textAlign:"center"}}>{error}</Text>}
+{data.length===0 && !loading && <View style={[{flex:1,backgroundColor:Colors.white,paddingBottom:10},globStyle.flexItem,globStyle.alignCenter,globStyle.justifyCenter]}><Text style={{width:"100%",color:"#444",padding:30,textAlign:"center"}}>Nobody is live on trueview come back later</Text></View>}
       {/* Grid */}
       {loading ? (
         <FlatList

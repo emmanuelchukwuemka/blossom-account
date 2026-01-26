@@ -5,17 +5,13 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import { TrueViewStream } from '../types/trueview.types'
 import Skeleton from '../../../utils/skeleton'
 import JustForYouCard, { JustForYouCardSkeleton } from '../components/justForYouCard'
-import HastoFollowCard, { HastoFollowCardSkeleton } from '../components/hastoFollowCard'
+import HastoFollowCard, { MasonryVideoLayout } from '../components/hastoFollowCard'
 import { bloomzonlive_api } from '../../../configs/api'
 import { sortObjectsByDate2 } from '../../../logics/lib'
 import { getErrorMessage, truncateString } from '../../../logics/date'
 import { Colors } from '../../../constants/Colors'
 import { router } from 'expo-router';
-import { width } from 'bloomzonlive/glob/style';
 
-interface HotTopicsProps{
-
-}
 const Inspiration = () => {
     const [loading,setLoading]=useState<boolean>(false);
     const [refreshing,setRefreshing]=useState<boolean>(false);
@@ -64,14 +60,18 @@ return data.slice(10,data.length)||[]
     const showVideo=async (item:TrueViewStream)=>{
 // (navigation.navigate as any)("ReplayScreen" as never,{item});
   router.push({
-           pathname:"/bloomzon-trueview/live-streaming",
+    pathname:"/(tabs)/bloomzon-trueview-replay",
+
            params:{item:JSON.stringify(item)}
         })
     }
 
   return (
 <>
-          <View style={styles.section}>
+          <View style={{
+            flex:1,
+            padding:10
+          }}>
             {error && <View><Text style={{color:Colors.color2,textAlign:"center",width:"100%"}}>{error}</Text></View>}
 
             <TouchableOpacity
@@ -153,31 +153,8 @@ return data.slice(10,data.length)||[]
           {/* Who to Follow Section */}
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Has to follow</Text>
-        <FlatList
-      data={loadingToFollow ? [1,2,3,4,5,6] as any: toFollowContent}
-      keyExtractor={(_, index) => index.toString()}
-      numColumns={2} // 👈 2 items per row
-      columnWrapperStyle={{
-        flexDirection:"row",
-        justifyContent: "space-between", // space between columns
-        paddingHorizontal: 10,
-        gap:10,
-      }}
-      style={{
-        position:"relative"
-      }}
-      renderItem={({ item }) =>
-        loadingToFollow || typeof item=="number"? (
-          <HastoFollowCardSkeleton />
-        ) : (
-          <HastoFollowCard item={item as TrueViewStream} />
-        )
-      }
-      contentContainerStyle={{
-        paddingVertical: 10,
-      }}
-      showsVerticalScrollIndicator={false}
-    />
+            <MasonryVideoLayout loading={loadingToFollow} data={toFollowContent}/>
+
           </View>
         </>
   )
@@ -215,7 +192,7 @@ const styles = StyleSheet.create({
     borderBottomEndRadius: 100,
     borderBottomStartRadius: 100,
   },
-  section: { marginBottom: 10, backgroundColor: "#fff", paddingLeft: 16 ,gap:10},
+  section: { marginBottom: 10, backgroundColor: "#fff", paddingLeft: 6 ,gap:10},
   sectionHeader: { flexDirection: "row", justifyContent: "space-between" },
   sectionTitle: {
     fontWeight: "700",

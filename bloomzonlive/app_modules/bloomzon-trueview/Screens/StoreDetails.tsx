@@ -228,7 +228,7 @@ if(!item){
   return
 }
 router.push({
-  pathname:"/bloomzon-trueview/ReplayScreen",
+  pathname:"/(tabs)/bloomzon-trueview-replay",
   params:{item:JSON.stringify(item)}
 });
       }}>

@@ -31,7 +31,7 @@ import PostCommentModal from "../../bloomzon-live/components/postCommentModal";
 import { height } from "../../../glob/style";
 import { checkIfLiked } from "../../helpers/checkIfLiked";
 import { Product, Store } from "../../types/product.interface";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, usePathname } from "expo-router";
 import { useIsFocused } from "bloomzonlive/hooks/useIsFocused";
 import useLiveComments from "bloomzonlive/app_modules/bloomzon-live/hooks/useLiveComments";
 import { bloomzonSellerAppApi } from "bloomzonlive/configs/sellerAppApi";
@@ -204,6 +204,10 @@ useEffect(()=>{
   if(products.length>0)getStoreOfProduct(products[0]);
 },[products])
 const focused=useIsFocused();
+
+
+
+
   return (
     <>
     <View style={styles.container}>
@@ -222,7 +226,7 @@ const focused=useIsFocused();
         {/* Top nav (back + close) */}
         <View style={styles.topNav}>
           <TouchableOpacity
-            onPress={() => router.back()}
+            onPress={() =>router.replace("/(tabs)/trueview")}
             style={styles.topIcon}
           >
             <Ionicons name="arrow-back" size={25} color="#fff" />

@@ -111,7 +111,7 @@ if(res?.data?.data)setData(sortObjectsByDate2(res.data.data||[],"createdAt"));
         style={styles.imageWrapper}
         onPress={() => {
           router.push({
-           pathname:"/bloomzon-trueview/live-streaming",
+           pathname:"/(tabs)/bloomzon-trueview-replay",
            params:{item:JSON.stringify(item)}
         })
         }}

@@ -1,3 +1,3 @@
-import BidShowLiveScreen from "bloomzonlive/app_modules/bidshow/screens/BidShowLiveScreen";
+import LiveStream from "bloomzonlive/app_modules/bloomzon-live/components/LiveStream";
 
-export default BidShowLiveScreen
+export default LiveStream;

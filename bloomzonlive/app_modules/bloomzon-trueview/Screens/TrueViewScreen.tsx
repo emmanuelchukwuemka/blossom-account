@@ -19,6 +19,7 @@ import Icon from "react-native-vector-icons/FontAwesome";
 import Inspiration from "../components/Inspiration";
 import useNavHeight from "bloomzonlive/hooks/useNavHeight";
 import SearchInputDefault from "bloomzonlive/app_modules/blozomSearch/CountryProductsView/SearchInput/searchInputDefault";
+import { Colors } from "bloomzonlive/constants/Colors";
 
 const TrueViewScreen = () => {
   const [selectedTab, setSelectedTab] = useState("Inspiration");
@@ -119,7 +120,9 @@ return(
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: GENERAL },
+  container: { flex: 1, backgroundColor: 
+    Colors.white
+   },
   searchInput: {
     marginTop: 15,
   },

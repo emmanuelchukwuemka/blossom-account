@@ -1,106 +1,64 @@
-import React from "react";
-import { View, Text, Image, StyleSheet, Pressable } from "react-native";
-import { inspirationStyles as styles } from "../components/Inspiration";
-import { FontAwesome, Ionicons } from "@expo/vector-icons";
-import Skeleton from "../../../utils/skeleton";
-import { BR } from "../../../utils/height";
-import { width } from "../../../glob/style";
-import { TrueViewStream } from "../types/trueview.types";
-import { formatNumberToReadable } from "../../../logics/lib";
-import { router } from "expo-router";
-/** Real card (unchanged) */
-const HastoFollowCard:React.FC<{item:TrueViewStream}> = ({item}) => {
-   const showVideo=async (item:TrueViewStream)=>{
-  router.push({
-    pathname:"/bloomzon-trueview/live-streaming",
-    params:{item:JSON.stringify(item)}
-  })
-      }
-  return (
-    <Pressable onPress={()=>showVideo(item)} style={[{
-      width:(width/2),
-      marginLeft:-10
-    }]}>
-      <View>
-        <Image source={{uri:item?.coverUrl}} style={[{
-height:200,
-borderRadius:10,
-width:(width/2)-28,
-          maxWidth:(width/2)-25,
-          marginLeft:-1
+import { View, Text, TouchableOpacity, Image, StyleSheet, ScrollView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { FontAwesome, Ionicons } from '@expo/vector-icons';
+import { TrueViewStream } from '../types/trueview.types';
+import { formatNumberToReadable } from '../../../logics/lib';
+import { router } from 'expo-router';
 
-        }]} />
-        <View style={[styles.userTextCon,{
-          width:"80%"
-        }]}>
-          <Text style={styles.userText}>
-          {item?.title}
-          </Text>
-        </View>
-        <View style={[styles.userRow2,{
-          width:"80%"
-        }]}>
-          <Text style={styles.username}>{item?.profile?.fullName||"unknown"} </Text>
-          <View style={styles.likes}>
-            <FontAwesome name="thumbs-o-up" size={14} color="#555" />
-            <Text style={styles.likeCount}>{formatNumberToReadable(item?.likesCount||0)}</Text>
-          </View>
-        </View>
-      </View>
-      <View style={{ maxWidth:"80%" }}>
-        <Image source={{uri:item?.coverUrl||""}} style={styles.folloImage} />
-        <View style={styles.userTextCon}>
-          <Text style={styles.userText}>
-          {item?.description||""}
-          </Text>
-        </View>
-        <View style={styles.userRow2}>
-          <Text style={styles.username}>{item?.profile?.fullName||"unknown"}</Text>
-          <View style={styles.likes}>
-            <FontAwesome
-             name="thumbs-o-up"
-             size={14} color="#555" />
-            <Text style={styles.likeCount}>{formatNumberToReadable(item?.likesCount||0)}</Text>
-          </View>
-        </View>
-      </View>
-    </Pressable>
-  );
+const Skeleton = ({ style }: { style: any }) => {
+  return <View style={[{ backgroundColor: "#f0f3f7ff" }, style]} />;
 };
 
-export default HastoFollowCard;
+const HastoFollowCard: React.FC<{ 
+  item: TrueViewStream; 
+  large?: boolean;
+  onLayout?: (height: number) => void;
+}> = ({ item, large, onLayout }) => {
+  const showVideo = async (item: TrueViewStream) => {
+    router.push({
+      pathname: "/(tabs)/bloomzon-trueview-replay",
+      params: { item: JSON.stringify(item) }
+    });
+  };
 
-/** Skeleton that mirrors the real card exactly */
-export const HastoFollowCardSkeleton = () => {
   return (
-    <View style={styles.followCard}>
-      {/* First user skeleton */}
-      <View>
-        {/* <Skeleton style={skeletonStyles.folloImage} /> */}
-        <View style={styles.userTextCon}>
-          <Skeleton style={skeletonStyles.userText} />
+    <View 
+      style={[styles.cardWrapper, large && styles.largeCardWrapper]}
+      onLayout={(e) => onLayout?.(e.nativeEvent.layout.height)}
+    >
+      <TouchableOpacity
+        onPress={() => { showVideo(item) }}
+        activeOpacity={0.9}
+      >
+        <Image
+          source={{ uri: item?.coverUrl }}
+          style={[styles.cardImage, large && styles.largeCardImage]}
+        />
+        <View style={styles.videoTag}>
+          <Ionicons name="play" size={10} color="#fff" />
+          <Text style={styles.videoTagText}>{item.duration || "00:00"}</Text>
         </View>
-
-        <View style={styles.userRow2}>
-          <Skeleton style={skeletonStyles.username} />
-          <View style={styles.likes}>
-            <FontAwesome name="thumbs-o-up" size={14} color="#ccc" />
-            <Skeleton style={skeletonStyles.likeCount} />
+      </TouchableOpacity>
+      
+      <View style={styles.cardContent}>
+        <Text style={styles.descriptionText} numberOfLines={2}>
+          {item?.description}
+        </Text>
+        
+        <View style={styles.userRow}>
+          <View style={styles.userInfo}>
+            <Image
+              source={{ uri: item?.profile?.profilePicture }}
+              style={styles.avatar}
+            />
+            <Text style={styles.username} numberOfLines={1}>
+              {item?.profile?.pageName || item?.profile?.fullName}
+            </Text>
           </View>
-        </View>
-      </View>
-
-      {/* Second user skeleton */}
-      <View style={{ marginRight: 12 }}>
-        {/* <Skeleton style={skeletonStyles.folloImage} /> */}
-        <View style={styles.userTextCon}>
-          <Skeleton style={skeletonStyles.userText} />
-        </View>
-        <View style={styles.userRow2}>
-          <Skeleton style={skeletonStyles.username} />
+          
           <View style={styles.likes}>
-            <FontAwesome name="thumbs-o-up" size={14} color="#ccc" />
-            <Skeleton style={skeletonStyles.likeCount} />
+            <FontAwesome name="thumbs-o-up" size={13} color="#666" />
+            <Text style={styles.likeCount}>{formatNumberToReadable(item?.likesCount)}</Text>
           </View>
         </View>
       </View>
@@ -108,29 +66,208 @@ export const HastoFollowCardSkeleton = () => {
   );
 };
 
-const skeletonStyles = StyleSheet.create({
-  // mirror the real card sizes/layout so skeleton looks identical
-  folloImage: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+export const JustForYouCardSkeleton: React.FC<{ large?: boolean }> = ({ large }) => {
+  return (
+    <View style={[styles.cardWrapper, large && styles.largeCardWrapper]}>
+      <Skeleton style={[styles.cardImage, large && styles.largeCardImage]} />
+      <View style={styles.cardContent}>
+        <Skeleton style={{ width: '100%', height: 12, borderRadius: 4, marginBottom: 8 }} />
+        <Skeleton style={{ width: '80%', height: 12, borderRadius: 4, marginBottom: 12 }} />
+        <View style={styles.userRow}>
+          <View style={styles.userInfo}>
+            <Skeleton style={styles.avatar} />
+            <Skeleton style={{ width: 80, height: 12, borderRadius: 4 }} />
+          </View>
+          <Skeleton style={{ width: 40, height: 12, borderRadius: 4 }} />
+        </View>
+      </View>
+    </View>
+  );
+};
+
+// True Masonry Layout - items flow to shortest column
+export const MasonryVideoLayout: React.FC<{ 
+  data: TrueViewStream[], 
+  loading?: boolean 
+}> = ({ data, loading }) => {
+  const [leftColumn, setLeftColumn] = useState<TrueViewStream[]>([]);
+  const [rightColumn, setRightColumn] = useState<TrueViewStream[]>([]);
+  const [leftHeight, setLeftHeight] = useState(0);
+  const [rightHeight, setRightHeight] = useState(0);
+
+  useEffect(() => {
+    // Reset and distribute items based on height
+    const left: TrueViewStream[] = [];
+    const right: TrueViewStream[] = [];
+    let leftH = 0;
+    let rightH = 0;
+
+    data.forEach((item, index) => {
+      // Estimate heights (adjust these values based on your content)
+      const estimatedHeight = index % 3 === 0 ? 420 : 320; // Large vs small card estimate
+      
+      // Add to shorter column
+      if (leftH <= rightH) {
+        left.push(item);
+        leftH += estimatedHeight;
+      } else {
+        right.push(item);
+        rightH += estimatedHeight;
+      }
+    });
+
+    setLeftColumn(left);
+    setRightColumn(right);
+    setLeftHeight(leftH);
+    setRightHeight(rightH);
+  }, [data]);
+
+  if (loading) {
+    return (
+      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+        <View style={styles.masonryContainer}>
+          <View style={styles.column}>
+            <JustForYouCardSkeleton large />
+            <JustForYouCardSkeleton />
+          </View>
+          <View style={styles.column}>
+            <JustForYouCardSkeleton />
+            <JustForYouCardSkeleton large />
+          </View>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  return (
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <View style={styles.masonryContainer}>
+        {/* Left Column */}
+        <View style={styles.column}>
+          {leftColumn.map((item, index) => {
+            // Alternate large/small in each column for variety
+            const isLarge = index % 2 === 0;
+            return (
+              <HastoFollowCard 
+                key={`left-${index}`} 
+                item={item} 
+                large={isLarge}
+                onLayout={(height) => {
+                  // Optional: track actual heights for better distribution
+                }}
+              />
+            );
+          })}
+        </View>
+        
+        {/* Right Column */}
+        <View style={styles.column}>
+          {rightColumn.map((item, index) => {
+            // Offset pattern for right column
+            const isLarge = index % 2 === 1;
+            return (
+              <HastoFollowCard 
+                key={`right-${index}`} 
+                item={item} 
+                large={isLarge}
+              />
+            );
+          })}
+        </View>
+      </View>
+    </ScrollView>
+  );
+};
+
+export default HastoFollowCard;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  masonryContainer: {
+    flexDirection: 'row',
+    padding: 5,
+    gap: 5,
+  },
+  column: {
+    flex: 1,
+    gap: 10,
+  },
+  cardWrapper: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  largeCardWrapper: {
+    // Larger cards
+  },
+  cardImage: {
+    width: '100%',
+    height: 220,
+    backgroundColor: '#f0f0f0',
+  },
+  largeCardImage: {
+    height: 320,
+  },
+  videoTag: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: 'rgba(0,0,0,0.7)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  videoTagText: {
+    color: '#fff',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  cardContent: {
+    padding: 8,
+  },
+  descriptionText: {
+    fontSize: 13,
+    color: '#000',
+    lineHeight: 18,
     marginBottom: 8,
   },
-  userText: {
-    // approximate multi-line description area
-    width: (width/2)-30,
-    height: 200,
-    borderRadius: 6,
+  userRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  userInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    marginRight: 8,
+  },
+  avatar: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#e0e0e0',
+    marginRight: 6,
   },
   username: {
-    width: 70,
-    height: 16,
-    borderRadius: 6,
+    fontSize: 13,
+    color: '#000',
+    fontWeight: '500',
+    flex: 1,
+  },
+  likes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   likeCount: {
-    width: 40,
-    height: 14,
-    borderRadius: 6,
-    marginLeft: 8,
+    fontSize: 12,
+    color: '#666',
   },
 });

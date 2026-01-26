@@ -13,7 +13,7 @@ const JustForYouCard:React.FC<{item:TrueViewStream}> = ({item}:{item:TrueViewStr
      const showVideo=async (item:TrueViewStream)=>{
     // (navigation.navigate as any)("ReplayScreen" as never,{item});
     router.push({
-      pathname:"/bloomzon-trueview/live-streaming",
+    pathname:"/(tabs)/bloomzon-trueview-replay",
       params:{item:JSON.stringify(item)}
     })
         }

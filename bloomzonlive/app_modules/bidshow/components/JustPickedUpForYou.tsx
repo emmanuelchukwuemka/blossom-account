@@ -46,7 +46,7 @@ style={{fontSize:12,
           <TouchableOpacity
             style={styles.card}
             onPress={() => router.push({
-              pathname:"/bidshow/live",
+              pathname:"/(tabs)/bloomzon-bidshow-stream",
               params: item as any})}
           >
             {/* User Row */}

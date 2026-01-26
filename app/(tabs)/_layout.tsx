@@ -21,7 +21,8 @@ export default function TabLayout() {
     isLoggedIn && Array.isArray(cart) ? cart.length : 0
   const pathname = usePathname(); // 👈 current route path
 
-  const isDarkPage = pathname === '/bloomzon-reels' || pathname === '/bloomzon-live-stream'
+  const isDarkPage = pathname === '/bloomzon-reels' || pathname === '/bloomzon-live-stream' || pathname==="/bloomzon-bidshow-stream" 
+  || pathname==="/bloomzon-trueview-replay"
 
   return (
     <Tabs
@@ -174,6 +175,19 @@ export default function TabLayout() {
 
       <Tabs.Screen
         name="bloomzon-live-stream"
+        options={{
+          href: null
+        }}
+      />
+      
+      <Tabs.Screen
+        name="bloomzon-bidshow-stream"
+        options={{
+          href: null
+        }}
+      />
+          <Tabs.Screen
+        name="bloomzon-trueview-replay"
         options={{
           href: null
         }}

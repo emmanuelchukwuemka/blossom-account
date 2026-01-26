@@ -60,7 +60,7 @@ const liveData = [
     text: "wholesale sweet jogalsuits two piece 100%",
   },
 ];
-
+{/* @deprecated JustforYou */}
 const JustforYou = () => {
   const renderItem = ({ item }:{ item: any}) => (
     <View style={styles.card}>
