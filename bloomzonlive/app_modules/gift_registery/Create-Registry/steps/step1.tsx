@@ -8,16 +8,19 @@ import MyButton from '../../../../utils/button'
 import { useDispatch, useSelector } from 'react-redux'
 import { blozomRegistryState, setCurrentStepIndex, setRegistryFormData } from '../../../../redux/slices/giftRegistrySlice'
 import { registry } from '../../registery.interface'
+import useUser from 'bloomzonlive/hooks/useUser'
+import { CommonUser } from 'bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice'
 interface props{
   editabledata?:registry,
   onEditChange?:(registryData:registry)=>void
 }
 const Step1:React.FC<props>= ({editabledata,onEditChange}) => {
   const dispatch=useDispatch();
+  const {user}=useUser();
   const {currentStepIndex}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry) 
   const [collectedData,setCollectedData]=useState<registry>(editabledata? {...editabledata}:{
-    ownerId:"",
-      firstAndLastName:'',
+    ownerId:(user as CommonUser).id.toString(),
+      firstAndLastName:user?.first_name + " "+user?.last_name,
         name:'',
         date:'',
         tags:[],
