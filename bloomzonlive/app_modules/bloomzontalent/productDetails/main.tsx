@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Alert, Platform, ScrollView, Text, TouchableHighlight, TouchableOpacity, View } from "react-native";
+import { Alert, FlatList, Platform, ScrollView, Text, TouchableHighlight, TouchableOpacity, View } from "react-native";
 import Presenter from "./components/Presenter";
 import { BR } from "../../../utils/height";
 import MyButton from "../../../utils/button";
@@ -277,16 +277,19 @@ setAvailability(await (getAvailableSizeList(selectedStyle)))
   
   const ads=useEndpointData("/Ads");//get this very endpoint and return the data
 const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="product")
+
   if(!product ||  !store)return <View style={[globStyle.flexCenter,globStyle.flexItem,{flex:1,backgroundColor:Colors.white}]}><Spinner size={28} color={Colors.color2}/></View>
   if (!isFocused) return <View style={{flex:1}}></View> //to clear momory help improve app speed
   return (<>
      <BottomButtons isVisible={showBottom}/>
   
-    <ScrollView style={{backgroundColor:Colors.white}} scrollEnabled={!disableProductDetailsScroll}  onScroll={(e)=>{
+    <FlatList data={[0]} style={{backgroundColor:Colors.white}} scrollEnabled={!disableProductDetailsScroll}  onScroll={(e)=>{
       const y=e.nativeEvent.contentOffset.y
       if(y>1300 && !showBottom)setShowBottom(true)
         if(y<1300 && showBottom)setShowBottom(false)
-        }}>
+        }} renderItem={()=>{
+      
+     return <>
      {store && <StoreDisplay store={store} />}
 
       <BR height={10} />
@@ -891,7 +894,10 @@ const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="
         <Text style={{ fontSize: 15 }}>Minor customization design based</Text>
       </View> */}
       <BR height={150}/>
-    </ScrollView>
+       </>
+      
+      }}/>
+
   {Platform.OS=='ios' && <SheetIos/>} 
 
     </>

@@ -50,10 +50,10 @@ export const ProductAdsV: React.FC<Props> = ({ ads,onlyLoader }) => {
 const url:string | false | undefined=(productData?.images?.split(",")?.length||0) > 2 ? productData?.images?.split(",")[0]:false
   return (
     <TouchableOpacity onPress={async()=>{
-      if(productData?.id){
+      if(productData?.id || ads?.adsIdInTable){
         try{
-          await AsyncStorage.setItem("productId",productData.id.toString());
-          router.push("/product-details/winners-product-details" as never)
+          await AsyncStorage.setItem("productId",(productData?.id || ads?.adsIdInTable).toString());
+          router.push("/(tabs)/winners-products-details")
           }
           catch(err:any){
 Alert.alert("Something went wrong",err.message)

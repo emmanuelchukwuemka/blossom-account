@@ -1,5 +1,5 @@
 import React from 'react'
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import globStyle, { screenPadding } from '../../../../glob/style'
 import { Colors } from '../../../../constants/Colors'
 import { Product } from '../../../app.interface'
@@ -30,11 +30,19 @@ const ProductListVSkeleton:React.FC<props> = ({seeMore,heading}) => {
     </TouchableOpacity>
 </View>
 <BR height={10}/>
-<ScrollView horizontal>
-<View style={[globStyle.flexItem,globStyle.flexGap10,{paddingBottom:10}]}>
-{[1,2,3,4,5].map((e,i:number)=><ProductVItemSkeleton key={i+Date.now()}/>)}
-</View>
-</ScrollView>
+<FlatList
+  horizontal
+  data={[1, 2, 3, 4, 5]}
+  keyExtractor={(item, index) => index.toString()}
+  showsHorizontalScrollIndicator={false}
+  contentContainerStyle={{
+    paddingBottom: 10,
+    flexDirection: 'row',
+    gap: 10, // works if your RN version supports gap, else use marginRight in item
+  }}
+  renderItem={() => <ProductVItemSkeleton />}
+/>
+
 
         </View>
   )

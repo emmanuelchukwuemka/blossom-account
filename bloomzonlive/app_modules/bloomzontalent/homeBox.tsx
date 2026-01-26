@@ -2,12 +2,33 @@ import React from "react";
 import { View, Text, ImageBackground, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
+import useEndpointData from "../blozomSearch/Hooks/useEndpointData";
+import useNavHeight from "bloomzonlive/hooks/useNavHeight";
+import { GeneralAdsStore } from "../app.interface";
+import { ProductAdsV } from "./store/components/productAdsV";
+import { SponsoredText } from "./store/components/sponsoredText";
+import { Colors } from "bloomzonlive/constants/Colors";
+import globStyle from "bloomzonlive/glob/style";
 
 const HomeBox = () => {
   const imageUrl =
     "https://files.catbox.moe/pq4v1y.png"; // replace with actual extracted image URL if needed
+  const ads=useEndpointData("/Ads");//get this very endpoint and return the data
+  const h = useNavHeight();
+const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="product")
 
   return (
+    <>
+           <View
+          style={{ width: "100%", backgroundColor: Colors.white, padding: 10 }}
+        >
+          {AdsProductsList?.[2] && <ProductAdsV ads={AdsProductsList[2]} />}
+
+        </View>
+        <View style={[{width:"100%",padding:10},globStyle.flexItem,globStyle.flexEnd]}>
+           <SponsoredText />
+           </View>
+    
     <View style={styles.container}>
         <Text style={styles.title}>Bloomzon Talent Catch Store</Text>
 
@@ -40,6 +61,7 @@ const HomeBox = () => {
         </View>
       </View>
     </View>
+    </>
   );
 };
 
@@ -77,7 +99,7 @@ const styles = StyleSheet.create({
     borderTopColor: "#eee",
   },
   title: {
-    fontSize: 12,
+    fontSize: 17,
     fontWeight: "bold",
     padding:10,
     marginBottom: 10,

@@ -77,7 +77,7 @@ const [buttonStatus,setButtonStatus]=useState<"processing" | "added">()
     }, [])
   );
   return (
-    <TouchableOpacity style={[globStyle.borderRadius10, styles.container,{maxWidth:200,maxHeight:"auto",position:"relative",height:300,
+    <TouchableOpacity style={[globStyle.borderRadius10, styles.container,{width:200,maxHeight:"auto",position:"relative",height:300,
       borderRadius: productStyle=='rounded' ? shopRoundedRadius:10
     }]} onPress={()=>openProduct()}> 
       <Animated.View
@@ -89,7 +89,7 @@ const [buttonStatus,setButtonStatus]=useState<"processing" | "added">()
       }]} />
       </Animated.View>
       <View style={styles.infoContainer}>
-        <Text style={styles.productName}>{product.title}</Text>
+        <Text style={styles.productName}>{truncateString(product.title,20)}</Text>
        
 <View style={[globStyle.flexItem,globStyle.flexGap5,{flexWrap:"wrap"}]}>
        

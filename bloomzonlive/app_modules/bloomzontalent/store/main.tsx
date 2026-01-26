@@ -12,10 +12,7 @@ import { setProductStyle } from "../../../redux/slices/bloomzonTalentSlice";
 import { useFocusEffect } from "expo-router";
 import Box from "util/custom/box";
 
-const initialLayout = {
-  width,
-  height
-};
+
 
 export default function SwipableTaps() {
   const [index, setIndex] = useState(0);

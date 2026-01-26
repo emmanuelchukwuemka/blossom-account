@@ -31,9 +31,8 @@ const ProductDetails = () => {
   const [quantity] = useState(1)
 
   const params = useLocalSearchParams()
+  console.log(params)
   const product = params.data ? JSON.parse(params.data as string) : null
-  console.log('Product details product:', product)
-
   const [addToCart, { isLoading }] = useAddToCartMutation()
 
   if (!product) {
