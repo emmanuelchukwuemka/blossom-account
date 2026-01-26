@@ -312,9 +312,25 @@ const focused=useIsFocused();
               source={require("../assets/icons/contact-us.png")}
               style={styles.sideIcon}
             />
-            <Text style={styles.sideIconText}>Contact us</Text>
+            <Text style={styles.sideIconText}>Contact Us</Text>
           </TouchableOpacity>
 
+    <TouchableOpacity
+            onPress={() =>{ 
+              console.log("category presshed...")
+        router.push("/(tabs)/category")
+            }
+            
+            }
+            style={styles.sideItem}
+          >
+            <Ionicons
+             name="grid"
+             color={"white"}
+             size={30}
+            />
+            <Text style={styles.sideIconText}>Category</Text>
+          </TouchableOpacity>
           {/* <TouchableOpacity
             onPress={() => (navigation.navigate as any)("CategoryScreen" as never,{item})}
             style={styles.sideItem}
@@ -571,7 +587,7 @@ const styles = StyleSheet.create({
   sideMenu: {
     position: "absolute",
     right: 12,
-    top: "52%",
+    top: "37%",
     alignItems: "center",
     zIndex: 20,
   },
