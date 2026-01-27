@@ -43,7 +43,7 @@ const SwipableTaps = () => {
 
   // ✔ Render Screen By Index
   const renderScreen = () => {
-    switch (routes[index].key) {
+    switch (routes?.[index]?.key) {
       case "home":
         return <Home />;
       case "addGifts":
@@ -57,12 +57,14 @@ const SwipableTaps = () => {
       case "settings":
         return <Settings />;
       default:
+        setIndex(0);
+        dispatch(setCurrentManageRegistryScreenIndex(1))
         return null;
     }
   };
 
   return (
-    <View style={{flex:1}}>
+    <View style={{flex:1,minHeight:height/2,backgroundColor:Colors.white}}>
       {/* ======= TAB BAR ======= */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{height:60,maxHeight:60}}>
         <View

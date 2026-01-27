@@ -4,11 +4,16 @@ import { AirbnbRating } from 'react-native-elements';
 import { random } from '../../../../../logics/date';
 import globStyle, { iconButtonStyle, width } from '../../../../../glob/style';
 import { setBottomSheet } from '../../../../../redux/slices/blozomSearchSlice';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Divider } from 'react-native-elements';
+import useUser from 'bloomzonlive/hooks/useUser';
+import { SessionReview } from '../VideoButtonsControls';
+import { api } from 'bloomzonlive/configs/api';
+import { blozomTalentState } from 'bloomzonlive/redux/slices/bloomzonTalentSlice';
+import { getTimeAgoString } from 'bloomzonlive/logics/lib';
 
 interface props{
-    review:any
+    review:SessionReview
 }
 const ReviewCard:React.FC<props> = ({ review }) => {
  
@@ -35,32 +40,37 @@ const ReviewCard:React.FC<props> = ({ review }) => {
       <Text style={styles.reviewText}>{review.text}</Text>
 
       {/* Timestamp */}
-      <Text style={styles.timestamp}>{review.timestamp}</Text>
+      <Text style={styles.timestamp}>{getTimeAgoString(review.createdAt)}</Text>
     </View>
   );
 };
 
 const ReadReviews = () => {
-  const [reviews, setReviews] = useState([]);
 
-  // Generate sample reviews data
-  useEffect(() => {
-    const generateReviews = () => {
-      const reviewData = [];
-      // for (let i = 0; i < 10; i++) {
-      //   reviewData.push({
-      //     id: Date.now(),
-      //     avatar: faker.image.avatar(),
-      //     userName: faker.person.firstName(),
-      //     rating: Math.floor(random(1,5)),
-      //     text: faker.lorem.sentence(),
-      //     timestamp: faker.date.recent().toLocaleString(),
-      //   });
-      // }
-      setReviews(reviewData as any);
-    };
-    generateReviews();
-  }, []);
+const {user,token}=useUser();
+      const {CurrentSession,currentVideo,currentVideosList}=useSelector((root:{bloomzonTalent:blozomTalentState})=>root.bloomzonTalent)
+
+    const [reviews,setReviews]=useState<SessionReview[]>([]);
+    const fetchReviews=async (id:string)=>{
+      try{
+    const res=await api.get("/bloomzon-talent/VideoReviews/"+id,{
+      headers:{
+        Authorization:"Bearer "+token
+      }
+    });
+    console.log('reviews data is here:',res.data);
+    setReviews(res.data.data)
+    
+      }
+      catch(err:any){
+    console.error("failed to load reviews",err);
+      }
+    }
+    
+    useEffect(()=>{
+    if(CurrentSession)fetchReviews(CurrentSession?.id.toString());
+    },[CurrentSession]);
+    
 const dispatch=useDispatch()
   return (
     <View style={[styles.container]}>

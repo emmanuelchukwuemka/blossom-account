@@ -12,6 +12,7 @@ import { api } from '../../../../../configs/api';
 import Spinner from 'util/custom/Spinner';
 import { AntDesign } from '@expo/vector-icons';
 import useUser from '../../../../blozomSearch/Hooks/useUser';
+import { avater } from 'bloomzonlive/app_modules/bloomzon-reels/screens/BloomzonReels';
 
 const AddReview = () => {
   const dispatch = useDispatch();
@@ -36,10 +37,14 @@ const [submmited,setSubmmited]=useState<boolean>(false);
   const submit=async ()=>{
     if(submmited && submitting)return
     try{
+      if(!user)return Alert.alert("You most login to perform this operation");
 setSubmitting(true)
-const res=await api.post("/SubmitReview",{text,rating,user:user?.id||null,sessionId:CurrentSession?.id});
+const res=await api.post("/bloomzon-talent/SubmitReview",{text,rating,user:user?.id||null,sessionId:CurrentSession?.id,
+  userName:user?.first_name+" "+user?.last_name,
+  avatar:user.picture||avater
+});
 console.log(res.data);
-// Alert.alert("Success",res.data.message)
+ Alert.alert("Success",res.data.message)
 setText("");
 setSubmmited(true);
 setTimeout(() => {

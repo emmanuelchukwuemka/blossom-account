@@ -61,8 +61,8 @@ onTextChange(datePickerDefault);
   useEffect(()=>{
         //  console.log({addressAutoCompleteData},selectionType)
     if(selectionType=='state' && addressAutoCompleteData){
-        // console.log("state changes:",addressAutoCompleteData.state);
-        onTextChange(addressAutoCompleteData.state as string)
+         console.log("state changes:",addressAutoCompleteData.state||(addressAutoCompleteData as any)?.description);
+        onTextChange(addressAutoCompleteData.state||(addressAutoCompleteData as any)?.descriptio)
     }
     
       },[addressAutoCompleteData,selectionType]);

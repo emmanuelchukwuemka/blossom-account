@@ -25,14 +25,15 @@ const GiftCardFunds:React.FC= () => {
     try{
       console.log("fired get funds from sever")
       const myShoppingsRes=await api.get(`/registry-app/registry/buyforme/${currentRegistryData?.id as string}`)
-
+      console.log(myShoppingsRes?.data?.entry);
                    if(myShoppingsRes?.data?.entry?.list){
     const res=await api.get(`/registry-app/ProductsOfIds/?ids=${JSON.stringify(parse(parse(myShoppingsRes?.data?.entry?.list)).filter((E:any)=>E.type!=="product"))}`)
     if(res.data.results)setListGiftFunds(res.data.results);
                    }
                   }
                   catch(Err:any){
-                    Alert.alert("Error",getErrorMessage(Err));
+                    console.log(Err.response.data)
+                    // Alert.alert("Error",getErrorMessage(Err));
                   }
   }
 

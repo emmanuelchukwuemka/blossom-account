@@ -5,7 +5,7 @@ import FilterCategoryList from '../../bloomzontalent/store/filters/filterCategor
 import globStyle, { screenPadding } from '../../../glob/style'
 import RegistryMenu from '../Create-Registry/menu'
 import { useDispatch, useSelector } from 'react-redux'
-import { blozomRegistryState } from '../../../redux/slices/giftRegistrySlice'
+import { blozomRegistryState, setCurrentRegistryCategory } from '../../../redux/slices/giftRegistrySlice'
 import { setBottomSheet, setBottomSheetComponent } from '../../../redux/slices/blozomSearchSlice'
 import TopPresenterAbleToChangeBackground from '../Create-Registry/topPresenterAbleToChangeBackground'
 import { BR } from '../../../utils/height'
@@ -17,7 +17,7 @@ import { router } from 'expo-router'
 
 const CreateRegistry = () => {
     const {currentRegistryCategory}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
-
+const dispatch=useDispatch();
 
 const goToCollectDataScreen=()=>{
     // navigation.navigate("Collect_CreateRegistry_StepsData" as never)
@@ -25,9 +25,6 @@ const goToCollectDataScreen=()=>{
 
 }
 
-    // useEffect(()=>{
-    //     console.log(currentRegistryCategory)
-    // },[currentRegistryCategory])
   return (<>
     <View style={{backgroundColor:Colors.white}}>
 <View style={[globStyle.flexItem,globStyle.flexBetween,{
@@ -38,8 +35,12 @@ const goToCollectDataScreen=()=>{
 </View>
 <ScrollView keyboardShouldPersistTaps='handled'>
 
+<TopPresenterAbleToChangeBackground showCamera showReselect onBackgroundChange={(res)=>{
+  
 
-<TopPresenterAbleToChangeBackground showCamera showReselect/>
+
+}}/>
+
 <BR height={10}/>
 <Text style={{fontWeight:"bold",fontSize:18,textAlign:"center"}}>{currentRegistryCategory?.name}</Text>
 <BR height={5}/>

@@ -67,7 +67,6 @@ const VideoPlayer:React.FC<props> = ({setPlayer,ended,shouldAutoPlay,urlFromOrig
       }, [])
     );
     
-   
 const [hasEnded2,setHasEnded2]=useState<boolean>(false);
     useEffect(() => {
       let intervalId:any;

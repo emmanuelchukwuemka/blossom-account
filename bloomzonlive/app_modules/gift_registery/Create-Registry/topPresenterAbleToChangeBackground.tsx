@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker'; // For selecting images
 import { useDispatch, useSelector } from 'react-redux';
-import { blozomRegistryState } from '../../../redux/slices/giftRegistrySlice';
+import { blozomRegistryState, setCurrentRegistryCategory } from '../../../redux/slices/giftRegistrySlice';
 import { Colors } from '../../../constants/Colors';
 import { Feather } from '@expo/vector-icons';
 import { api } from '../../../configs/api';
@@ -31,21 +31,14 @@ const TopPresenterAbleToChangeBackground:React.FC<props> = ({showCamera,bg,showR
   const [backgroundImage, setBackgroundImage] = useState(
     currentRegistryCategory?.image || ''
   );
-  useEffect(() => {
-      // if(!currentRegistryCategory && !bg){
-      //    navigation.navigate("CreateRegistry" as never);
-      // }
-  
-      return () => {
-          
-      };
-  }, []);
+
     useEffect(()=>{
-        // console.log(currentRegistryCategory)
+         console.log(currentRegistryCategory)
         setBackgroundImage(currentRegistryCategory?.image||"");
     },[currentRegistryCategory]);
   const handleSelectImage = async () => {
     // Ask for permissions to access media
+    if(!currentRegistryCategory)return Alert.alert("Select registry category","Please select a registry category before select registry image")
     setUploading(true)
     try{
     const permissionResult =
@@ -61,7 +54,7 @@ const TopPresenterAbleToChangeBackground:React.FC<props> = ({showCamera,bg,showR
     const pickerResult = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true, // Disable cropping to validate aspect ratio
-      aspect:[2,1]
+      aspect:[2,1.7]
     });
 
     if (!pickerResult.canceled) {
@@ -73,8 +66,13 @@ const TopPresenterAbleToChangeBackground:React.FC<props> = ({showCamera,bg,showR
       // Set the new background image
       setBackgroundImage(uri);
 const uploadImageResponse=await uploadImage(uri)
-console.log('server says:',uploadImageResponse.data)
-if(onBackgroundChange)await onBackgroundChange(uploadImageResponse)
+   dispatch(setCurrentRegistryCategory(
+   {
+    ...currentRegistryCategory,
+    image:uploadImageResponse.url
+
+   }))
+if(onBackgroundChange)await onBackgroundChange(uploadImageResponse.url)
 
 
       // Use the `file` object to submit to the server
@@ -97,12 +95,14 @@ if(onBackgroundChange)await onBackgroundChange(uploadImageResponse)
     return new File([blob], filename, { type: blob.type });
   };
 const dispatch=useDispatch();
+
+
   return (
     <View>
       <ImageBackground
         style={styles.container}
         imageStyle={{ resizeMode: 'cover' }}
-        source={{ uri: bg||backgroundImage }}
+        source={{ uri: backgroundImage ||bg}}
       >
         {showCamera && <TouchableOpacity disabled={uploading} style={styles.cameraButton} onPress={handleSelectImage}>
           

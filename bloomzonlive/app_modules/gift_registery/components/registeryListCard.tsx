@@ -13,7 +13,7 @@ import globStyle from "../../../glob/style";
 import { registry } from "../registery.interface";
 import Animated, { Easing, useSharedValue, useAnimatedStyle, withRepeat, withTiming } from "react-native-reanimated";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { setCurrentRegistryData } from "../../../redux/slices/giftRegistrySlice";
+import { setCurrentManageRegistryScreenIndex, setCurrentRegistryData, setGuestShoppingList, setGuestShoppingSelection, setMyShoppingList, setMyShoppingSelection } from "../../../redux/slices/giftRegistrySlice";
 import { useDispatch } from "react-redux";
 import { api } from "../../../configs/api";
 import { getErrorMessage } from "../../../logics/date";
@@ -58,10 +58,15 @@ const RegisteryListCard: React.FC<Props> = ({ data }) => {
       <TouchableOpacity
         onPress={async () => {
           dispatch(setCurrentRegistryData(data));
+          dispatch(setCurrentManageRegistryScreenIndex(0))
           await AsyncStorage.setItem("currentRegistryId", (data.id || "").toString());
           // navigation.navigate("ManageMyRegistry" as never);
           router.push("/registry-screens/manage-my-registry" as never);
-          console.log("go to manage my registry");
+          // console.log("go to manage my registry");
+          dispatch(setMyShoppingList([]));
+          dispatch(setMyShoppingSelection([]));
+          dispatch(setGuestShoppingList([]));
+          dispatch(setGuestShoppingSelection([]))
         }}
         style={[globStyle.flexItem, globStyle.flexGap10, styles.container]}
       >

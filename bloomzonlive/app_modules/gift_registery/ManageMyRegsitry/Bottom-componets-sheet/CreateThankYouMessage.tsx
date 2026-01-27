@@ -100,7 +100,7 @@ const dispatch=useDispatch();
 
       <MyButton style={{ backgroundColor: Colors.color2 }} onPress={handleSubmit}>
         <Text style={{ textAlign: 'center', color: Colors.white, fontWeight: 'bold' }}>
-        <Text style={{ color: Colors.white, fontSize: 16, fontWeight: '600' }}>{loading ? <>Creating... <Spinner style={{transform:[{translateY:5}]}} color={Colors.white} size={18}/></>:"Create"}</Text>
+        <Text style={{ color: Colors.white, fontSize: 16, fontWeight: '600' }}>{loading ? <>Creating... <Spinner color={Colors.white} size={18}/></>:"Create"}</Text>
         </Text>
       </MyButton>
     </View>

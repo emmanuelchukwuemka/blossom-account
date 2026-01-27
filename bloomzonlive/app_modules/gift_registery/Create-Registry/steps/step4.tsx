@@ -112,7 +112,7 @@ else{
 Alert.alert("Error","Something went wrong please try again")
 dispatch(setCurrentStepIndex(1))
 }
-  }}  style={{backgroundColor:loading?Colors.lightGray:Colors.yellow}}><Text style={{color:Colors.white}}>{loading ? <Text style={{color:Colors.black}}>Please Wait <Spinner size={15} color={Colors.black}/></Text>:"Create"}</Text></MyButton>
+  }}  style={{backgroundColor:loading?Colors.lightGray:Colors.yellow,width:"100%"}}><Text style={{color:Colors.white}}>{loading ? <Text style={{color:Colors.black}}>Please Wait <Spinner size={15} color={Colors.black}/></Text>:"Create"}</Text></MyButton>
 </View>}
     </View>
   )

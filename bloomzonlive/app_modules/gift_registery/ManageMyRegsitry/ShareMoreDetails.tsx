@@ -16,6 +16,8 @@ const ShareMoreDetails = () => {
     const [showDetails,setShowDetails]=useState<boolean>(false);
     const {currentRegistryData,myShoppingList}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry)
     const dispatch=useDispatch();
+    const len=((myShoppingList.length) - (currentRegistryData?.giftPurchasedForMe?.length||0)||0);
+    
   return (
     <View>
 <TouchableOpacity onPress={()=>setShowDetails(!showDetails)}>
@@ -36,7 +38,7 @@ const ShareMoreDetails = () => {
 router.push("/registry-screens/gifts-remaining" as never);
 
 }} style={[{padding:10},globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap5]}>
-    <Text style={{fontWeight:"700",color:Colors.color2}}>{((myShoppingList.length) - (currentRegistryData?.giftPurchasedForMe?.length||0)||0)}</Text>
+    <Text style={{fontWeight:"700",color:Colors.color2}}>{len >0? len:"None"}</Text>
     <Text style={{fontWeight:"700",color:Colors.gray}}>gifts remaining</Text>
 
 </TouchableOpacity>

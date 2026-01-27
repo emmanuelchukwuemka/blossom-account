@@ -7,7 +7,7 @@ import { registry } from '../registery.interface';
 import { useState, useEffect } from "react";
 import Animated, { Easing, useSharedValue, useAnimatedStyle, withRepeat, withTiming } from "react-native-reanimated";
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { setCurrentRegistryData } from '../../../redux/slices/giftRegistrySlice';
+import { setCurrentManageRegistryScreenIndex, setCurrentRegistryData } from '../../../redux/slices/giftRegistrySlice';
 import { useDispatch } from 'react-redux';
 import { api } from '../../../configs/api';
 import { getErrorMessage, parse } from '../../../logics/date';
@@ -87,10 +87,13 @@ Alert.alert("Success","Product  successfully added to "+data.name);
     <TouchableOpacity onPress={async ()=>{
       dispatch(setBottomSheet(false));
       dispatch(setCurrentRegistryData(data));
+
+                dispatch(setCurrentManageRegistryScreenIndex(0))
       await AsyncStorage.setItem("currentRegistryId",(data.id||"").toString())
   //  navigation.navigate("Registry",{screen:"ManageMyRegistry"});
    router.push('/registry-screens/manage-my-registry' as never)
 console.log("go to manage my registry")
+
    }} style={[globStyle.flexItem,globStyle.flexGap10,styles.container]}>
 <Image style={styles.image} source={{uri:data.backgroundImageUrl||""}} />
 <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexBetween,{width:"80%"}]}>

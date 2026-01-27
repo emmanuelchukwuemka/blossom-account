@@ -20,7 +20,7 @@ const [serverSearched,setServerSearched]=useState<boolean>(false);
     if(searchText.trim()=="")return "";
 try{
 setLoading(true);
-const res=await api.get(`/search/${searchText}`);
+const res=await api.get(`/registry-app/search/${searchText}`);
 if(res.status <220){
   if(res.data.data)setData(res.data.data);
 }

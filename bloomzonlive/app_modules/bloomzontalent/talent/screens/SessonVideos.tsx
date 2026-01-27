@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useState} from 'react'
-import {  ScrollView, StyleSheet, Text, TouchableOpacity, View, Linking,Alert } from 'react-native'
+import {  ScrollView, StyleSheet, Text, TouchableOpacity, View, Linking,Alert, Platform } from 'react-native'
 import globStyle, { height, screenPadding, width } from '../../../../glob/style'
 import { Colors } from '../../../../constants/Colors'
 import { Feather, FontAwesome, FontAwesome5,EvilIcons } from '@expo/vector-icons'
@@ -162,6 +162,7 @@ Alert.alert("Fail to open url",err.message)
 <BR height={5}/>
 <View>
  <CustomMenu
+
   trigger={({ onPress }) => {
     return (
       <TouchableOpacity
@@ -224,7 +225,7 @@ console.log({downloadProgress})
 setDownloadProgress(downloadProgress)
 fireAfterStop(()=>setDownloadProgress(0),3000);
 })
-locateFile(url  as string);
+locateFile( Platform.OS==="android"?url.contentUri: url.fileUri  as string);
 }
     }} style={{backgroundColor:'white',borderColor:Colors.yellow,borderWidth:2,display:"flex",alignItems:"center",justifyContent:'center',flexDirection:"row"}}>
         <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexGap10]}><Feather color={Colors.yellow} name='download'/> <Text style={{color:Colors.yellow,fontWeight:"bold"}}>{downloadProgress > 0 ? <>Downloading... {truncateString(CurrentSession?.heading||"",16)} {Math.floor(downloadProgress*100)}%</>:<>Download {truncateString(CurrentSession?.heading||"",16)}</>}</Text></View>

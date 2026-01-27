@@ -61,6 +61,7 @@ setLoading(false)
 
     }
     catch(error:any){
+        console.log(error.response.data);
         setError(getErrorMessage(error))
     }
     finally{
@@ -268,9 +269,10 @@ const arrangeData=useMemo(()=>{
 
     const SaveChanges=async ()=>{
 try{
+    console.log("saving...")
     setSaving(true);
     if(shoppingUserType=="me"){
-const res=await api.post("/registry/buyforme/",{
+const res=await api.post("/registry-app/registry/buyforme/",{
     registryId:currentRegistryData?.id, ownerId:user?.id, list:JSON.stringify(myShoppingList)
 })
 console.log(res.data);
@@ -285,7 +287,7 @@ Alert.alert("Success",res.data?.message||"Operation successful");
     }
 }
 catch(err:any){
-Alert.alert("Error",getErrorMessage(err))
+Alert.alert("Something went wrong ",getErrorMessage(err))
 }
 finally{
     setSaving(false)
@@ -376,7 +378,6 @@ retryButton={()=>getProducts(myShoppingList)} title="Something went wrong" text=
             <Text style={{color:Colors.white,fontWeight:"bold"}}>{saving ?<>Processing <Spinner  color={Colors.white} size={"15px"}/></>:saved ? "Order sent":"Submit Order"}</Text>
         </MyButton>}
     </View>
-      <BR height={100}/>
 {/* </ScrollView> */}
 </View>
       </>

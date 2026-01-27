@@ -37,12 +37,13 @@ const HowRatingsCalculated = () => {
 const styles = StyleSheet.create({
   container: {
     alignItems: 'flex-start',
+    gap:10
   },
   toggleButton: {
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: Colors.gray,
+    backgroundColor: "#efefefff",
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,

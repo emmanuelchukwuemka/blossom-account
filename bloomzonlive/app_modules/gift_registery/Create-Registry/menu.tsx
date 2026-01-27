@@ -7,7 +7,7 @@ import { Colors } from "../../../constants/Colors";
 import useEndpointData from "../../blozomSearch/Hooks/useEndpointData";
 import useUser from "../../blozomSearch/Hooks/useUser";
 import { useDispatch } from "react-redux";
-import { setCurrentRegistryData } from "../../../redux/slices/giftRegistrySlice";
+import { setCurrentManageRegistryScreenIndex, setCurrentRegistryData } from "../../../redux/slices/giftRegistrySlice";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 
@@ -46,6 +46,8 @@ const menuData=useMemo(()=>{
           name:e.name,
           click:async ()=>{
             dispatch(setCurrentRegistryData(e));
+
+                      dispatch(setCurrentManageRegistryScreenIndex(0))
             await AsyncStorage.setItem("currentRegistryId", (e.id || "").toString());
             // navigation.navigate("ManageMyRegistry" as never);
             router.push("/registry-screens/manage-my-registry" as never)

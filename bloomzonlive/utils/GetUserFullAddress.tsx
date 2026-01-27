@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, memo } from 'react';
-import { View, Text, StyleSheet, Dimensions, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, StyleSheet, Dimensions, TouchableOpacity, Platform, TextInput } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { mapApiKey } from '../env/getEnvs';
@@ -26,6 +26,8 @@ const GetUserFullAddress = () => {
     latitudeDelta: 0.01,
     longitudeDelta: 0.01,
   });
+const [mode, setMode] = useState<'google' | 'manual'>('google');
+const [manualAddress, setManualAddress] = useState('');
 
 
   const {registryFormData}=useSelector((root:{blozomRegistry:blozomRegistryState})=>root.blozomRegistry);
@@ -115,6 +117,27 @@ finally{
   return (
     <View style={{height:height-(height/5)<700? 700: height-(height/5)}}>
     <View style={styles.container}>
+    <View style={styles.tabRow}>
+  <TouchableOpacity
+    style={[styles.tabBtn, mode === 'google' && styles.activeTab]}
+    onPress={() => setMode('google')}
+  >
+    <Text style={[styles.tabText, mode === 'google' && styles.activeTabText]}>
+      Google
+    </Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity
+    style={[styles.tabBtn, mode === 'manual' && styles.activeTab]}
+    onPress={() => setMode('manual')}
+  >
+    <Text style={[styles.tabText, mode === 'manual' && styles.activeTabText]}>
+      Manual
+    </Text>
+  </TouchableOpacity>
+</View>
+
+
         <View style={[globStyle.flexItem,globStyle.alignCenter,globStyle.flexBetween]}>
         <Text style={{fontWeight:"bold",fontSize:16,maxWidth:"80%",padding:16}}>Please enter the address you want gifts shipped to</Text>
 
@@ -129,7 +152,7 @@ finally{
 <View style={{position:"relative"}}>
         <BR height={10}/>
       {/* Google Places Autocomplete */}
-      <View style={[globStyle.flexItem,globStyle.flexCenter,{
+      {mode === 'google' && <><View style={[globStyle.flexItem,globStyle.flexCenter,{
         position:"absolute",
         marginTop:20,
         zIndex:1,
@@ -183,10 +206,62 @@ finally{
         <Text style={styles.text}>Latitude: {region.latitude.toFixed(6)}</Text>
         <Text style={styles.text}>Longitude: {region.longitude.toFixed(6)}</Text>
       </View>
+    </>}
 
-      <MyButton onPress={()=>{
+    {mode === 'manual' && (
+  <View style={styles.manualContainer}>
+    <Text style={styles.label}>Enter full delivery address</Text>
+
+    <TextInput
+      value={manualAddress}
+      onChangeText={setManualAddress}
+      placeholder="House no, street, city, state, country..."
+      multiline
+      textAlignVertical="top"
+      style={styles.textArea}
+    />
+  </View>
+)}
+
+
+
+
+<MyButton
+  onPress={async () => {
+    if (mode === 'manual') {
+      if (!manualAddress.trim()) {
+        Alert.alert('Address required', 'Please type the delivery address');
+        return;
+      }
+
+      dispatch(setRegistryFormData({
+        ...(registryFormData as registry),
+        deliveryAddress: {
+          fullAddress: manualAddress,
+          latitude: null,
+          longitude: null,
+        },
+      }));
+
+      dispatch(setBottomSheet(false));
+      return;
+    }
+
+    // GOOGLE MODE (existing logic)
+    getAddressLists();
+  }}
+  style={{ backgroundColor: loadingAddress ? Colors.lightGray : Colors.color2 }}
+>
+  <Text style={{ color: Colors.white, fontWeight: 'bold', fontSize: 16 }}>
+    {mode === 'manual' ? 'Save Address' : 'Set Address'}
+  </Text>
+</MyButton>
+
+      {/* <MyButton onPress={()=>{
         getAddressLists()
-      }} style={{backgroundColor:loadingAddress ? Colors.lightGray:Colors.color2}}><Text style={{color:Colors.white,fontWeight:"bold",fontSize:16}}>{loadingAddress ? <Text style={{color:Colors.black}}>Please Wait ...<Spinner color={Colors.color2} size={10}/></Text>:"Set Address"}</Text></MyButton>
+      }} style={{backgroundColor:loadingAddress ? Colors.lightGray:Colors.color2}}><Text style={{color:Colors.white,fontWeight:"bold",fontSize:16}}>{loadingAddress ? <Text style={{color:Colors.black}}>Please Wait ...<Spinner color={Colors.color2} size={10}/></Text>:"Set Address"}</Text></MyButton> */}
+
+
       </View>
     </View>
     </View>
@@ -198,6 +273,61 @@ const styles = StyleSheet.create({
   map: { width, height: height * 0.5 },
   addressContainer: { padding: 10, backgroundColor: 'white' },
   text: { fontSize: 16, fontWeight: 'bold' },
+  tabRow: {
+  flexDirection: 'row',
+  justifyContent: 'center',
+  marginBottom: 10,
+},
+
+tabBtn: {
+  paddingVertical: 8,
+  paddingHorizontal: 20,
+  borderRadius: 20,
+  backgroundColor: '#eee',
+  marginHorizontal: 5,
+},
+
+activeTab: {
+  backgroundColor: Colors.color2,
+},
+
+tabText: {
+  fontWeight: '600',
+  color: '#555',
+},
+
+activeTabText: {
+  color: Colors.white,
+},
+
+manualContainer: {
+  padding: 16,
+},
+
+label: {
+  fontWeight: 'bold',
+  marginBottom: 8,
+  fontSize: 15,
+},
+
+textArea: {
+  height: 140,
+  borderWidth: 1,
+  borderColor: '#ccc',
+  borderRadius: 15,
+  padding: 12,
+  fontSize: 16,
+  backgroundColor: '#fafafa',
+},
+
+searchBox: {
+  position: 'absolute',
+  marginTop: 20,
+  zIndex: 1,
+  width: '100%',
+  padding: 5,
+},
+
 });
 
 const autocompleteStyles = {

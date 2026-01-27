@@ -13,6 +13,7 @@ import AddReduceNumInProducts from '../../../utils/AddReduceNumInProducts'
 import { FontAwesome } from '@expo/vector-icons'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { router } from 'expo-router'
+import { truncateString } from 'bloomzonlive/logics/date'
 interface props{
     product:WinnersProduct | ProductProps
 }
@@ -83,7 +84,7 @@ return (myShoppingList||[]).filter((e)=>e.id==product.id)?.[0]?.productOptions?.
   </ImageBackground>
 
 <Text style={{padding:5}}>
-{product.title}
+{truncateString(product.title,50)}
 </Text>
 </Pressable>
 

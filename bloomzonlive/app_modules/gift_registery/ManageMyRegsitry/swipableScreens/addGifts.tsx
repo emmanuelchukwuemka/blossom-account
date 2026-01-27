@@ -29,7 +29,7 @@ const [filterName,setFilterName]=useState<filterProps>("");
 const [productsData,setProductsData]=useState<(ProductProps | WinnersProduct)[]>([])
 const [finished,setFinished]=useState<boolean>(false)
 useEffect(()=>{
-if(productsData.length==0)setProductsData([...products]);
+if(productsData.length==0)setProductsData([...(products as any)]);
 else if(productsData.length==myShoppingList.length)setProductsData((prev:any)=>[...prev,...products])
 },[products,myShoppingList])
 async function getProducts(filter:filterProps){

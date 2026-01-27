@@ -15,6 +15,20 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../../../../configs/api";
 import { Colors } from "bloomzonlive/constants/Colors";
 import useUser from "bloomzonlive/hooks/useUser";
+
+export interface SessionReview {
+  id: number;
+  text: string;
+  rating: number;        // 1–5 (or whatever range you use)
+  userId: number;
+  userName:string,
+  avatar:string,
+  sessionId: number;
+  createdAt: string;     // ISO date string from DB
+  updatedAt: string;
+}
+
+
 export const ViewButtonsControls =memo(() => {
   const {CurrentSession,currentVideo,currentVideosList}=useSelector((root:{bloomzonTalent:blozomTalentState})=>root.bloomzonTalent)
 
@@ -196,6 +210,36 @@ useEffect(()=>{
     if(!t && !t2)setLikeStatus(undefined);
  }
 },[disLikedVideos,likedVideos,CurrentSession,watchList])
+const [reviews,setReviews]=useState<SessionReview[]>([]);
+const fetchReviews=async (id:string)=>{
+  try{
+const res=await api.get("/bloomzon-talent/VideoReviews/"+id,{
+  headers:{
+    Authorization:"Bearer "+token
+  }
+});
+console.log('reviews data is here:',res.data);
+setReviews(res.data.data)
+
+  }
+  catch(err:any){
+console.error("failed to load reviews",err);
+  }
+}
+
+useEffect(()=>{
+if(CurrentSession)fetchReviews(CurrentSession?.id.toString());
+},[CurrentSession]);
+
+const totalReviews=reviews.length;
+const averageRating =
+  totalReviews === 0
+    ? 0
+    : (
+        reviews.reduce((sum, r) => sum + Number(r.rating), 0) /
+        totalReviews
+      ).toFixed(1);
+
   return (
     <View>
       <View style={[globStyle.flexItem, globStyle.alignCenter, { gap: 5 }]}>
@@ -237,10 +281,10 @@ useEffect(()=>{
 <Rating
   imageSize={20}
   readonly
-  startingValue={5676}
+  startingValue={averageRating}
   
 />  
-<Text>({(3545).toString()})</Text>
+<Text>({(reviews.length).toString()||0})</Text>
 </View>
     </View>
   );
