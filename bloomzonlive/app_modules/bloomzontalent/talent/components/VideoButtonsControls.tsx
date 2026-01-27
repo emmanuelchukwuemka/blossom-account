@@ -218,7 +218,7 @@ const res=await api.get("/bloomzon-talent/VideoReviews/"+id,{
     Authorization:"Bearer "+token
   }
 });
-console.log('reviews data is here:',res.data);
+// console.log('reviews data is here:',res.data);
 setReviews(res.data.data)
 
   }
