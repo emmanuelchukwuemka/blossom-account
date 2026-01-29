@@ -15,14 +15,15 @@ const HomeBox = () => {
     "https://files.catbox.moe/pq4v1y.png"; // replace with actual extracted image URL if needed
   const ads=useEndpointData("/Ads");//get this very endpoint and return the data
   const h = useNavHeight();
+  // console.log(ads.data)
 const AdsProductsList=(ads.data||[]).filter((e:GeneralAdsStore | any)=>e.type=="product")
-
+const rndomAds=AdsProductsList[Math.floor(Math.random()*AdsProductsList.length)]
   return (
     <>
            <View
           style={{ width: "100%", backgroundColor: Colors.white, padding: 10 }}
         >
-          {AdsProductsList?.[2] && <ProductAdsV ads={AdsProductsList[2]} />}
+          {rndomAds && <ProductAdsV ads={rndomAds} />}
 
         </View>
         <View style={[{width:"100%",padding:10},globStyle.flexItem,globStyle.flexEnd]}>

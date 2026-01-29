@@ -1,29 +1,292 @@
-{
-    "active": true,
-    "categoryId": 84,
-    "colors": null,
-    "deliveryDays": 0,
-    "deliverytime": "N/A",
-    "description": "Elevate your style while supporting your well-being...",
-    "discount": 0,
-    "flatRate": false,
-    "freeShipping": false,
-    "id": 114,
-    "images": "https://s.alicdn.com/@sc04/kf/H67a0ad985aa24ca999bcb203bb5b1792Y.jpg?avif=close&webp=close",
-    "inStock": "no",
-    "price": "12.40",
-    "purchasePrice": 12.4,
-    "sellerId": 28,
-    "shippingDays": 0,
-    "shippingcost": 0,
-    "size": null,
-    "sizeguide": 0,
-    "soldCounter": 0,
-    "state": "active",
-    "tax": 0,
-    "title": "Trendy Stylish Men Strength Therapy Bracelet...",
-    "totalQuantity": 0,
-    "unitPrice": 12.4,
-    "video": null,
-    "warranty": "No warranty"
-}
+[
+    {
+        "adsIdInTable": 135,
+        "data": "{\"id\":135,\"title\":\"iPhone 14 pro max\",\"description\":\"Orignal iPhones 14 Pro Max in pristine condition. This flagship model features Apple's revolutionary Dynamic Island, a stunning 6.7-inch Super Retina XDR display with ProMotion, and a powerful camera system for phenomenal photos\",\"price\":\"157.40\",\"categoryId\":91,\"sellerId\":28,\"video\":\"https://cdn.pixabay.com/video/2025/02/22/260354_large.mp4\",\"images\":\"https://s.alicdn.com/@sc04/kf/H45564dce5bea45eaae1052d4f2db2f0bR.jpg?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":157.4,\"purchasePrice\":157.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479850,
+        "name": "iPhone 14 pro max",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:23.000Z",
+        "uploadedAt": "2026-01-29T14:26:23.000Z"
+    },
+    {
+        "adsIdInTable": 130,
+        "data": "{\"id\":130,\"title\":\"Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":35,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H0608b50cf1a04645930ebd6bb7bdc66bW.png?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479848,
+        "name": "Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:22.000Z",
+        "uploadedAt": "2026-01-29T14:26:22.000Z"
+    },
+    {
+        "adsIdInTable": 131,
+        "data": "{\"id\":131,\"title\":\"iPhone 14 Pro, 256GB, Graphite – Unlocked (Renewed)\",\"description\":\"Premium renewed iPhone 14 Pro featuring a powerful A16 Bionic chip, 48MP camera system, exceptional battery life, and a stunning 120Hz Super Retina XDR display. Fully unlocked and compatible with all major networks.\",\"price\":\"1230.00\",\"categoryId\":31,\"sellerId\":15,\"video\":\"https://youtu.be/1pZKf5aJjz4\",\"images\":\"https://images.apple.com/iphone-14-pro/white-front.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":1230,\"purchasePrice\":1230,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479849,
+        "name": "iPhone 14 Pro, 256GB, Graphite – Unlocked (Renewed)",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:22.000Z",
+        "uploadedAt": "2026-01-29T14:26:22.000Z"
+    },
+    {
+        "adsIdInTable": 128,
+        "data": "{\"id\":128,\"title\":\"Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":35,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H0608b50cf1a04645930ebd6bb7bdc66bW.png?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479846,
+        "name": "Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:21.000Z",
+        "uploadedAt": "2026-01-29T14:26:21.000Z"
+    },
+    {
+        "adsIdInTable": 129,
+        "data": "{\"id\":129,\"title\":\"Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":35,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H0608b50cf1a04645930ebd6bb7bdc66bW.png?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479847,
+        "name": "Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:21.000Z",
+        "uploadedAt": "2026-01-29T14:26:21.000Z"
+    },
+    {
+        "adsIdInTable": 126,
+        "data": "{\"id\":126,\"title\":\"Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":35,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H0608b50cf1a04645930ebd6bb7bdc66bW.png?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479844,
+        "name": "Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:20.000Z",
+        "uploadedAt": "2026-01-29T14:26:20.000Z"
+    },
+    {
+        "adsIdInTable": 127,
+        "data": "{\"id\":127,\"title\":\"Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":35,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H0608b50cf1a04645930ebd6bb7bdc66bW.png?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479845,
+        "name": "Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:20.000Z",
+        "uploadedAt": "2026-01-29T14:26:20.000Z"
+    },
+    {
+        "adsIdInTable": 125,
+        "data": "{\"id\":125,\"title\":\"Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":35,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H0608b50cf1a04645930ebd6bb7bdc66bW.png?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479843,
+        "name": "Original Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:19.000Z",
+        "uploadedAt": "2026-01-29T14:26:19.000Z"
+    },
+    {
+        "adsIdInTable": 120,
+        "data": "{\"id\":120,\"title\":\"Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"10.40\",\"categoryId\":84,\"sellerId\":35,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H0608b50cf1a04645930ebd6bb7bdc66bW.png?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":10.4,\"purchasePrice\":10.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479841,
+        "name": "Heavyweight Cotton Logo Men Distressed T-Shirt Boxy Cropped Tshirt Dtg Print Oversize Custom Acid Wash T Shirt Pour Les Hommes",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:18.000Z",
+        "uploadedAt": "2026-01-29T14:26:18.000Z"
+    },
+    {
+        "adsIdInTable": 123,
+        "data": "{\"id\":123,\"title\":\"Wholesale Custom Made Printed Unisex Sweatshirt Custom Embroidery Crewneck Oversize Men Sweatshirt\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"7.88\",\"categoryId\":84,\"sellerId\":35,\"video\":\"https://cdn.pixabay.com/video/2015/10/16/1006-142621176_large.mp4\",\"images\":\"https://s.alicdn.com/@sc04/kf/H73cc8438343b423b8bace7012c2b0979X.jpg?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":7.88,\"purchasePrice\":7.88,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479842,
+        "name": "Wholesale Custom Made Printed Unisex Sweatshirt Custom Embroidery Crewneck Oversize Men Sweatshirt",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:18.000Z",
+        "uploadedAt": "2026-01-29T14:26:18.000Z"
+    },
+    {
+        "adsIdInTable": 114,
+        "data": "{\"id\":114,\"title\":\"Trendy Stylish Men Strength Therapy Bracelet...\",\"description\":\"Elevate your style while supporting your well-being...\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://s.alicdn.com/@sc04/kf/H67a0ad985aa24ca999bcb203bb5b1792Y.jpg?avif=close&webp=close\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":0,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"no\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479840,
+        "name": "Trendy Stylish Men Strength Therapy Bracelet...",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:17.000Z",
+        "uploadedAt": "2026-01-29T14:26:17.000Z"
+    },
+    {
+        "adsIdInTable": 105,
+        "data": "{\"id\":105,\"title\":\"MacBook Air 2018\",\"description\":\"Apple MacBook Air 2018 – lightweight, reliable, and powerful with a Retina display, ideal for productivity, study, and entertainment.\",\"price\":\"999.99\",\"categoryId\":84,\"sellerId\":28,\"video\":\"https://youtu.be/qV0bI6A9Jb4\",\"images\":\"https://images.unsplash.com/photo-1517336714731-489689fd1ca8\",\"colors\":null,\"size\":null,\"unitPrice\":999.99,\"purchasePrice\":999.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":90,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479839,
+        "name": "MacBook Air 2018",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:16.000Z",
+        "uploadedAt": "2026-01-29T14:26:16.000Z"
+    },
+    {
+        "adsIdInTable": 104,
+        "data": "{\"id\":104,\"title\":\"MacBook Air 2018\",\"description\":\"The 2018 MacBook Air features a stunning Retina display, slim aluminum body, Touch ID, and all-day battery life. Perfect for productivity, creativity, and portability.\",\"price\":\"899.99\",\"categoryId\":84,\"sellerId\":28,\"video\":\"https://www.youtube.com/watch?v=O6rHeD5x2tI\",\"images\":\"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1974&q=80\",\"colors\":null,\"size\":null,\"unitPrice\":899.99,\"purchasePrice\":899.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":80,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479838,
+        "name": "MacBook Air 2018",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:15.000Z",
+        "uploadedAt": "2026-01-29T14:26:15.000Z"
+    },
+    {
+        "adsIdInTable": 101,
+        "data": "{\"id\":101,\"title\":\"MacBook Air 2018\",\"description\":\"The 2018 MacBook Air features a stunning Retina display, slim aluminum body, Touch ID, and all-day battery life. Perfect for productivity, creativity, and portability.\",\"price\":\"899.99\",\"categoryId\":84,\"sellerId\":28,\"video\":\"https://youtu.be/G3E-IpeKAwY?si=Q2R2kGgylcs4d-cI\",\"images\":\"https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1974&q=80\",\"colors\":null,\"size\":null,\"unitPrice\":899.99,\"purchasePrice\":899.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":160,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479835,
+        "name": "MacBook Air 2018",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:14.000Z",
+        "uploadedAt": "2026-01-29T14:26:14.000Z"
+    },
+    {
+        "adsIdInTable": 102,
+        "data": "{\"id\":102,\"title\":\"MacBook Air 2018\",\"description\":\"The 2018 MacBook Air features a stunning Retina display, slim aluminum body, Touch ID, and all-day battery life. Perfect for productivity, creativity, and portability.\",\"price\":\"899.99\",\"categoryId\":84,\"sellerId\":28,\"video\":\"https://youtu.be/G3E-IpeKAwY?si=Q2R2kGgylcs4d-cI\",\"images\":\"https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1974&q=80\",\"colors\":null,\"size\":null,\"unitPrice\":899.99,\"purchasePrice\":899.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":160,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479836,
+        "name": "MacBook Air 2018",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:14.000Z",
+        "uploadedAt": "2026-01-29T14:26:14.000Z"
+    },
+    {
+        "adsIdInTable": 103,
+        "data": "{\"id\":103,\"title\":\"MacBook Air 2018\",\"description\":\"Lightweight and powerful MacBook Air 2018 with Retina display, perfect for work, study, or travel.\",\"price\":\"999.99\",\"categoryId\":84,\"sellerId\":31,\"video\":\"https://videos.apple.com/macbook-air-2018-demo.mp4\",\"images\":\"https://images.apple.com/macbook-air-2018-space-gray.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":999.99,\"purchasePrice\":999.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":140,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479837,
+        "name": "MacBook Air 2018",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:14.000Z",
+        "uploadedAt": "2026-01-29T14:26:14.000Z"
+    },
+    {
+        "adsIdInTable": 100,
+        "data": "{\"id\":100,\"title\":\"Elegant Women's Floral Dress\",\"description\":\"Flowing summer dress with floral pattern, perfect for casual outings or parties, made from lightweight fabric for comfort.\",\"price\":\"49.99\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://images.unsplash.com/photo-1585487000160-6e029e9a8b6b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80\",\"colors\":null,\"size\":null,\"unitPrice\":49.99,\"purchasePrice\":49.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":600,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479834,
+        "name": "Elegant Women's Floral Dress",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:13.000Z",
+        "uploadedAt": "2026-01-29T14:26:13.000Z"
+    },
+    {
+        "adsIdInTable": 98,
+        "data": "{\"id\":98,\"title\":\"iPhone 17 Pro Max - Natural Titanium\",\"description\":\"Experience the power of iPhone 17 Pro Max with ProMotion display and enhanced camera system for professional-grade photos.\",\"price\":\"1299.99\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://pbs.twimg.com/media/GvLbCtLWsAAI1o6.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":1299.99,\"purchasePrice\":1299.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":160,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479832,
+        "name": "iPhone 17 Pro Max - Natural Titanium",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:12.000Z",
+        "uploadedAt": "2026-01-29T14:26:12.000Z"
+    },
+    {
+        "adsIdInTable": 99,
+        "data": "{\"id\":99,\"title\":\"Elegant Women's Floral Dress\",\"description\":\"Flowing summer dress with floral pattern, perfect for casual outings or parties, made from lightweight fabric for comfort.\",\"price\":\"49.99\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://images.unsplash.com/photo-1585487000160-6e029e9a8b6b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80\",\"colors\":null,\"size\":null,\"unitPrice\":49.99,\"purchasePrice\":49.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":600,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479833,
+        "name": "Elegant Women's Floral Dress",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:12.000Z",
+        "uploadedAt": "2026-01-29T14:26:12.000Z"
+    },
+    {
+        "adsIdInTable": 97,
+        "data": "{\"id\":97,\"title\":\"iPhone 17 Pro Max - Desert Titanium\",\"description\":\"The latest iPhone 17 Pro Max with advanced A19 Pro chip, 8x optical zoom, and stunning design for ultimate performance and photography.\",\"price\":\"1199.99\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://pbs.twimg.com/media/GoqKj2EWsAAk3AU.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":1199.99,\"purchasePrice\":1199.99,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":180,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479831,
+        "name": "iPhone 17 Pro Max - Desert Titanium",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:11.000Z",
+        "uploadedAt": "2026-01-29T14:26:11.000Z"
+    },
+    {
+        "adsIdInTable": 95,
+        "data": "{\"id\":95,\"title\":\"Compact Sedan LX 2024\",\"description\":\"Fuel-efficient compact sedan with modern safety features and comfortable cabin — ideal for city driving.\",\"price\":\"19999.00\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://source.unsplash.com/800x800/?sedan,car\",\"colors\":null,\"size\":null,\"unitPrice\":19999,\"purchasePrice\":19999,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":8,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479829,
+        "name": "Compact Sedan LX 2024",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:10.000Z",
+        "uploadedAt": "2026-01-29T14:26:10.000Z"
+    },
+    {
+        "adsIdInTable": 96,
+        "data": "{\"id\":96,\"title\":\"iPhone 17 Pro Max 256GB\",\"description\":\"Latest Apple iPhone 17 Pro Max with A19 Bionic chip, stunning Super Retina XDR display, and advanced camera system.\",\"price\":\"1499.00\",\"categoryId\":101,\"sellerId\":28,\"video\":null,\"images\":\"https://cdn.pixabay.com/photo/2015/12/07/10/57/iphone-1081823_1280.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":1499,\"purchasePrice\":1499,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":80,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479830,
+        "name": "iPhone 17 Pro Max 256GB",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:10.000Z",
+        "uploadedAt": "2026-01-29T14:26:10.000Z"
+    },
+    {
+        "adsIdInTable": 92,
+        "data": "{\"id\":92,\"title\":\"Trendy Stylish Men Strength Therapy Bracelet Adjustable Bio Magnetic Bangle\",\"description\":\"Elevate your style with this adjustable magnetic therapy bracelet designed to promote energy and better sleep.\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://ae-pic-a1.aliexpress-media.com/kf/Sf247c6557a1a4d0c8a3b61c1346cb292l.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":260,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479826,
+        "name": "Trendy Stylish Men Strength Therapy Bracelet Adjustable Bio Magnetic Bangle",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:09.000Z",
+        "uploadedAt": "2026-01-29T14:26:09.000Z"
+    },
+    {
+        "adsIdInTable": 93,
+        "data": "{\"id\":93,\"title\":\"Elegant Stainless Steel Analog Wrist Watch for Men\",\"description\":\"Stay punctual with this sleek stainless steel wristwatch featuring a minimalist design and durable construction.\",\"price\":\"45.00\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://m.media-amazon.com/images/I/71Wlvt+EdUL._AC_UY500_.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":45,\"purchasePrice\":45,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":180,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479827,
+        "name": "Elegant Stainless Steel Analog Wrist Watch for Men",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:09.000Z",
+        "uploadedAt": "2026-01-29T14:26:09.000Z"
+    },
+    {
+        "adsIdInTable": 94,
+        "data": "{\"id\":94,\"title\":\"Casual Canvas Sneakers\",\"description\":\"Step out in comfort and style with these breathable casual canvas sneakers, perfect for daily wear.\",\"price\":\"25.00\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://m.media-amazon.com/images/I/61TT0o-F8dL._AC_UY500_.jpg\",\"colors\":null,\"size\":null,\"unitPrice\":25,\"purchasePrice\":25,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":120,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479828,
+        "name": "Casual Canvas Sneakers",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:09.000Z",
+        "uploadedAt": "2026-01-29T14:26:09.000Z"
+    },
+    {
+        "adsIdInTable": 72,
+        "data": "{\"id\":72,\"title\":\"Express Delivery Service - Lagos Only\",\"description\":\"Fast and reliable delivery within Lagos, suitable for documents, parcels, and light goods\",\"price\":\"12.40\",\"categoryId\":96,\"sellerId\":15,\"video\":null,\"images\":\"https://ae-pic-a1.aliexpress-media.com/kf/Sf247c6557a1a4d0c8a3b61c1346cb292l.jpg_220x220q75.jpg_.avif\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":7,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479824,
+        "name": "Express Delivery Service - Lagos Only",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:08.000Z",
+        "uploadedAt": "2026-01-29T14:26:08.000Z"
+    },
+    {
+        "adsIdInTable": 91,
+        "data": "{\"id\":91,\"title\":\"Trendy Stylish Men Strength Therapy Bracelet Adjustable Health Sleep Better Energy Bio Magnetic Bracelets Bangles for Male Gift\",\"description\":\"Elevate your style while supporting your well-being with this adjustable magnetic therapy bracelet, crafted for the modern man. Designed with a sleek, masculine look, it’s more than just an accessory — it’s a statement piece with purpose\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://ae-pic-a1.aliexpress-media.com/kf/Sf247c6557a1a4d0c8a3b61c1346cb292l.jpg_220x220q75.jpg_.avif\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":520,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479825,
+        "name": "Trendy Stylish Men Strength Therapy Bracelet Adjustable Health Sleep Better Energy Bio Magnetic Bracelets Bangles for Male Gift",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:08.000Z",
+        "uploadedAt": "2026-01-29T14:26:08.000Z"
+    },
+    {
+        "adsIdInTable": 62,
+        "data": "{\"id\":62,\"title\":\"Luxury 3-Bedroom Apartment\",\"description\":\"Beautiful apartment in Lekki Phase 1 with modern facilities\",\"price\":\"100.10\",\"categoryId\":0,\"sellerId\":26,\"video\":null,\"images\":\"https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?cs=srgb&dl=pexels-binyaminmellish-106399.jpg&fm=jpg\",\"colors\":null,\"size\":null,\"unitPrice\":100.1,\"purchasePrice\":100.1,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":3,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479822,
+        "name": "Luxury 3-Bedroom Apartment",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:07.000Z",
+        "uploadedAt": "2026-01-29T14:26:07.000Z"
+    },
+    {
+        "adsIdInTable": 63,
+        "data": "{\"id\":63,\"title\":\"Trendy Stylish Men Strength Therapy Bracelet Adjustable Health Sleep Better Energy Bio Magnetic Bracelets Bangles for Male Gift\",\"description\":\"Elevate your style while supporting your well-being with this adjustable magnetic therapy bracelet, crafted for the modern man. Designed with a sleek, masculine look, it’s more than just an accessory — it’s a statement piece with purpose\",\"price\":\"12.40\",\"categoryId\":84,\"sellerId\":28,\"video\":null,\"images\":\"https://ae-pic-a1.aliexpress-media.com/kf/Sf247c6557a1a4d0c8a3b61c1346cb292l.jpg_220x220q75.jpg_.avif\",\"colors\":null,\"size\":null,\"unitPrice\":12.4,\"purchasePrice\":12.4,\"shippingcost\":0,\"tax\":0,\"discount\":0,\"totalQuantity\":600,\"shippingDays\":0,\"deliveryDays\":0,\"state\":\"active\",\"freeShipping\":false,\"flatRate\":false,\"warranty\":\"No warranty\",\"inStock\":\"yes\",\"sizeguide\":0,\"deliverytime\":\"N/A\",\"active\":true,\"soldCounter\":0}",
+        "id": 1736948479823,
+        "name": "Trendy Stylish Men Strength Therapy Bracelet Adjustable Health Sleep Better Energy Bio Magnetic Bracelets Bangles for Male Gift",
+        "tableName": "productsTable",
+        "type": "product",
+        "updatedAt": "2026-01-29T14:26:07.000Z",
+        "uploadedAt": "2026-01-29T14:26:07.000Z"
+    }
+]

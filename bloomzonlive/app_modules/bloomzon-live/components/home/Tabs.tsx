@@ -1,18 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
 import { Colors } from "../../../../constants/Colors";
 
 interface TabProps {
   tabs: string[];
   onChange?: (tab: any) => void;
+  tabIndex?:number
+
 }
 
-const Tabs: React.FC<TabProps> = ({ tabs, onChange }) => {
+const Tabs: React.FC<TabProps> = ({ tabs, onChange,tabIndex}) => {
   const [activeTab, setActiveTab] = useState<string>(tabs[0]);
+useEffect(() => {
+  console.log("should reset active tab",tabIndex);
+
+if(typeof tabIndex=='number' && tabs?.[tabIndex]){
+  setActiveTab(tabs[tabIndex])
+}
+else{
+  console.log("tab index not found",tabIndex);
+}  
+},[tabIndex]);
 
   const handlePress = (tab: string) => {
     setActiveTab(tab);
     onChange?.(tab);
+    
   };
 
   return (

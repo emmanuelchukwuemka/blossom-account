@@ -91,6 +91,7 @@ export interface User {
     name?:string,
     type:"product" | "video" | "banner" | string,
     uploadedAt:string,
+    data?:any,
     updatedAt:string,
     tableName:string///where this ads is stored
     adsIdInTable:string

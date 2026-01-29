@@ -8,11 +8,13 @@ import { Colors } from '../../../../constants/Colors';
 import { GeneralAdsStore, Product } from '../../../app.interface';
 import { WinnersProduct } from '../../productDetails/interface';
 import { api } from '../../../../configs/api';
-import { truncateString } from '../../../../logics/date';
+import { parse, truncateString } from '../../../../logics/date';
 import { blozomTalentState } from '../../../../redux/slices/bloomzonTalentSlice';
 import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
+import ProductService from 'services/products/productServices';
+import { SwapSearchProductsToRetailType } from 'bloomzonlive/app_modules/blozomSearch/funcs/SwapSearchProductsToRetailType';
 
 interface Props {
   ads?: GeneralAdsStore;
@@ -20,14 +22,18 @@ interface Props {
 }
 
 export const ProductAdsV: React.FC<Props> = ({ ads,onlyLoader }) => {
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const [productData, setProductData] = useState<WinnersProduct | Product>();
   const {productStyle}=useSelector((root:{bloomzonTalent:blozomTalentState})=>root.bloomzonTalent)
 
   const fetchProduct = async (ads: GeneralAdsStore) => {
     if (!ads) return console.log('No ads data found');
     if (ads.type !== 'product') return console.log('Ads is not a product. Use another component.');
+    if (parse(ads?.data)?.images) return setProductData(parse(ads.data));
+     
+
     setLoading(true);
+
     try {
       const response = await api.post('/SearchProduct', {
         productId: ads.adsIdInTable,
@@ -44,16 +50,23 @@ export const ProductAdsV: React.FC<Props> = ({ ads,onlyLoader }) => {
   useEffect(() => {
     if (ads) fetchProduct(ads);
   }, []);
-// useEffect(()=>{
-// console.log(productData);
-// },[productData])
-const url:string | false | undefined=(productData?.images?.split(",")?.length||0) > 2 ? productData?.images?.split(",")[0]:false
+const url:string | false | undefined=(productData?.images?.split(",")?.length||0) > 0 ? productData?.images?.split(",")[0]:false
+console.log(url);
   return (
     <TouchableOpacity onPress={async()=>{
       if(productData?.id || ads?.adsIdInTable){
         try{
-          await AsyncStorage.setItem("productId",(productData?.id || ads?.adsIdInTable).toString());
-          router.push("/(tabs)/winners-products-details")
+         // find the product and go to it details
+     if(productData){
+router.push({
+  pathname:"/Product/ProductDetails/ProductDetails",
+  params:{data:JSON.stringify(SwapSearchProductsToRetailType(productData as any))}
+})
+     }
+     else{
+      Alert.alert("Could not fetch product data please try again");
+      
+     }
           }
           catch(err:any){
 Alert.alert("Something went wrong",err.message)

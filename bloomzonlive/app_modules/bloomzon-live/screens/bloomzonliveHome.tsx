@@ -30,7 +30,7 @@ const BloomzonliveHome = () => {
   const { user } = useUser();
   const token = (user as any)?.token || "";
   const [loading, setLoading] = useState<boolean>(false);
-  const [selectedCategory, setSelectedCategory] = useState<productCategory[]>()
+  const [selectedCategory, setSelectedCategory] = useState<productCategory>()
   const fetchProductDetails = async (streamItem: bloomzon_live_stream) => {
     try {
       setProductError("")
@@ -54,9 +54,11 @@ const BloomzonliveHome = () => {
     }
   }
   const [streams, setStreams] = useState<bloomzon_live_stream[]>([]);
+
+
+  
   const fetchAllData = async () => {
     try {
-      if (streams.length != 0) return
       setLoading(true);
       const res = await bloomzonlive_api.get("/live/");
       // console.log(res.data);
@@ -65,7 +67,8 @@ const BloomzonliveHome = () => {
         setStreams(res.data)
       }
       else {
-        console.log("no data");
+              setStreams([])
+
       }
 
     }
@@ -76,6 +79,55 @@ const BloomzonliveHome = () => {
       setLoading(false);
     }
   }
+
+    const fetchFollowingStreams = async () => {
+    try {
+      if(!user?.id)return
+      console.log("fetching following streams")
+      setLoading(true);
+      const res = await bloomzonlive_api.get("/live/following/"+user?.id);
+      // console.log(res.data);
+      if (res.data && res.data.length > 0) {
+        setStreams(res.data)
+      }
+      else {
+                setStreams([])
+
+      }
+
+    }
+    catch (err: any) {
+      setStreams([]);
+      console.log('could not get all bloomzon live videos by following', err.response.data);
+    }
+    finally {
+      setLoading(false);
+    }
+  }
+
+ const fetchStreamsOfCategories = async (category:string) => {
+    try {
+      console.log("fetching streams of category",category)
+      setLoading(true);
+      const res = await bloomzonlive_api.get("/live/category/"+category);
+      // console.log(res.data);
+      if (res.data && res.data.length > 0) {
+        setStreams(res.data)
+      }
+      else {
+        setStreams([])
+      }
+
+    }
+    catch (err: any) {
+      setStreams([]);
+      console.log('could not get all bloomzon live videos by categories', err.response.data);
+    }
+    finally {
+      setLoading(false);
+    }
+  }
+
   ///categoriies data
   const upcomnig = useMemo(() => {
     return streams.filter((item: bloomzon_live_stream) => {
@@ -89,24 +141,35 @@ const BloomzonliveHome = () => {
     return streams[2]
   }, [streams]);
 
-  useEffect(() => {
-    fetchAllData();
-  }, []);
 
   useEffect(() => {
     if (topStreamItem) {
 
       fetchProductDetails(topStreamItem);
     }
-    else {
-      console.log({ topStreamItem })
+    else{
+      setProducts([]);
     }
-    return () => {
 
-    }
   }, [topStreamItem]);
   const [open, setOpen] = useState<boolean>(false);
   const [tab, setTab] = useState<"Discover" | "Following" | "Browse">("Discover");
+
+
+  useEffect(()=>{
+if(tab=='Following'){
+fetchFollowingStreams();
+}
+else if(tab=='Discover'){
+   selectedCategory ? fetchStreamsOfCategories(selectedCategory.name) : fetchAllData()
+}
+else{
+  //user is selecting new category do nothing
+}
+},[tab,selectedCategory]);
+
+const [activeTabIndex,setActiveTab]=useState(0)
+const tabs=["Discover", "Following", "Browse"];
   return (
     <View style={{ flex: 1, backgroundColor: Colors.color }}>
       <View style={{ height: navHeight }}></View>
@@ -114,9 +177,10 @@ const BloomzonliveHome = () => {
         setOpen(true);
       }} />
 
-      <Tabs tabs={["Discover", "Following", "Browse"]}
+      <Tabs tabIndex={activeTabIndex} tabs={tabs}
         onChange={(tab: "Discover" | "Following" | "Browse") => {
           setTab(tab);
+          setActiveTab(tabs.indexOf(tab));
         }}
       />
 
@@ -129,6 +193,7 @@ const BloomzonliveHome = () => {
             <Browse onPress={(item) => {
               setSelectedCategory(item);
               setTab("Discover");
+              setActiveTab(0);
             }} />
           </>}
           {(tab == 'Discover' || tab == 'Following') && <>
@@ -167,6 +232,28 @@ const BloomzonliveHome = () => {
             }} />
             <BR height={10} />
             <View style={{ padding: 16 }}>
+              {streams.length == 0 && !loading ? <View style={{flex:1,height:height*0.5,width:"100%",alignItems:"center",justifyContent:"center"}}>
+                {!selectedCategory ? <Text style={[globStyle.textItalic,{color:"#383838ff",textAlign:"center",width:"80%"}]}>No live streams found please check back later</Text>:
+                <View style={{
+                  width:"80%"
+                }}>
+               <Text style={[globStyle.textItalic,{color:"#383838ff",textAlign:"center"}]}>
+                No live streams found in {selectedCategory.name} category please select another category or check back later
+                  </Text>
+                
+                <TouchableOpacity style={{
+                  backgroundColor:"#769ab9ff",
+                  borderRadius:10,
+                  padding:10,
+                  marginTop:16
+                }} onPress={()=>{
+                  setSelectedCategory(null)
+              
+                }}><Text style={{padding:0,color:"#fff",textAlign:"center"}}>Reset browse filter</Text></TouchableOpacity>
+                  
+                  </View>}
+
+                </View>:
               <FlatList
                 data={streams}
                 keyExtractor={(item, index) => item.id?.toString() || index.toString()}
@@ -174,9 +261,10 @@ const BloomzonliveHome = () => {
                 showsVerticalScrollIndicator={false}
                 scrollEnabled={false}
                 contentContainerStyle={{ padding: 10, width: "100%" }}
-              />
+              />}
               <BR height={20} />
-              <HeaderWithIcon text='Upcomming live streams' />
+              {upcomnig.length >0 && !loading  &&  <HeaderWithIcon text='Upcomming live streams' />}
+              
 
 
               <FlatList
@@ -207,7 +295,12 @@ const BloomzonliveHome = () => {
 
         </View>
       }} />
-      <SearchStreamScreen open={open} onClose={() => setOpen(false)} />
+      <SearchStreamScreen onSelectStream={(stream)=>{
+        router.push({
+          pathname:"/(tabs)/bloomzon-live-stream",
+          params:{item:JSON.stringify(stream)} as any
+        })
+      }} open={open} onClose={() => setOpen(false)} />
     </View>
   )
 }
