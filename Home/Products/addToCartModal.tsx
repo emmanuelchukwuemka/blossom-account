@@ -43,6 +43,8 @@ import { selectUserId } from "util/selectors/user";
 import { addToMainCartWithSync } from "Redux/thunks/cart.thunks";
 import { CartService } from "services/cart/cartService";
 import { selectCurrency } from "util/selectors/currency";
+import ProductImages from "./ProductImages";
+import ProductBasicInfo from "./utility/ProductBasicInfo";
 
 const AddToCartModal = () => {
   const dispatch = useDispatch<any>();
@@ -214,41 +216,6 @@ const AddToCartModal = () => {
     setSelectedVariant(findCurrentVariant(product, selections));
   }, [selections]);
 
-  // Components
-  const ProductImages = () => (
-    <View style={{ paddingHorizontal: 10 }}>
-      <FlatList
-        data={images}
-        //keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <Pressable
-            style={styles.productImagesWrapper}
-            onPress={() => console.log(JSON.stringify(product, null, 2))}
-          >
-            <Image
-              source={{ uri: item }}
-              style={{ width: 100, height: 100, margin: 5 }}
-              contentFit="cover"
-            />
-          </Pressable>
-        )}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        ItemSeparatorComponent={() => <View style={{ marginHorizontal: 3 }} />}
-      />
-    </View>
-  );
-
-  const ProductBasicInfo = () => (
-    <View style={{ padding: 10 }}>
-      <Text style={{ fontSize: 16 }} numberOfLines={1}>
-        {product?.name}
-      </Text>
-
-      <Text style={styles.price}>{formatMoney(symbol, totalPrice)}</Text>
-    </View>
-  );
-
   return (
     <ModalBox
       visible={modalVisible}
@@ -268,8 +235,12 @@ const AddToCartModal = () => {
         </View>
       ) : (
         <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
-          <ProductImages />
-          <ProductBasicInfo />
+          <ProductImages images={images} />
+          <ProductBasicInfo
+            productName={product?.name || ""}
+            price={totalPrice}
+            symbol={symbol}
+          />
           {product.options.map((option: any) => {
             const { id } = option;
             return (
