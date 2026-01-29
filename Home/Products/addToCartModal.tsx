@@ -113,15 +113,14 @@ const AddToCartModal = () => {
   };
 
   const handleAddToInstantCart = () => {
+    if (!selectedVariant?.id) {
+      return;
+    }
     if (cartQuantity >= selectedVariant?.stock) {
       return;
     }
-
-    // Use first MOQ tier for pricing (even if below MOQ)
-
     try {
       const cartItem = createInstantCartItem(product, selectedVariant, 1);
-      //return console.log("cartItem=>", JSON.stringify(cartItem, null, 2));
       dispatch(addToCart({ cartType: "instantCart", item: cartItem }));
     } catch (error: any) {
       alert(error.message);
@@ -149,6 +148,10 @@ const AddToCartModal = () => {
   };
 
   const handleAddToMainCart = async () => {
+    if (!selectedVariant?.id) {
+      //Alert.alert("Please select a valid product variant");
+      return;
+    }
     if (!userID || !instantCart || instantCart.length === 0) {
       Alert.alert("Error", "No items to add");
       return;
@@ -178,6 +181,7 @@ const AddToCartModal = () => {
       });
 
       Alert.alert("Success", `Items added to cart successfully!`);
+      dispatch(setAddToCartModalVisible(false));
     } catch (error) {
       Alert.alert("Error", "Failed to add items to cart");
       console.error("Failed to add to main cart:", error);
@@ -289,6 +293,7 @@ const AddToCartModal = () => {
               quantity={cartQuantity}
               onDecrement={decrementInstantCart}
               onIncrement={handleAddToInstantCart}
+              selectedVariant={selectedVariant}
               min={1}
               max={selectedVariant?.stock}
               size="large"
@@ -341,18 +346,40 @@ const AddToCartModal = () => {
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.actionButton, styles.buyNowButton]}
-                //onPress={handleBuyNow}
+                style={[
+                  styles.actionButton,
+                  styles.buyNowButton,
+                  (!selectedVariant?.id || selectedVariant?.stock < 1) && {
+                    backgroundColor: "#ccc",
+                    borderColor: "#ccc",
+                  },
+                ]}
               >
-                <Text style={styles.buyNowText}>Buy Now</Text>
+                <Text
+                  style={[
+                    styles.buyNowText,
+                    (!selectedVariant?.id || selectedVariant?.stock < 1) && {
+                      backgroundColor: "#ccc",
+                      color: "#fff",
+                    },
+                  ]}
+                >
+                  Buy Now
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.actionButton, styles.addToMainCartButton]}
+                style={[
+                  styles.actionButton,
+                  styles.addToMainCartButton,
+                  (!selectedVariant?.id || selectedVariant?.stock < 1) && {
+                    backgroundColor: "#ccc",
+                  },
+                ]}
                 onPress={handleAddToMainCart}
               >
                 {cartLoading ? (
-                  <ActivityIndicator size={20} />
+                  <ActivityIndicator size={20} color={"#fff"} />
                 ) : (
                   <Text style={{ color: "#fff", fontSize: 16 }}>
                     Add to cart

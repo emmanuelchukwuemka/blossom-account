@@ -6,6 +6,7 @@ interface Props {
   quantity: number;
   onDecrement: () => void;
   onIncrement: () => void;
+  selectedVariant: any;
   min?: number;
   max?: number;
   size?: "small" | "medium" | "large";
@@ -15,12 +16,24 @@ export const CartQuantity: React.FC<Props> = ({
   quantity,
   onDecrement,
   onIncrement,
+  selectedVariant,
   min = 1,
   max = 100,
   size = "medium",
 }) => {
-  const canDecrement = quantity > min;
-  const canIncrement = quantity < max;
+  const canDecrement =
+    !selectedVariant?.id || selectedVariant?.stock < 1
+      ? false
+      : quantity >= min;
+  const canIncrement =
+    !selectedVariant?.id || selectedVariant?.stock < 1 ? false : quantity < max;
+
+  //  const canDecrement =
+  //    !selectedVariant?.id || selectedVariant?.stock < 1
+  //      ? false
+  //      : quantity > min;
+  //  const canIncrement =
+  //    selectedVariant?.id || selectedVariant?.stock < 1 ? false : quantity < max;
 
   const getSizeStyles = () => {
     switch (size) {
@@ -43,17 +56,23 @@ export const CartQuantity: React.FC<Props> = ({
           styles.button,
           styles.leftButton,
           { width: sizes.btn, height: sizes.btn },
-          //!canDecrement && styles.buttonDisabled,
+          !canDecrement && styles.buttonDisabled,
         ]}
         onPress={onDecrement}
-        //disabled={!canDecrement}
+        disabled={!canDecrement}
       >
         <Text style={[styles.buttonText, { fontSize: sizes.text }]}>-</Text>
       </TouchableOpacity>
 
       {/* Quantity Value */}
       <View style={[styles.quantityBox, { height: sizes.btn }]}>
-        <Text style={[styles.quantityText, { fontSize: sizes.value }]}>
+        <Text
+          style={[
+            styles.quantityText,
+            { fontSize: sizes.value },
+            !canDecrement && !canIncrement && { color: "#999" },
+          ]}
+        >
           {quantity}
         </Text>
       </View>
