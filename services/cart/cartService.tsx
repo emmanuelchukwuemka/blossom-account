@@ -1,6 +1,7 @@
 // services/CartService.ts
 import axios from "axios";
 import API from "constants/BackendAPI";
+import { makeRequest } from "util/helper/Requestor";
 
 export interface CartItem {
   id?: number;
@@ -32,19 +33,58 @@ export interface CartItem {
 }
 
 export class CartService {
-  // Get user's cart
-  static async getCart(userId: number) {
+  // Get cart product
+  static async getCartProduct(
+    productId: number,
+    currency: string,
+    extraParams?: Record<string, any>,
+  ) {
     try {
-      const response = await axios.get(`${API.BASE_URL}/api/cart/${userId}`, {
-        headers: {
-          "Content-Type": "application/json",
-          withCredentials: true,
-        },
+      const params = new URLSearchParams({
+        currency: currency?.length < 3 ? "usd" : currency || "usd",
       });
-      return response.data;
+
+      if (extraParams) {
+        Object.entries(extraParams).forEach(([key, value]) => {
+          // Convert booleans to "true"/"false" strings
+          if (typeof value === "boolean") {
+            params.append(key, value ? "true" : "false");
+          } else {
+            params.append(key, String(value));
+          }
+        });
+      }
+
+      const response = await makeRequest(
+        "GET",
+        `cart/product/${productId}?${params.toString()}`,
+      );
+      if (response.success) {
+        return response.data;
+      } else {
+        return response.error;
+      }
     } catch (error) {
-      console.error("Error fetching cart:", error);
-      throw error;
+      console.error("Unexpected error:", error);
+      return error;
+    }
+  }
+
+  // Get user's cart
+  static async getCart(userId: number, currency: string) {
+    try {
+      const response = await makeRequest(
+        "GET",
+        `cart/${userId}?currency=${currency}`,
+      );
+      if (response.success) {
+        return response.data;
+      } else {
+        return [];
+      }
+    } catch (error) {
+      console.error("Unexpected error:", error);
+      return [];
     }
   }
 
@@ -56,17 +96,21 @@ export class CartService {
     quantity: number;
     price: number;
   }) {
+    //return console.log("items=>", JSON.stringify(cartData));
+
     try {
-      const response = await axios.post(`${API.BASE_URL}/api/cart`, cartData, {
-        headers: {
-          "Content-Type": "application/json",
-          withCredentials: true,
-        },
-      });
-      return response.data;
+      const response = await makeRequest("POST", `cart`, cartData);
+
+      console.log("Responder=>", response);
+
+      if (response.success) {
+        return response.data;
+      } else {
+        return response;
+      }
     } catch (error) {
-      console.error("Error adding to cart:", error);
-      throw error;
+      console.log("Unexpected error:", error);
+      return error;
     }
   }
 
@@ -74,89 +118,30 @@ export class CartService {
   static async updateCartItem(
     user_id: number,
     cart_item_id: number,
-    quantity: number
+    quantity: number,
   ) {
     try {
-      const response = await axios.put(
-        `${API.BASE_URL}/api/cart`,
-        { user_id, cart_item_id, quantity },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            withCredentials: true,
-          },
-        }
-      );
-      return response.data;
+      const response = await makeRequest("PUT", `cart`, {
+        user_id,
+        cart_item_id,
+        quantity,
+      });
+      if (response.success) {
+        return response.data;
+      } else {
+        return response;
+      }
     } catch (error) {
       console.error("Error updating cart item:", error);
       throw error;
     }
   }
-
-  // Remove item from cart
-  static async removeFromCart(cartItemId: number) {
-    try {
-      const response = await axios.delete(
-        `${API.BASE_URL}/api/cart/remove/${cartItemId}`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            withCredentials: true,
-          },
-        }
-      );
-      return response.data;
-    } catch (error) {
-      console.error("Error removing from cart:", error);
-      throw error;
-    }
-  }
-
-  // Clear user's cart
-  static async clearCart(userId: number) {
-    try {
-      const response = await axios.delete(
-        `${API.BASE_URL}/api/cart/clear/${userId}`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            withCredentials: true,
-          },
-        }
-      );
-      return response.data;
-    } catch (error) {
-      console.error("Error clearing cart:", error);
-      throw error;
-    }
-  }
-
-  // Get cart count (for badge)
-  static async getCartCount(userId: number): Promise<number> {
-    try {
-      const response = await axios.get(
-        `${API.BASE_URL}/api/cart/count/${userId}`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            withCredentials: true,
-          },
-        }
-      );
-      return response.data.count || 0;
-    } catch (error) {
-      console.error("Error getting cart count:", error);
-      return 0;
-    }
-  }
-
   // Helper method to prepare cart data for our new variant system
   static prepareCartData(
     userId: number,
     product: any,
     selectedVariant: any,
-    quantity: number = 1
+    quantity: number = 1,
   ) {
     const finalPrice =
       parseFloat(product.base_price) +
@@ -174,10 +159,11 @@ export class CartService {
   // Check if variant is already in cart
   static async isVariantInCart(
     userId: number,
-    variantId: number
+    variantId: number,
+    currency: string,
   ): Promise<boolean> {
     try {
-      const cart = await this.getCart(userId);
+      const cart = await this.getCart(userId, currency);
       return (
         cart.data?.some((item: CartItem) => item.variant_id === variantId) ||
         false

@@ -1,411 +1,565 @@
-import React, { useMemo, useState, useEffect } from 'react'
+import React, { useState } from "react";
 import {
   View,
-  Text,
-  Image,
   StyleSheet,
+  Text,
   Modal,
   Pressable,
+  ActivityIndicator,
   FlatList,
+  DeviceEventEmitter,
+  TouchableOpacity,
   ScrollView,
-  Alert
-} from 'react-native'
-import { Ionicons } from '@expo/vector-icons'
-import { normalizeProduct } from '../../util/normalizeProduct'
-import { useSelector, useDispatch } from 'react-redux'
-import { setAddToCartModalVisible } from 'Redux/Stores/appSettings'
+  Alert,
+} from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import { setAddToCartModalVisible } from "../../Redux/Stores/appSettings";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import ProductService from "services/products/productServices";
+import Cart from "components/cart/Cart";
+import { ProductOptions } from "components/cart/ProductOptions";
+import ModalBox from "components/modals/ModalBox";
+import { Image } from "expo-image";
+import { deepMediaExtractor } from "util/helper/imgaeExtractor/deepMediaExtractor";
 import {
-  useAddToCartMutation,
-  useGetCartQuery
-} from '../../Redux/Stores/cartApi'
-import { NumberFormatter } from "../../components/NumberFormerter";
+  calculateCartSummary,
+  createInstantCartItem,
+  CurrencyHelper,
+  findCurrentVariant,
+  formatMoney,
+} from "util/helper/Helper";
+import VariantItem from "components/cart/VariantItem";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import Colors from "constants/Colors";
+import { CartQuantity } from "components/cart/buttons/CartQuantity";
+import {
+  selectCartItemByVariant,
+  selectCartItemQuantity,
+  selectCartItems,
+  selectCartLoading,
+} from "util/selectors/cart";
+import { addToCart, removeFromCart, updateCartItem } from "Redux/slices/cart";
+import { selectUserId } from "util/selectors/user";
+import { addToMainCartWithSync } from "Redux/thunks/cart.thunks";
+import { CartService } from "services/cart/cartService";
+import { selectCurrency } from "util/selectors/currency";
 
 const AddToCartModal = () => {
+  const dispatch = useDispatch<any>();
+  const insets = useSafeAreaInsets();
+  const userID = useSelector(selectUserId);
+  const currency = useSelector(selectCurrency);
+  const [product, setProduct] = useState<any>(null);
+  const [selections, setSelections] = useState(null);
+  const [selectedVariant, setSelectedVariant] = useState(null);
+  const instantCart = useSelector(selectCartItems("instantCart"));
+  const cartLoading = useSelector(selectCartLoading);
+  const { distinctItems, totalQuantity, subtotal } =
+    calculateCartSummary(instantCart);
+  const instantCartItem = useSelector(
+    selectCartItemByVariant(
+      "instantCart",
+      product?.id,
+      selectedVariant?.id || 0,
+    ),
+  );
+  const cartQuantity = useSelector(
+    selectCartItemQuantity(
+      "instantCart",
+      product?.id,
+      selectedVariant?.id || 0,
+    ),
+  );
+  const [tempId, setTempId] = useState<number>();
+  const [isBusy, setIsBusy] = useState(false);
+  const { images } = deepMediaExtractor(product);
+  const symbol = CurrencyHelper.getTargetSymbol(product);
+  const variantPrice = CurrencyHelper.convertPrice(
+    selectedVariant?.price_offset,
+    product,
+  );
 
+  const totalPrice = React.useMemo(() => {
+    const base = parseFloat(product?.base_price ?? "0") || 0;
+    const offset = variantPrice || 0;
+    return base + offset;
+  }, [product?.base_price, selectedVariant?.price_offset]);
 
-  const dispatch = useDispatch()
-   
-    let userCurrencySymbol = useSelector(
-      (data:any) => data.appState.userCurrencySymbol
-    );
-    const price = useSelector((data:any) => data.appState.addToCartmodalPrice);
-  const visible = useSelector(
-    (state: any) => state.appState.addToCartmodalVisible
-  )
+  const modalVisible = useSelector(
+    (data: any) => data.appState.addToCartmodalVisible,
+  );
 
-  const productData = useSelector(
-    (state: any) => state.appState.modalProduct
-  )
+  const fetchProductData = async (id: number) => {
+    console.log("Fetching product data for ID:", id);
+    setIsBusy(true);
+    try {
+      const response = await CartService.getCartProduct(id, currency, {
+        includeMedia: true,
+        includeOptions: true,
+        includeVariants: true,
+      });
+      if (response) {
+        //console.log("ProductX=>", JSON.stringify(response, null, 2));
+        setProduct((response as any).data);
+      } else {
+        console.log("No product data found");
+      }
+    } catch (error) {
+      console.log("Oops", error?.response?.data || error?.message);
+      //dispatch(setAddToCartModalVisible(false));
+    } finally {
+      setIsBusy(false);
+    }
+  };
 
-  const userId = useSelector(
-    (state: any) => state.appState.userID
-  )
-
-  /* Cart counter */
-  const { data: cart = [] } = useGetCartQuery(userId, {
-    skip: !userId
-  })
-  const cartCount = cart.length
-
-  const [addToCart, { isLoading }] = useAddToCartMutation()
-
-  const product = useMemo(() => {
-    if (!productData || productData.length === 0) return null
-    return normalizeProduct(productData[0])
-  }, [productData])
-
-  const [selectedUnits, setSelectedUnits] = useState<Record<string, any>>({})
-  const [quantity, setQuantity] = useState(1)
-
-  useEffect(() => {
-    if (!product) return
-    setSelectedUnits({})
-    setQuantity(1)
-  }, [product])
-
-  if (!visible || !product) return null
-
-  const selectedVariation =
-    Object.keys(selectedUnits).length > 0 ? selectedUnits : {}
-
-  const totalPrice =
-    Number(product.basePrice || 0) +
-    Object.values(selectedUnits).reduce(
-      (sum: number, u: any) => sum + Number(u.price || 0),
-      0
-    )
-
-  const activeImages =
-    Object.values(selectedUnits)[0]?.unitMedia?.length > 0
-      ? Object.values(selectedUnits)[0].unitMedia.map((m: any) => m.url)
-      : product.images || []
-
-  const onClose = () => {
-    dispatch(setAddToCartModalVisible(false))
-  }
-
-  const handleAddToCart = async () => {
-    if (!userId || !product?.id) {
-      Alert.alert('Error', 'Invalid user or product')
-      return
+  const handleAddToInstantCart = () => {
+    if (cartQuantity >= selectedVariant?.stock) {
+      return;
     }
 
-    const payload = {
-      product_id: Number(product.id),
-      product_title: product.name,
-      product_image: product.images?.[0] ?? '',
-      product_price: Number(totalPrice),
-      product_variation: selectedVariation,
-      quantity: Math.max(1, quantity)
+    // Use first MOQ tier for pricing (even if below MOQ)
+
+    try {
+      const cartItem = createInstantCartItem(product, selectedVariant, 1);
+      //return console.log("cartItem=>", JSON.stringify(cartItem, null, 2));
+      dispatch(addToCart({ cartType: "instantCart", item: cartItem }));
+    } catch (error: any) {
+      alert(error.message);
+    }
+  };
+
+  // Decrement/delete from instant cart
+  const decrementInstantCart = () => {
+    if (instantCartItem && cartQuantity > 1) {
+      dispatch(
+        updateCartItem({
+          cartType: "instantCart",
+          cartItemId: instantCartItem?.id,
+          quantity: cartQuantity - 1,
+        }),
+      );
+    } else if (instantCartItem && cartQuantity === 1) {
+      dispatch(
+        removeFromCart({
+          cartType: "instantCart",
+          cartItemId: instantCartItem?.id,
+        }),
+      );
+    }
+  };
+
+  const handleAddToMainCart = async () => {
+    if (!userID || !instantCart || instantCart.length === 0) {
+      Alert.alert("Error", "No items to add");
+      return;
     }
 
     try {
-      await addToCart({
-        userId: Number(userId),
-        product: payload
-      }).unwrap()
+      // Add ALL items first
+      const addPromises = instantCart.map((item) =>
+        dispatch(
+          addToMainCartWithSync({
+            userId: userID,
+            item: item,
+          }),
+        ).unwrap(),
+      );
 
-     dispatch(setAddToCartModalVisible(false))
-    } catch (err) {
-      Alert.alert('Error', 'Failed to add to cart')
+      await Promise.all(addPromises);
+
+      // Then clear instantCart all at once
+      instantCart.forEach((item) => {
+        dispatch(
+          removeFromCart({
+            cartType: "instantCart",
+            cartItemId: item.id,
+          }),
+        );
+      });
+
+      Alert.alert("Success", `Items added to cart successfully!`);
+    } catch (error) {
+      Alert.alert("Error", "Failed to add items to cart");
+      console.error("Failed to add to main cart:", error);
     }
-  }
+  };
+
+  React.useEffect(() => {
+    modalVisible && fetchProductData(tempId);
+  }, [modalVisible, tempId]);
+
+  React.useEffect(() => {
+    const subscription = DeviceEventEmitter.addListener(
+      "productInfo",
+      (data) => {
+        setTempId(data.productId);
+      },
+    );
+    return () => subscription.remove();
+  }, []);
+
+  React.useEffect(() => {
+    if (product?.variants?.length > 0) {
+      const firstVariant = product.variants[0];
+      setSelections(firstVariant.options);
+      setSelectedVariant(firstVariant);
+    }
+  }, [product]);
+
+  React.useEffect(() => {
+    setSelectedVariant(findCurrentVariant(product, selections));
+  }, [selections]);
+
+  // Components
+  const ProductImages = () => (
+    <View style={{ paddingHorizontal: 10 }}>
+      <FlatList
+        data={images}
+        //keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <Pressable
+            style={styles.productImagesWrapper}
+            onPress={() => console.log(JSON.stringify(product, null, 2))}
+          >
+            <Image
+              source={{ uri: item }}
+              style={{ width: 100, height: 100, margin: 5 }}
+              contentFit="cover"
+            />
+          </Pressable>
+        )}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        ItemSeparatorComponent={() => <View style={{ marginHorizontal: 3 }} />}
+      />
+    </View>
+  );
+
+  const ProductBasicInfo = () => (
+    <View style={{ padding: 10 }}>
+      <Text style={{ fontSize: 16 }} numberOfLines={1}>
+        {product?.name}
+      </Text>
+
+      <Text style={styles.price}>{formatMoney(symbol, totalPrice)}</Text>
+    </View>
+  );
 
   return (
-    <Modal visible={visible} transparent animationType="slide">
-      <View style={styles.overlay}>
-        <View style={styles.sheet}>
-
-   
-          <View style={styles.header}>
-            <Text style={styles.headerTitle}>Add to Cart</Text>
-
-            <View style={styles.headerActions}>
-              {/* Cart Icon DESIGN */}
-              <View style={styles.cartContainer}>
-                <Ionicons name="cart" size={22} color="#4CAF50" />
-
-                {cartCount > 0 && (
-                  <View style={styles.cartBadge}>
-                    <Text style={styles.cartBadgeText}>{cartCount}</Text>
-                  </View>
-                )}
-              </View>
-
-              <View style={styles.freeShipping}>
-                <Text style={styles.freeShippingText}>Free Shipping</Text>
-              </View>
-
-              <Pressable onPress={onClose} style={{ marginLeft: 14 }}>
-                <Ionicons name="close" size={24} />
-              </Pressable>
-            </View>
-          </View>
-
-          {/* ================= IMAGES ================= */}
-          <FlatList
-            data={activeImages}
-            horizontal
-            keyExtractor={(_, idx) => idx.toString()}
-            renderItem={({ item }) => (
-              <Image source={{ uri: item }} style={styles.previewImage} />
-            )}
-            showsHorizontalScrollIndicator={false}
-          />
-
-          <Text style={styles.title}>{product.name}</Text>
-          <Text style={styles.price}>{userCurrencySymbol}
-                          {NumberFormatter(price)}</Text>
-                   
-
-          <ScrollView showsVerticalScrollIndicator={false}>
-            {Object.entries(product.variations || {}).map(([type, options]) => (
-              <View key={type}>
-                <Text style={styles.sectionTitle}>{type.toUpperCase()}</Text>
-
-                <View style={styles.optionRow}>
-                  {options.map((opt: any) => {
-                    const active = selectedUnits[type]?.id === opt.id
-                    return (
-                      <Pressable
-                        key={opt.id}
-                        onPress={() =>
-                          setSelectedUnits(prev => ({
-                            ...prev,
-                            [type]: opt
-                          }))
-                        }
-                        style={[
-                          styles.optionBtn,
-                          active && styles.activeBtn
-                        ]}
-                      >
-                        <Text>
-                          {String(Object.values(opt.metadata)[0])}
-                        </Text>
-                      </Pressable>
-                    )
-                  })}
-                </View>
-              </View>
-            ))}
-
-            <Text style={styles.sectionTitle}>Quantity</Text>
-
-            <View style={styles.qtyRow}>
-              <Pressable
-                style={styles.qtyBtn}
-                onPress={() => setQuantity(q => Math.max(1, q - 1))}
-              >
-                <Text>−</Text>
-              </Pressable>
-
-              <Text style={styles.qtyVal}>{quantity}</Text>
-
-              <Pressable
-                style={styles.qtyBtn}
-                onPress={() => setQuantity(q => q + 1)}
-              >
-                <Text>+</Text>
-              </Pressable>
-            </View>
-          </ScrollView>
-
-          {/* ================= FOOTER ================= */}
-          <View style={styles.footer}>
-            <Pressable style={styles.buyNow}>
-              <Text style={styles.buyNowText}>Buy Now</Text>
-            </Pressable>
-
-            <Pressable
-              style={styles.addCart}
-              disabled={isLoading}
-              onPress={handleAddToCart}
-            >
-              <Text style={styles.addCartText}>
-                {isLoading ? 'Adding...' : 'Add to Cart'}
-              </Text>
-            </Pressable>
-          </View>
-
-        </View>
+    <ModalBox
+      visible={modalVisible}
+      onClose={() => dispatch(setAddToCartModalVisible(false))}
+      position="bottom"
+      height={"80%"}
+    >
+      <View style={{ position: "absolute", top: -10, right: 0 }}>
+        <Cart />
       </View>
-    </Modal>
-  )
-}
 
-export default AddToCartModal
+      {isBusy || !product ? (
+        <View
+          style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
+        >
+          <ActivityIndicator size="large" color="#FF6B35" />
+        </View>
+      ) : (
+        <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+          <ProductImages />
+          <ProductBasicInfo />
+          {product.options.map((option: any) => {
+            const { id } = option;
+            return (
+              <View key={id} style={{ marginBottom: 20 }}>
+                <VariantItem
+                  product={product}
+                  option={option}
+                  selections={selections}
+                  setSelections={setSelections}
+                  selectedVariant={selectedVariant}
+                />
+              </View>
+            );
+          })}
+        </ScrollView>
+      )}
+      {product?.id && !isBusy && (
+        <>
+          <View style={{ padding: 10 }}>
+            <CartQuantity
+              quantity={cartQuantity}
+              onDecrement={decrementInstantCart}
+              onIncrement={handleAddToInstantCart}
+              min={1}
+              max={selectedVariant?.stock}
+              size="large"
+            />
+          </View>
+          <View
+            style={{
+              borderTopWidth: 1,
+              padding: 10,
+              borderColor: "#ced4da",
+            }}
+          >
+            <View style={{ paddingBottom: 10, alignItems: "center" }}>
+              {selectedVariant ? (
+                selectedVariant?.stock < 1 ? (
+                  <Text>Sorry this selection is out of stock</Text>
+                ) : selectedVariant?.stock <= 10 ? (
+                  <View style={styles.rushHour}>
+                    <MaterialCommunityIcons
+                      name="timer-sand"
+                      size={18}
+                      color="black"
+                    />
+                    <Text>Hurry!</Text>
+                    <Text style={{ color: Colors.appColor }}>
+                      Almost sold out
+                    </Text>
+                    <Text>and</Text>
+                    <Text style={{ color: Colors.appColor }}>
+                      in 123 buyers cart
+                    </Text>
+                  </View>
+                ) : (
+                  <View>
+                    <Text>Everything is supper okay here</Text>
+                  </View>
+                )
+              ) : (
+                <Text>Oops, looks like this variant is not available</Text>
+              )}
+            </View>
 
-/* ================= STYLES ================= */
+            <View style={styles.actionButtons}>
+              <TouchableOpacity style={styles.addToFavButton}>
+                <Ionicons
+                  name="heart-outline"
+                  size={35}
+                  color={Colors.appColor}
+                />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.actionButton, styles.buyNowButton]}
+                //onPress={handleBuyNow}
+              >
+                <Text style={styles.buyNowText}>Buy Now</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.actionButton, styles.addToMainCartButton]}
+                onPress={handleAddToMainCart}
+              >
+                {cartLoading ? (
+                  <ActivityIndicator size={20} />
+                ) : (
+                  <Text style={{ color: "#fff", fontSize: 16 }}>
+                    Add to cart
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </View>
+        </>
+      )}
+    </ModalBox>
+  );
+};
 
 const styles = StyleSheet.create({
-  overlay: {
+  centeredView: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.35)',
-    justifyContent: 'flex-end'
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "grey",
   },
-
-  sheet: {
-    backgroundColor: '#fff',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 16,
-    maxHeight: '95%'
+  container: {
+    flex: 1,
+    backgroundColor: "#F7F9FC",
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
+    //maxHeight: "20%",
+    position: "absolute",
+    zIndex: 1,
+    bottom: 0,
+    width: "100%",
   },
-
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center'
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E0E0E0",
+    backgroundColor: "#fff",
   },
-
+  backButton: {
+    padding: 6,
+  },
   headerTitle: {
     fontSize: 18,
-    fontWeight: '700'
+    fontWeight: "600",
+    color: "#222",
   },
-
-  headerActions: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    marginTop:-74,
-    //marginBottom:96
+  content: {
+    //paddingHorizontal: 10,
+    paddingBottom: "15%",
   },
-
-  /* === CART DESIGN === */
-  cartContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: '#4CAF50',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 8
+  icon: {
+    marginBottom: 20,
   },
-
-  cartBadge: {
-    position: 'absolute',
-    top: -6,
-    right: -6,
-    backgroundColor: '#FF9800',
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-
-  cartBadgeText: {
-    color: '#fff',
-    fontSize: 12,
-    fontWeight: '700'
-  },
-
-  freeShipping: {
-    backgroundColor: '#4CAF50',
-    borderRadius: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    marginTop: -8
-  },
-
-  freeShippingText: {
-    color: '#fff',
-    fontSize: 12,
-    fontWeight: '600'
-  },
-
-  previewImage: {
-    width: 140,
-    height: 140,
-    borderRadius: 12,
-    marginRight: 10
-  },
-
   title: {
+    fontSize: 26,
+    fontWeight: "700",
+    color: "#222",
+    marginBottom: 8,
+  },
+  subtitle: {
     fontSize: 16,
-    fontWeight: '600',
-    marginTop: 10
+    color: "#555",
+    textAlign: "center",
+    lineHeight: 22,
+  },
+  modalView: {
+    margin: 10,
+    backgroundColor: "white",
+    borderRadius: 1,
+    width: "100%",
+    height: "100%",
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
+  },
+  productImagesWrapper: {
+    backgroundColor: "#e9ecef",
+    borderRadius: 3,
+    width: 120,
+    aspectRatio: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  unitTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginVertical: 10,
+  },
+  unitDescription: {
+    fontSize: 14,
+    color: "#555",
+    marginBottom: 5,
   },
 
+  // ////////
+  optionSection: {
+    marginBottom: 20,
+  },
   price: {
-    fontSize: 20,
-    fontWeight: '700'
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 8,
   },
-
-  sectionTitle: {
-    marginTop: 14,
-    fontWeight: '600'
+  optionTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    marginBottom: 12,
+    color: "#33333379",
   },
-
-  optionRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  selectedValue: {
+    color: "#000",
+    fontWeight: "500",
+  },
+  optionValues: {
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 10,
-    marginTop: 6
   },
-
-  optionBtn: {
+  optionButton: {
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: 10,
-    backgroundColor: '#F2F2F2'
+    borderWidth: 0.5,
+    borderColor: "#ddd",
+    borderRadius: 3,
+    backgroundColor: "#f8f8f8",
+    minWidth: 70,
+    alignItems: "center",
   },
-
-  activeBtn: {
-    borderWidth: 2,
-    borderColor: '#F67F00'
+  optionButtonSelected: {
+    borderColor: "#f48c06",
+    backgroundColor: "#f48c0619",
   },
-
-  qtyRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginTop: 8
+  optionButtonDisabled: {
+    opacity: 0.4,
   },
-
-  qtyBtn: {
-    padding: 10,
-    backgroundColor: '#F2F2F2',
-    borderRadius: 8,
-    paddingHorizontal: 20
+  optionText: {
+    fontSize: 14,
+    color: "#333",
+    fontWeight: "500",
   },
-
-  qtyVal: {
-    fontWeight: '700',
-    fontSize: 20
+  optionTextSelected: {
+    color: "#000",
+    fontWeight: "600",
   },
-
-  footer: {
-    flexDirection: 'row',
+  optionTextDisabled: {
+    color: "#999",
+  },
+  actionButtons: {
+    flexDirection: "row",
     gap: 10,
-    marginTop: 10
+    marginBottom: 15,
+    paddingHorizontal: 4,
   },
-
-  buyNow: {
+  actionButton: {
     flex: 1,
-    borderWidth: 2,
-    borderColor: '#F67F00',
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: 'center'
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
+  pickItText: {
+    color: "#333",
+    fontWeight: "500",
+  },
+
+  rushHour: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+  },
+
+  addToFavButton: {
+    width: 48,
+    height: 45,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderRadius: 28,
+    borderColor: "#33333349",
+  },
+
+  // Buy Now button
+  buyNowButton: {
+    backgroundColor: "#fff",
+    borderColor: "#f48c06",
+    borderWidth: 1,
+  },
   buyNowText: {
-    color: '#F67F00',
-    fontWeight: '700'
+    color: "#f48c06",
+    fontWeight: "500",
   },
 
-  addCart: {
-    flex: 1,
-    backgroundColor: '#F67F00',
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: 'center'
+  // Add to Main Cart button
+  addToMainCartButton: {
+    backgroundColor: "#f48c06",
+    borderWidth: 1,
+    borderColor: "#fff",
   },
+  addToMainCartText: {
+    color: "#fff",
+    fontWeight: "500",
+  },
+});
 
-  addCartText: {
-    color: '#fff',
-    fontWeight: '700'
-  }
-})
+export default AddToCartModal;
+
+//

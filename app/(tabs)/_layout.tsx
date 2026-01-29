@@ -1,28 +1,43 @@
-import { Tabs } from "expo-router"
-import { AntDesign, Feather, FontAwesome5 } from "@expo/vector-icons"
-import { useSelector } from "react-redux"
-import { useGetCartQuery } from "../../Redux/Stores/cartApi"
-import React from "react"
-import { usePathname } from "expo-router"
+import { Tabs } from "expo-router";
+import { AntDesign, Feather, FontAwesome5 } from "@expo/vector-icons";
+import { useDispatch, useSelector } from "react-redux";
+import { useGetCartQuery } from "../../Redux/Stores/cartApi";
+import React from "react";
+import { usePathname } from "expo-router";
+import { selectCurrency } from "util/selectors/currency";
+import { selectCartTotalItems } from "util/selectors/cart";
+import { syncCartWithServer } from "Redux/thunks/cart.thunks";
+import Colors from "constants/Colors";
 
 export default function TabLayout() {
-  const iconSize = 20
+  const dispatch = useDispatch<any>();
+  const targetCurrency = useSelector(selectCurrency);
+  const totalItems = useSelector(selectCartTotalItems("mainCart"));
+  const hasSyncedRef = React.useRef(false);
+  const iconSize = 20;
+  const userID = useSelector((state: any) => state.appState.userID);
+  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn);
 
+  const { data: cart = [] } = useGetCartQuery(Number(userID) || 0);
 
-  const userID = useSelector((state: any) => state.appState.userID)
-  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn)
-
-
-  const {
-    data: cart = [],
-  } = useGetCartQuery(Number(userID) || 0)
-
-  const cartCount =
-    isLoggedIn && Array.isArray(cart) ? cart.length : 0
+  const cartCount = isLoggedIn && Array.isArray(cart) ? cart.length : 0;
   const pathname = usePathname(); // 👈 current route path
 
-  const isDarkPage = pathname === '/bloomzon-reels' || pathname === '/bloomzon-live-stream' || pathname==="/bloomzon-bidshow-stream" 
-  || pathname==="/bloomzon-trueview-replay"
+  const isDarkPage =
+    pathname === "/bloomzon-reels" ||
+    pathname === "/bloomzon-live-stream" ||
+    pathname === "/bloomzon-bidshow-stream" ||
+    pathname === "/bloomzon-trueview-replay";
+
+  React.useEffect(() => {
+    if (userID && !hasSyncedRef.current) {
+      hasSyncedRef.current = true;
+      dispatch(
+        syncCartWithServer({ userId: userID, currency: targetCurrency }),
+      );
+      console.log("Syncing cart for userID:", userID);
+    }
+  }, [userID, dispatch]);
 
   return (
     <Tabs
@@ -30,50 +45,46 @@ export default function TabLayout() {
         headerShown: false,
 
         // ICON + TEXT COLORS
-        tabBarActiveTintColor: isDarkPage ? '#fff' : 'rgb(255,145,0)',
-        tabBarInactiveTintColor: isDarkPage ? '#aaa' : '#666',
+        tabBarActiveTintColor: isDarkPage ? "#fff" : "rgb(255,145,0)",
+        tabBarInactiveTintColor: isDarkPage ? "#aaa" : "#666",
 
         // TAB BAR BACKGROUND
         tabBarStyle: {
-          backgroundColor: isDarkPage ? '#000' : '#fff',
+          backgroundColor: isDarkPage ? "#000" : "#fff",
           borderTopWidth: 0,
         },
 
         // LABEL STYLE (optional cleaner look)
         tabBarLabelStyle: {
           fontSize: 12,
-          fontWeight: '500',
+          fontWeight: "500",
         },
-      }} >
+      }}
+    >
       <Tabs.Screen
         name="home"
         options={{
-          title: 'Home',
+          title: "Home",
           tabBarIcon: ({ color }) => (
             <Feather name="home" size={iconSize} color={color} />
           ),
         }}
-
       />
-
 
       <Tabs.Screen
         name="trueview"
-
         options={{
-          title: 'TrueView',
+          title: "TrueView",
           tabBarIcon: ({ color }) => (
             <AntDesign name="eye" size={iconSize} color={color} />
           ),
         }}
       />
 
-
       <Tabs.Screen
         name="messages"
-
         options={{
-          title: 'Messages',
+          title: "Messages",
           //tabBarBadge: 3,
           tabBarIcon: ({ color, size, focused }) => (
             <AntDesign name="message" size={iconSize} color={color} />
@@ -91,14 +102,13 @@ export default function TabLayout() {
         }}
       />
 
-
       <Tabs.Screen
         name="cart"
         options={{
           title: "Cart",
-          tabBarBadge: cartCount > 0 ? cartCount : undefined,
+          tabBarBadge: totalItems > 0 ? totalItems : undefined,
           tabBarBadgeStyle: {
-            backgroundColor: "rgb(255,145,0)",
+            backgroundColor: Colors.appColor,
             color: "#fff",
           },
           tabBarIcon: ({ color }) => (
@@ -117,88 +127,84 @@ export default function TabLayout() {
         }}
       />
 
-
       <Tabs.Screen
         name="source-by-region"
         options={{
-          href: null
+          href: null,
         }}
       />
       <Tabs.Screen
         name="bloomzon-live"
         options={{
-          href: null
+          href: null,
         }}
       />
 
       <Tabs.Screen
         name="bloomzon-tv"
         options={{
-          href: null
+          href: null,
         }}
       />
       <Tabs.Screen
         name="bloomzon-reels"
         options={{
-          href: null
+          href: null,
         }}
       />
       <Tabs.Screen
         name="bloomzon-bidshow"
         options={{
-          href: null
+          href: null,
         }}
       />
       <Tabs.Screen
         name="bloomzon-talent-catch"
         options={{
-          href: null
+          href: null,
         }}
       />
 
       <Tabs.Screen
         name="bloomzon-talent-session-videos"
         options={{
-          href: null
+          href: null,
         }}
       />
-
 
       <Tabs.Screen
         name="bloomzon-product-details"
         options={{
-          href: null
+          href: null,
         }}
       />
-
-
 
       <Tabs.Screen
         name="bloomzon-live-stream"
         options={{
-          href: null
+          href: null,
         }}
       />
-      
+
       <Tabs.Screen
         name="bloomzon-bidshow-stream"
         options={{
-          href: null
+          href: null,
         }}
       />
-          <Tabs.Screen
+      <Tabs.Screen
         name="bloomzon-trueview-replay"
         options={{
-          href: null
+          href: null,
         }}
       />
-      
-              <Tabs.Screen
+
+      <Tabs.Screen
         name="winners-products-details"
         options={{
-          href: null
+          href: null,
         }}
       />
     </Tabs>
-  )
+  );
 }

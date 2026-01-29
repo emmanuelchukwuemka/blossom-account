@@ -1,52 +1,58 @@
-import { View, Text, StyleSheet,TouchableOpacity } from 'react-native'
-import Checkbox from 'expo-checkbox'
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import Checkbox from "expo-checkbox";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 type Props = {
-  count: number
-  allSelected: boolean
-  onSelectAll: (value: boolean) => void
-}
+  count: number;
+  allSelected: boolean;
+  onSelectAll: (value: boolean) => void;
+};
 
-const CartHeader = ({
-  count,
-  allSelected,
-  onSelectAll
-}: Props) => {
+const CartHeader = ({ count, allSelected, onSelectAll }: Props) => {
   return (
     <View style={styles.header}>
       <Text style={styles.title}>Cart ({count})</Text>
 
       <View style={styles.row}>
-        <TouchableOpacity onPress={()=>onSelectAll(!allSelected)} style={styles.checkboxRow}>
-          {allSelected?<MaterialIcons name="check-circle" size={26} color="#F67F00" style={{marginLeft:5}}/>:<MaterialIcons name="radio-button-unchecked" size={26} color="#75726eff" style={{marginLeft:5}}/>}
+        <TouchableOpacity
+          onPress={() => onSelectAll(!allSelected)}
+          style={styles.checkboxRow}
+        >
+          <MaterialIcons
+            name={allSelected ? "check-circle" : "radio-button-unchecked"}
+            size={26}
+            color="#F67F00"
+            //style={{ marginLeft: 5 }}
+          />
           <Text style={styles.label}>Select all</Text>
         </TouchableOpacity>
       </View>
     </View>
-  )
-}
+  );
+};
 
-export default CartHeader
+export default CartHeader;
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: '#B2EBE0',
-    padding: 16
+    backgroundColor: "#B2EBE0",
+    paddingVertical: 16,
+    paddingHorizontal: 10,
   },
   title: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    marginTop: 40
+    fontSize: 20,
+    fontWeight: "bold",
+
+    //marginTop: 40,
   },
   row: {
-    marginTop: 12
+    marginTop: 12,
   },
   checkboxRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginLeft:3
+    flexDirection: "row",
+    alignItems: "center",
+    marginLeft: 3,
   },
   label: {
     marginLeft: 8,
-    fontSize: 16
-  }
-})
+    fontSize: 16,
+  },
+});
