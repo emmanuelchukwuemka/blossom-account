@@ -1,6 +1,5 @@
-import { View, Text, TouchableOpacity, Image, Alert } from 'react-native'
+import { View, Text, TouchableOpacity, Image, Alert, StyleSheet } from 'react-native'
 import React, { useEffect, useState } from 'react'
-import { replyScreenStyle as styles } from '../Screens/ReplayScreen'
 import { TrueViewLiveSession, TrueViewStream } from '../types/trueview.types'
 import { ReelUserProfile } from '../../types/reels.profile'
 import { Colors } from '../../../constants/Colors'
@@ -146,5 +145,43 @@ if(!storeDetails)return;
               </View>
   )
 }
+
+const styles = StyleSheet.create({
+  storeInfo: {
+    width: "70%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginHorizontal: 16,
+    borderRadius: 30,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: "rgba(255,255,255,0.14)",
+    alignItems: "center",
+  },
+  logo: { width: 36, height: 36, borderRadius: 18 },
+  storeTextWrap: { marginLeft: 10 },
+  storeTitle: { color: "#fff", fontWeight: "700", fontSize: 13 },
+  storeSub: { color: "#fff", opacity: 0.9, fontSize: 11 },
+  storeActions: { flexDirection: "row" },
+  followBtn: {
+    backgroundColor: "#FF7A00",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 18,
+    marginRight: 8,
+    marginLeft: 12,
+  },
+  followText: { color: "#fff", fontWeight: "600", fontSize: 13 },
+  visitBtn: {
+    borderColor: "#fff",
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 18,
+    backgroundColor: "transparent",
+    marginRight: 12,
+  },
+  visitText: { color: "#fff", fontSize: 12 },
+});
 
 export default Trueview_profile

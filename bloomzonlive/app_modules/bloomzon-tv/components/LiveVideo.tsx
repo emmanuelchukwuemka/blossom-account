@@ -2,7 +2,41 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { View, TouchableOpacity, Text, StyleSheet, Platform, PermissionsAndroid, Alert } from "react-native";
 import { AntDesign, Ionicons } from "@expo/vector-icons";
 import globStyle, { height, statusBarHeight } from "../../../glob/style";
-import createAgoraRtcEngine, { ChannelProfileType, ClientRoleType, IRtcEngine, RtcSurfaceView } from "react-native-agora";
+
+// Conditional imports for web compatibility
+let createAgoraRtcEngine: any;
+let ChannelProfileType: any;
+let ClientRoleType: any;
+let IRtcEngine: any;
+let RtcSurfaceView: any;
+
+if (Platform.OS !== 'web') {
+  try {
+    const agoraModule = require('react-native-agora');
+    createAgoraRtcEngine = agoraModule.createAgoraRtcEngine;
+    ChannelProfileType = agoraModule.ChannelProfileType;
+    ClientRoleType = agoraModule.ClientRoleType;
+    IRtcEngine = agoraModule.IRtcEngine;
+    RtcSurfaceView = agoraModule.RtcSurfaceView;
+  } catch (error) {
+    console.warn('Agora SDK not available:', error);
+  }
+} else {
+  // Import web fallback for web platform
+  const { 
+    createAgoraRtcEngine: webCreateAgoraRtcEngine,
+    ChannelProfileType: webChannelProfileType,
+    ClientRoleType: webClientRoleType,
+    IRtcEngine: webIRtcEngine,
+    RtcSurfaceView: webRtcSurfaceView 
+  } = require('../../../utils/agora-web-fallback');
+  
+  createAgoraRtcEngine = webCreateAgoraRtcEngine;
+  ChannelProfileType = webChannelProfileType;
+  ClientRoleType = webClientRoleType;
+  IRtcEngine = webIRtcEngine;
+  RtcSurfaceView = webRtcSurfaceView;
+}
 import { api, bloomzonlive_api } from "../../../configs/api";
 import WaitingForHost from "./Waiting";
 import { useDispatch, useSelector } from "react-redux";

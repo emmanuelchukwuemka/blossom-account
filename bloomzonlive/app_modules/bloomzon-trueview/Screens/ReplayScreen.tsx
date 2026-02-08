@@ -637,9 +637,7 @@ justifyContent:"flex-end",
   },
   orangeBubble: {
     backgroundColor: PRIMARY_COLOR,
-    shadowColor: PRIMARY_COLOR,
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    boxShadow: '0 0 8px rgba(255, 122, 0, 0.3)',
   },
   orangeText: { color: "#fff", flexShrink: 1, fontWeight: "600" },
 
@@ -810,4 +808,3 @@ justifyContent:"flex-end",
     tintColor: "E0F4F3",
   },
 });
-export const replyScreenStyle=styles;

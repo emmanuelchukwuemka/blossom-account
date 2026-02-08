@@ -17,7 +17,6 @@ import { bloomzonSellerAppApi } from "../../../configs/sellerAppApi";
 import { avater } from "../../bloomzon-reels/screens/BloomzonReels";
 import { useAdminSettings } from "../../../hooks/useAdminSettings";
 import { Colors } from "../../../constants/Colors";
-import LiveStreaming from "./LiveStreaming/main";
 import globStyle, { height } from "../../../glob/style";
 import LiveHeader from "./LiveHeader";
 import Skeleton from "../../../utils/skeleton";
@@ -28,6 +27,8 @@ import Video from "react-native-video";
 import { router, useLocalSearchParams } from "expo-router";
 import { CommonUser } from "bloomzonlive/app_modules/bloomzon-tv/redux-store/bloomzon-tv.slice";
 
+// Conditional import for LiveStreaming component - will be set inside the component
+let LiveStreaming: any = null;
 
 export const SampleVideoUrl="https://www.w3schools.com/html/mov_bbb.mp4";
 const LiveStream = ({ navigation }:any) => {
@@ -245,6 +246,19 @@ const sortedComments = useMemo(() => {
 const [showComments,setShowComments]=useState<boolean>(false);
 const animatedHeight = useRef(new Animated.Value(0)).current;
 const [showProductsModal,setShowProductsModal]=useState<boolean>(false);
+
+// Dynamic import for LiveStreaming component
+useEffect(() => {
+  if (Platform.OS !== 'web' && !LiveStreaming) {
+    try {
+      const LiveStreamingModule = require("./LiveStreaming/main");
+      LiveStreaming = LiveStreamingModule.default;
+    } catch (error) {
+      console.warn('LiveStreaming component not available:', error);
+    }
+  }
+}, []);
+
   useEffect(() => {
     Animated.timing(animatedHeight, {
       toValue: showComments ? 250 : 26, // adjust 250 to your desired max height
@@ -483,7 +497,7 @@ if(!loadingProduct)setShowProductsModal(true);
 
     </View>
     <PostCommentModal open={postCommentModal} onClose={() => setPostCommentModal(false)} onFinished={handleCommentSubmit}/>
-    <ProductsRenderOnModal open={showProductsModal} onClose={() => setShowProductsModal(false)} products={products} />
+    <ProductsRenderOnModal open={showProductsModal} onClose={() => setShowProductsModal(false)} products={products} error={productError} />
     </>
   );
 };

@@ -1,251 +1,117 @@
-import React, { useState, useEffect } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Platform,
-  Dimensions,
-} from "react-native";
-import { ScrollView } from "react-native-virtualized-view";
-import AccountHeader from "../../components/AccountHeader";
-import AccountScrollableHeader from "../../components/AccountScrollHeader";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { FontAwesome } from "@expo/vector-icons";
-import { FontAwesome5 } from "@expo/vector-icons";
-import { MaterialIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../Redux/store';
 
-import { useDispatch, useSelector } from "react-redux";
-const windowWidth = Dimensions.get("window").width;
-import { setAvatar } from "../../Redux/Stores/appSettings";
-import { Loading } from "../../components/ActivityIndicator/Loading";
-import AccountService from "../../services/account/accountService";
-
-const AccountMenu = () => {
-  const navigation = useRouter();
-  const [userdata, setUserData] = useState();
-  const [isLoading, setLoading] = useState(true);
-  const dispatch = useDispatch<any>();
-  const userID = useSelector((data: any) => data.appState.userID);
-  const userType = useSelector((data: any) => data.appState.userType);
-
-  const FetchUserData = async () => {
-    setLoading(true);
-    try {
-      const response = await AccountService.profile(userID);
-      setUserData(response.data);
-      dispatch(setAvatar(response.data.picture));
-    } catch (error) {
-      //setError(true);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    FetchUserData();
-  }, []);
+export default function AccountTab() {
+  const user = useSelector((state: RootState) => state.user);
 
   return (
-    <View style={style.container}>
-      <AccountHeader />
-      {isLoading ? (
-        <Loading size="large" marginBottom={0} color="#F5F5F5" />
-      ) : (
-        <View></View>
-      )}
-      <ScrollView onScrollEndDrag={() => FetchUserData()}>
-        <AccountScrollableHeader />
-        <View style={style.container1}>
-          <TouchableOpacity
-            style={style.button}
-            onPress={() => navigation.navigate("/(view)/youraccount")}
-          >
-            <FontAwesome name="user-circle-o" size={24} color="orange" />
-            <Text style={style.buttonText}>Your Account</Text>
-          </TouchableOpacity>
-
-          <View style={style.container1}>
-            <TouchableOpacity
-              style={style.button}
-              //onPress = {() => navigation.navigate("SaveForLater")}
-              onPress={() => navigation.navigate("/Account/YourList/Favorite")}
-            >
-              <FontAwesome5 name="clipboard-list" size={24} color="orange" />
-              <Text style={style.buttonText}>Your List/Favourite</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-        <View style={style.container1}>
-          <TouchableOpacity
-            style={style.button}
-            //onPress = {() => navigation.navigate("buyagain")}
-            onPress={() => navigation.navigate("/Account/BuyAgain")}
-          >
-            <MaterialCommunityIcons
-              name="file-document-multiple"
-              size={24}
-              color="orange"
-            />
-            <Text style={style.buttonText}>Buy Again</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={style.button}
-            onPress={() => navigation.navigate("/Account/OrderHistory/OrderHistory")}
-            //onPress={() => navigation.navigate("/coming-soon")}
-          >
-            <FontAwesome name="shopping-cart" size={24} color="blue" />
-            <Text style={style.buttonText}>Your Order</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={style.container1}>
-        
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Account</Text>
+        <Text style={styles.subtitle}>Manage your profile and settings</Text>
+      </View>
       
-        </View>
-
-        <View style={style.container1}>
-          <TouchableOpacity
-            style={style.button}
-            onPress={() =>
-              navigation.navigate(
-                "/(screens)/Product/browseHistory/BrowseHistory"
-              )
-            }
-          >
-            <MaterialCommunityIcons name="timetable" size={24} color="red" />
-            <Text style={style.buttonText}>Browse History</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={style.button}
-            // onPress = {() => navigation.navigate("SFL")}
-          >
-            <MaterialCommunityIcons
-              name="content-save-check-outline"
-              size={24}
-              color="orange"
-            />
-            <Text style={style.buttonText}>Your sub & save</Text>
-          </TouchableOpacity>
-        </View>
-
+      <View style={styles.profileSection}>
+        <Text style={styles.sectionTitle}>Profile Information</Text>
+        <View style={styles.profileCard}>
+          <Text style={styles.profileLabel}>Name:</Text>
+          <Text style={styles.profileValue}>{user.name || 'Not set'}</Text>
           
-          <View style={style.container1}>
-        <TouchableOpacity
-             style = {style.button}
-             //onPress = {() => navigation.navigate("CurrencyDropDown")}
-             onPress = {() => navigation.navigate("/product-details/auto-buy" as any)}
-          >
-            <FontAwesome5 name="laptop-house" size={24} color="red" />
-            <Text style={style.buttonText}>Auto-Buy List</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-             style = {style.button}
-           onPress = {() => navigation.navigate("/registry-screens/create-registry" as any)}
-          >
-            <MaterialIcons name="card-giftcard" size={24} color="orange" />
-            <Text style={style.buttonText}>Gift Setup</Text>
-          </TouchableOpacity>
+          <Text style={styles.profileLabel}>Email:</Text>
+          <Text style={styles.profileValue}>{user.email || 'Not set'}</Text>
+          
+          <Text style={styles.profileLabel}>Phone:</Text>
+          <Text style={styles.profileValue}>{user.phone || 'Not set'}</Text>
         </View>
-
-
-
-
-
-          <View style={style.container1}>
-     
- 
-
-          <TouchableOpacity
-             style = {style.button}
-           onPress = {() => navigation.navigate("/registry-screens" as any)}
-          >
-            <MaterialIcons name="card-travel" size={24} color="orange" />
-            <Text style={style.buttonText}>My Registries</Text>
-          </TouchableOpacity>
-
-           <TouchableOpacity
-            style={style.button}
-            onPress={() => navigation.navigate("/(view)/Terms")}
-          >
-            <MaterialIcons name="note-alt" size={24} color="red" />
-            <Text style={style.buttonText}>Terms & Conditions</Text>
-          </TouchableOpacity>
-
-        </View>
-
-
-        <View style={style.container1}>
+      </View>
+      
+      <View style={styles.actionsSection}>
+        <Text style={styles.sectionTitle}>Account Actions</Text>
         
-          <TouchableOpacity
-            style={style.button}
-            onPress={() => navigation.navigate("/(view)/Terms")}
-          >
-            <MaterialIcons name="policy" size={24} color="orange" />
-            <Text style={style.buttonText}>Privacy Policy</Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={style.container1}>
-          {userType === "Buyers" ? <></> : <></>}
-        </View>
-        <View style={{ marginTop: 250 }}></View>
-      </ScrollView>
-    </View>
+        <TouchableOpacity style={styles.actionButton}>
+          <Text style={styles.actionButtonText}>Edit Profile</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity style={styles.actionButton}>
+          <Text style={styles.actionButtonText}>Order History</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity style={styles.actionButton}>
+          <Text style={styles.actionButtonText}>Payment Methods</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity style={styles.actionButton}>
+          <Text style={styles.actionButtonText}>Settings</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
   );
-};
+}
 
-const style = StyleSheet.create({
+const styles = StyleSheet.create({
   container: {
-    backgroundColor: "powderblue",
     flex: 1,
+    backgroundColor: '#f5f5f5',
   },
-  container1: {
-    flexDirection: "row",
-    alignContent: "center",
+  header: {
+    padding: 20,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
   },
-  button: {
-    backgroundColor: "rgba(255, 255, 255, 0.7)",
-    padding: Platform.OS === "ios" ? windowWidth * 0.05 : windowWidth * 0.05,
-    borderRadius:
-      Platform.OS === "ios" ? windowWidth * 0.01 : windowWidth * 0.01,
-    borderColor: "rgba(255, 255, 255, 0.7)",
-    borderWidth: 1,
-    width: Platform.OS === "ios" ? windowWidth * 0.45 : windowWidth * 0.45,
-    margin: Platform.OS === "ios" ? windowWidth * 0.025 : windowWidth * 0.025,
-    marginBottom:
-      Platform.OS === "ios" ? windowWidth * 0.001 : windowWidth * 0.001,
-    marginRight:
-      Platform.OS === "ios" ? windowWidth * 0.001 : windowWidth * 0.001,
-    alignItems: "center",
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 5,
   },
-  buttonText: {
-    fontWeight: "normal",
-    color: "black",
-    fontSize: Platform.OS === "ios" ? windowWidth * 0.035 : windowWidth * 0.035,
-    marginTop: Platform.OS === "ios" ? windowWidth * 0.01 : windowWidth * 0.01,
+  subtitle: {
+    fontSize: 14,
+    color: '#666',
   },
-  ordercontainer: {
-    marginTop: 10,
+  profileSection: {
+    padding: 20,
+    backgroundColor: '#fff',
+    marginVertical: 10,
   },
-  DropdownContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    width: windowWidth * 0.92,
-    height: windowWidth * 0.11,
-    backgroundColor: "rgba(255, 255, 255, 0.7)",
-    borderColor: "rgba(255, 255, 255, 0.7)",
-    borderWidth: 0,
-    marginTop: windowWidth * 0.02,
-    marginLeft: windowWidth * 0.03,
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#333',
+    marginBottom: 15,
   },
-  DropDownText: {
-    color: "black",
-    fontSize: windowWidth * 0.035,
-    fontWeight: "bold",
-    marginLeft: windowWidth * 0.03,
+  profileCard: {
+    backgroundColor: '#f9f9f9',
+    padding: 15,
+    borderRadius: 8,
+  },
+  profileLabel: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 5,
+  },
+  profileValue: {
+    fontSize: 16,
+    color: '#333',
+    marginBottom: 10,
+    fontWeight: '500',
+  },
+  actionsSection: {
+    padding: 20,
+    backgroundColor: '#fff',
+  },
+  actionButton: {
+    backgroundColor: '#007AFF',
+    padding: 15,
+    borderRadius: 8,
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  actionButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
-export default AccountMenu;

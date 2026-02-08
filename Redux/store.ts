@@ -1,6 +1,24 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { persistReducer } from "redux-persist";
+import { Platform } from "react-native";
+
+// Import web storage for web platforms
+let storage;
+if (Platform.OS === 'web') {
+  try {
+    storage = require('redux-persist/lib/storage').default;
+  } catch (error) {
+    // Fallback to localStorage if redux-persist/lib/storage is not available
+    storage = {
+      getItem: (key) => Promise.resolve(localStorage.getItem(key)),
+      setItem: (key, value) => Promise.resolve(localStorage.setItem(key, value)),
+      removeItem: (key) => Promise.resolve(localStorage.removeItem(key)),
+    };
+  }
+} else {
+  storage = AsyncStorage;
+}
 
 import appSettings from "./Stores/appSettings";
 import SFLReducer from "./Stores/SaveForLater";
@@ -26,7 +44,7 @@ import { cartApi } from "./Stores/cartApi"; // ✅ IMPORT RTK QUERY API
 const persistConfig = {
   key: "root",
   version: 1,
-  storage: AsyncStorage,
+  storage,
 
   // 🚨 DO NOT persist RTK Query cache
   blacklist: [cartApi.reducerPath],
@@ -47,9 +65,9 @@ const rootReducer = combineReducers({
   cart: cartReducer,
   loading: loadingReducer,
   sample: sampleReducer,
-  [sampleSlice.reducerPath]: sampleSlice.reducer,
-  [userSlice.reducerPath]: userSlice.reducer,
-  [deviceSlice.reducerPath]: deviceSlice.reducer,
+  sampleSlice: sampleSlice,
+  userSlice: userSlice,
+  deviceSlice: deviceSlice,
 
   // ✅ ADD RTK QUERY REDUCER
   [cartApi.reducerPath]: cartApi.reducer,

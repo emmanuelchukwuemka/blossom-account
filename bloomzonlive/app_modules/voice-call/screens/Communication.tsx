@@ -1,15 +1,49 @@
-import { View, Text, Alert } from "react-native";
+import { View, Text, Alert, Platform } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import useUser from "../../../hooks/useUser";
-import {
-  ChannelProfileType,
-  ClientRoleType,
-  IRtcEngine,
-  createAgoraRtcEngine,
-} from "react-native-agora";
 import { bloomzonlive_api } from "../../../configs/api";
 import { getErrorMessage } from "../../../logics/date";
 import { VoiceCall } from "../types/voicecall.types";
+
+// Conditional imports for web compatibility
+let createAgoraRtcEngine: any;
+let ChannelProfileType: any;
+let ClientRoleType: any;
+let IRtcEngine: any;
+
+// Initialize with web fallback by default
+const { 
+  createAgoraRtcEngine: webCreateAgoraRtcEngine,
+  ChannelProfileType: webChannelProfileType,
+  ClientRoleType: webClientRoleType,
+  IRtcEngine: webIRtcEngine,
+} = require('../../../utils/agora-web-fallback');
+
+createAgoraRtcEngine = webCreateAgoraRtcEngine;
+ChannelProfileType = webChannelProfileType;
+ClientRoleType = webClientRoleType;
+IRtcEngine = webIRtcEngine;
+
+// Only try to load native Agora SDK on non-web platforms
+if (Platform.OS !== 'web') {
+  try {
+    const agoraModule = require('react-native-agora');
+    if (agoraModule && typeof agoraModule.createAgoraRtcEngine === 'function') {
+      createAgoraRtcEngine = agoraModule.createAgoraRtcEngine;
+      ChannelProfileType = agoraModule.ChannelProfileType;
+      ClientRoleType = agoraModule.ClientRoleType;
+      IRtcEngine = agoraModule.IRtcEngine;
+      console.log('Agora SDK loaded successfully for native platform');
+    }
+  } catch (error) {
+    console.warn('Agora SDK not available on this platform:', error);
+    // Keep using web fallback
+  }
+}
+
+// Type definitions for TypeScript compatibility
+type WebIRtcEngine = typeof webIRtcEngine;
+type NativeIRtcEngine = any; // Will be replaced if native module loads
 
 export interface Props {
   item: VoiceCall;
@@ -32,7 +66,7 @@ const Communication: React.FC<Props> = ({ item, joined, setJoined, loudSpeaker})
   const [error, setError] = useState<string>("");
   const [audience, setAudience] = useState<string[]>([]);
 
-  const agoraEngine = useRef<IRtcEngine | null>(null);
+  const agoraEngine = useRef<any>(null);
 
   // 🔑 Fetch token from backend
   const generateAgoraToken = async () => {

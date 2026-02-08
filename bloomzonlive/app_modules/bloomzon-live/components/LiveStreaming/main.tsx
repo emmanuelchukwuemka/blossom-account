@@ -1,7 +1,46 @@
 import { View, Text, StyleSheet, Platform, Alert, Linking } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 
-import createAgoraRtcEngine, { ChannelProfileType, ClientRoleType, IRtcEngine, RtcSurfaceView } from 'react-native-agora';
+// Conditional imports for web compatibility
+let createAgoraRtcEngine: any;
+let ChannelProfileType: any;
+let ClientRoleType: any;
+let IRtcEngine: any;
+let RtcSurfaceView: any;
+
+// Initialize with web fallback by default
+const { 
+  createAgoraRtcEngine: webCreateAgoraRtcEngine,
+  ChannelProfileType: webChannelProfileType,
+  ClientRoleType: webClientRoleType,
+  IRtcEngine: webIRtcEngine,
+  RtcSurfaceView: webRtcSurfaceView 
+} = require('../../../../utils/agora-web-fallback');
+
+createAgoraRtcEngine = webCreateAgoraRtcEngine;
+ChannelProfileType = webChannelProfileType;
+ClientRoleType = webClientRoleType;
+IRtcEngine = webIRtcEngine;
+RtcSurfaceView = webRtcSurfaceView;
+
+// Only try to load native Agora SDK on non-web platforms
+if (Platform.OS !== 'web') {
+  try {
+    const agoraModule = require('react-native-agora');
+    if (agoraModule && typeof agoraModule.createAgoraRtcEngine === 'function') {
+      createAgoraRtcEngine = agoraModule.createAgoraRtcEngine;
+      ChannelProfileType = agoraModule.ChannelProfileType;
+      ClientRoleType = agoraModule.ClientRoleType;
+      IRtcEngine = agoraModule.IRtcEngine;
+      RtcSurfaceView = agoraModule.RtcSurfaceView;
+      console.log('Agora SDK loaded successfully for native platform');
+    }
+  } catch (error) {
+    console.warn('Agora SDK not available on this platform:', error);
+    // Keep using web fallback
+  }
+}
+
 import { PermissionsAndroid } from 'react-native';
 import { Camera } from 'expo-camera';
 import { requestRecordingPermissionsAsync } from 'expo-audio';

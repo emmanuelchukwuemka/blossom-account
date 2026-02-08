@@ -1,12 +1,13 @@
 import { Slot, Stack } from 'expo-router';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 import { store } from "../Redux/store";
 import { Provider } from "react-redux";
 import { persistStore } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import IncomingCall from 'bloomzonlive/app_modules/voice-call/screens/IncommingCall';
-import { Appearance } from 'react-native';
 import SheetIos from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/SheetIos';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import SelectedProductListener from 'bloomzonlive/app_modules/gift_registery/components/SelectedProductListener';
@@ -14,6 +15,14 @@ import VoiceSearchListener from 'bloomzonlive/app_modules/SearchBar-Audio-Image/
 import { BackHandler } from 'react-native';
 import { useSelector } from "react-redux";
 import { RootState } from "../Redux/store";
+
+// Import tab screens
+import HomeTab from './(tabs)/home';
+import SearchTab from './(tabs)/search';
+import CartTab from './(tabs)/cart';
+import AccountTab from './(tabs)/account';
+
+const Tab = createBottomTabNavigator();
 
 let persistor = persistStore(store)
 
@@ -26,19 +35,63 @@ if (!(BackHandler as any).removeEventListener) {//some libraries like react-nati
 }
 
 export default function RootLayout() {
-  Appearance.setColorScheme("light");//force light mode
   
   return (
     <SafeAreaProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <Provider store={store}>
             <PersistGate loading={null} persistor={persistor}>
-              <Stack screenOptions={{ headerShown: false }}>
-                <Stack.Screen name="index" />
-                <Stack.Screen name="login" />
-                <Stack.Screen name="home" />
-                <Stack.Screen name="account-settings" />
-              </Stack>
+              <SafeAreaView style={{ flex: 1 }}>
+                  <Tab.Navigator
+                    id="MainTabNavigator"
+                    screenOptions={({ route }) => ({
+                      tabBarIcon: ({ focused, color, size }) => {
+                        let iconName = 'home';
+
+                        if (route.name === 'Home') {
+                          iconName = focused ? 'home' : 'home-outline';
+                        } else if (route.name === 'Search') {
+                          iconName = focused ? 'search' : 'search-outline';
+                        } else if (route.name === 'Cart') {
+                          iconName = focused ? 'cart' : 'cart-outline';
+                        } else if (route.name === 'Account') {
+                          iconName = focused ? 'person' : 'person-outline';
+                        }
+
+                        return <Ionicons name={iconName as any} size={size} color={color} />;
+                      },
+                      tabBarActiveTintColor: '#007AFF',
+                      tabBarInactiveTintColor: 'gray',
+                      tabBarStyle: {
+                        backgroundColor: '#fff',
+                        borderTopColor: '#e0e0e0',
+                        borderTopWidth: 1,
+                      },
+                      headerShown: false,
+                    })}
+                  >
+                    <Tab.Screen 
+                      name="Home" 
+                      component={HomeTab}
+                      options={{ title: 'Home' }}
+                    />
+                    <Tab.Screen 
+                      name="Search" 
+                      component={SearchTab}
+                      options={{ title: 'Search' }}
+                    />
+                    <Tab.Screen 
+                      name="Cart" 
+                      component={CartTab}
+                      options={{ title: 'Cart' }}
+                    />
+                    <Tab.Screen 
+                      name="Account" 
+                      component={AccountTab}
+                      options={{ title: 'Account' }}
+                    />
+                  </Tab.Navigator>
+                </SafeAreaView>
               {/* global listeners  */}
               <IncomingCall />
               <SelectedProductListener />

@@ -72,10 +72,7 @@ const styles = StyleSheet.create({
     paddingVertical: height * 0.05,
     paddingHorizontal: width * 0.06,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 4
+    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)'
   },
 
   iconWrapper: {

@@ -1,341 +1,123 @@
-import React, { useCallback, useRef } from "react";
-import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
-  SectionList,
-  TouchableOpacity,
-  ActivityIndicator,
-  Alert,
-} from "react-native";
-import {
-  useGetCartQuery,
-  useSelectAllMutation,
-} from "../../Redux/Stores/cartApi";
-import CartItem from "../cart/cartItem";
-import CartHeader from "../cart/cartHeader";
-import { cartTotal } from "../cart/cartTotal";
-import { useDispatch, useSelector } from "react-redux";
-import SkeletonCartItem from "../cart/cartSkeleton";
-import LoginRedirect from "../../components/LoginRedirect";
-import { convertFromUSD } from "../../components/CurrencyConverter";
-import { NumberFormatter } from "../../components/NumberFormerter";
-import {
-  selectCartCurrencySymbol,
-  selectCartError,
-  selectCartItems,
-  selectCartLoader,
-  selectCartTotalItems,
-  selectSelectedItems,
-  selectSelectedItemsTotalQuantity,
-  selectSelectedItemsTotalValue,
-} from "util/selectors/cart";
-import { splitCartBySource } from "components/cart/cartSplitter";
-import { syncCartWithServer } from "Redux/thunks/cart.thunks";
-import { uniqueProduct } from "components/cart/CartItemGrouper";
-import RetailerCartItem from "components/cart/items/RetailerCartItem";
-import { router, useFocusEffect } from "expo-router";
-import { selectCurrency } from "util/selectors/currency";
-import Colors from "constants/Colors";
-import {
-  cleanupSelectedItems,
-  clearCart,
-  moveToCart,
-  selectAllItems,
-  toggleItemSelection,
-  unselectAllItems,
-} from "Redux/slices/cart";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { formatMoney } from "util/helper/Helper";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../Redux/store';
 
-const Cart = () => {
-  const dispatch = useDispatch<any>();
-  const isLoggedIn = useSelector((state: any) => state.appState.isLoggedIn);
-  const userId = useSelector((state: any) => state.appState.userID);
-  const userCurrency = useSelector(selectCurrency);
-  const currencySymbol = useSelector(selectCartCurrencySymbol);
+export default function CartTab() {
+  const cartItems = useSelector((state: RootState) => state.cart.items);
+  const cartTotal = useSelector((state: RootState) => state.cart.total);
 
-  const mainCart = useSelector(selectCartItems("mainCart"));
-  const cartLoader = useSelector(selectCartLoader);
-  const cartError = useSelector(selectCartError);
-  const selectedItems = useSelector(selectSelectedItems);
-  const totalItems = useSelector(selectCartTotalItems("mainCart"));
-  const [refreshing, setRefreshing] = React.useState(false);
-  const { manufacturer, retailer } = splitCartBySource(mainCart);
-  const targetCurrency = useSelector(selectCurrency);
-  const selectedItemsTotalQty = useSelector(selectSelectedItemsTotalQuantity);
-  const subTotal = useSelector(selectSelectedItemsTotalValue);
-  const isInitialMount = useRef(true);
-  const allSelected =
-    mainCart.length > 0 && selectedItems.length === mainCart.length;
-
-  const handleRefresh = async () => {
-    setRefreshing(true);
-    fetchCart();
-  };
-
-  const sections = [
-    {
-      title: "Retailer",
-      data: retailer,
-    },
-    {
-      title: "Manufacturer",
-      data: uniqueProduct(manufacturer),
-    },
-  ].filter((section) => section.data.length > 0);
-
-  const fetchCart = React.useCallback(async () => {
-    if (!userId) return;
-
-    try {
-      await dispatch(
-        syncCartWithServer({ userId, currency: targetCurrency }),
-      ).unwrap();
-      console.log("Cart synced successfully");
-    } catch (error) {
-      if (error.payload !== "Failed to sync cart") {
-        console.error("Error fetching cart:", error);
-      }
-    } finally {
-      setRefreshing(false);
-    }
-  }, [userId, dispatch]);
-
-  const ProceedToChechout = () => {
-    if (selectedItems?.length > 0) {
-      dispatch(clearCart("checkoutCart"));
-
-      dispatch(
-        moveToCart({
-          fromCart: "mainCart",
-          toCart: "checkoutCart",
-          items: selectedItems,
-        }),
-      );
-
-      router.push("/Checkout");
-      return;
-    }
-    Alert.alert("Please select the items you want to checkout");
-  };
-
-  React.useEffect(() => {
-    dispatch(cleanupSelectedItems());
-  }, [mainCart.length]);
-
-  useFocusEffect(
-    useCallback(() => {
-      if (!isInitialMount.current) {
-        fetchCart();
-      } else {
-        fetchCart();
-      }
-    }, [targetCurrency]),
+  const renderCartItem = ({ item }) => (
+    <View style={styles.cartItem}>
+      <Text style={styles.cartItemName}>{item.name}</Text>
+      <Text style={styles.cartItemPrice}>${item.price}</Text>
+    </View>
   );
-
-  if (cartLoader.sync) {
-    return (
-      <View style={[styles.container, { justifyContent: "center" }]}>
-        <ActivityIndicator size="large" color={Colors.appColor} />
-      </View>
-    );
-  }
-
-  if (cartError && userId) {
-    return (
-      <View style={styles.centerContainer}>
-        <Text>Failed to load cart</Text>
-        <Text>{cartError}</Text>
-        <TouchableOpacity onPress={fetchCart}>
-          <Text>Retry</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
 
   return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: Colors.appBody }}
-      edges={["top"]}
-    >
-      <View style={styles.container}>
-        {/* Header */}
-        <CartHeader
-          count={totalItems}
-          allSelected={allSelected}
-          onSelectAll={(value) => {
-            if (allSelected) {
-              dispatch(unselectAllItems());
-            } else {
-              dispatch(selectAllItems());
-            }
-          }}
-        />
-
-        <SectionList
-          sections={sections}
-          renderItem={({ item, section }) => {
-            if (section.title === "Retailer") {
-              return (
-                <RetailerCartItem
-                  item={item}
-                  isSelected={selectedItems.includes(item.id)}
-                  onToggle={() => {
-                    console.log("item=>", JSON.stringify(item, null, 2));
-                    dispatch(toggleItemSelection(item.id));
-                  }}
-                />
-              );
-            }
-          }}
-          refreshing={refreshing}
-          onRefresh={handleRefresh}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.listContent}
-          ItemSeparatorComponent={() => <View style={{ marginTop: 5 }} />}
-        />
-      </View>
-      {mainCart.length > 0 && (
-        <View style={styles.summaryContainer}>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginBottom: 10,
-            }}
-          >
-            <Text
-              onPress={() => console.log("userCurrency=>", userCurrency)}
-              style={{ fontWeight: "bold", fontSize: 16 }}
-            >
-              Subtotal
-            </Text>
-            <Text style={{ fontWeight: "bold", fontSize: 16 }}>
-              {formatMoney(currencySymbol, subTotal)}
-            </Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Shopping Cart</Text>
+      
+      {cartItems.length > 0 ? (
+        <>
+          <FlatList
+            data={cartItems}
+            renderItem={renderCartItem}
+            keyExtractor={(item) => item.id}
+            style={styles.cartList}
+          />
+          
+          <View style={styles.totalContainer}>
+            <Text style={styles.totalText}>Total: ${cartTotal.toFixed(2)}</Text>
+            <TouchableOpacity style={styles.checkoutButton}>
+              <Text style={styles.checkoutButtonText}>Checkout</Text>
+            </TouchableOpacity>
           </View>
-          <TouchableOpacity
-            style={[
-              styles.checkoutButton,
-              selectedItemsTotalQty === 0 && styles.disabledButton,
-            ]}
-            onPress={ProceedToChechout}
-            disabled={selectedItemsTotalQty === 0}
-          >
-            <Text
-              style={[
-                selectedItemsTotalQty === 0
-                  ? styles.disabledText
-                  : styles.buttonText,
-              ]}
-            >
-              {selectedItemsTotalQty === 0
-                ? `Select item to checkout`
-                : `Proceed to checkout (${selectedItemsTotalQty} item${selectedItemsTotalQty !== 1 ? "s" : ""})`}
-            </Text>
-          </TouchableOpacity>
+        </>
+      ) : (
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyText}>Your cart is empty</Text>
+          <Text style={styles.emptySubtext}>Add some products to get started</Text>
         </View>
       )}
-    </SafeAreaView>
+    </View>
   );
-};
-
-export default Cart;
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    padding: 20,
+    backgroundColor: '#fff',
   },
-
-  listContent: {
-    //paddingHorizontal: 12,
-    paddingBottom: 10,
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 20,
+    textAlign: 'center',
   },
-
-  footer: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: "#fff",
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 20,
-    borderTopWidth: 1,
-    borderColor: "#E5E7EB",
-  },
-
-  subtotalRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-
-  subtotalLabel: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#111",
-  },
-
-  subtotalAmount: {
-    fontSize: 22,
-    fontWeight: "700",
-    color: "#111",
-  },
-
-  checkoutButton: {
-    backgroundColor: Colors.appColor,
-    borderRadius: 5,
-    paddingVertical: 14,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  checkoutText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  centerContainer: {
+  cartList: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#fff",
   },
-  summaryContainer: {
-    backgroundColor: "white",
-    padding: 16,
+  cartItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    marginBottom: 10,
+  },
+  cartItemName: {
+    fontSize: 16,
+    color: '#333',
+  },
+  cartItemPrice: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#007AFF',
+  },
+  totalContainer: {
+    padding: 20,
     borderTopWidth: 1,
-    borderTopColor: "#e0e0e0",
+    borderTopColor: '#eee',
+    backgroundColor: '#f9f9f9',
   },
-  summaryRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 8,
+  totalText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+    textAlign: 'center',
   },
-  summaryLabel: {
+  checkoutButton: {
+    backgroundColor: '#007AFF',
+    padding: 15,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  checkoutButtonText: {
+    color: 'white',
     fontSize: 16,
-    color: "#666",
+    fontWeight: '600',
   },
-  summaryValue: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
+  emptyState: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  disabledButton: {
-    backgroundColor: "#ccc",
-    opacity: 0.6,
+  emptyText: {
+    fontSize: 18,
+    color: '#666',
+    textAlign: 'center',
+    marginBottom: 10,
   },
-  disabledText: {
-    color: "#666",
-  },
-  buttonText: {
-    color: "#fff",
-    letterSpacing: 0.5,
-    fontWeight: "500",
+  emptySubtext: {
+    fontSize: 14,
+    color: '#999',
+    textAlign: 'center',
   },
 });

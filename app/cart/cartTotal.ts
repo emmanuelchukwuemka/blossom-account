@@ -7,3 +7,5 @@ export const cartTotal = (cart: any[] = []) => {
     0
   )
 }
+
+export default cartTotal;

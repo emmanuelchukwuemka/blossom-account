@@ -366,32 +366,16 @@ const globStyle = StyleSheet.create({
       borderRadius: 20,
     },
     shadowGray: {
-      shadowColor: "#ccc",
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.5,
-      shadowRadius: 3,
-      elevation: 4, // For Android
+      boxShadow: '0 2px 3px rgba(204, 204, 204, 0.5)'
     },
     shadowLight: {
-      shadowColor: "#ddd",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.3,
-      shadowRadius: 2,
-      elevation: 2, // For Android
+      boxShadow: '0 1px 2px rgba(221, 221, 221, 0.3)'
     },
     shadowDark: {
-      shadowColor: "#333",
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.6,
-      shadowRadius: 5,
-      elevation: 6, // For Android
+      boxShadow: '0 4px 5px rgba(51, 51, 51, 0.6)'
     },
     shadowNone: {
-      shadowColor: "transparent",
-      shadowOffset: { width: 0, height: 0 },
-      shadowOpacity: 0,
-      shadowRadius: 0,
-      elevation: 0,
+      boxShadow: 'none'
     },
     row:{flexDirection: "row",
         flexWrap: "wrap",

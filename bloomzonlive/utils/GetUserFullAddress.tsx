@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, memo } from 'react';
 import { View, Text, StyleSheet, Dimensions, TouchableOpacity, Platform, TextInput } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { mapApiKey } from '../env/getEnvs';
 import * as Location from 'expo-location';
@@ -16,6 +15,22 @@ import { deliveryAddressProps, registry } from '../app_modules/gift_registery/re
 import CustomGooglePlacesAutocomplete from 'libs/GooglePlaceAutoComplete';
 import { Alert } from 'react-native';
 import Spinner from 'util/custom/Spinner';
+
+// Conditional imports for react-native-maps to support web
+let MapView: any = null;
+let Marker: any = null;
+let PROVIDER_GOOGLE: any = null;
+
+if (Platform.OS !== 'web') {
+  try {
+    const mapsModule = require('react-native-maps');
+    MapView = mapsModule.MapView;
+    Marker = mapsModule.Marker;
+    PROVIDER_GOOGLE = mapsModule.PROVIDER_GOOGLE;
+  } catch (error) {
+    console.warn('react-native-maps not available:', error);
+  }
+}
 
 const { width, height } = Dimensions.get('window');
 
@@ -85,7 +100,7 @@ const [manualAddress, setManualAddress] = useState('');
   useEffect(()=>{
     getCurrentLocation()
   },[])
-  const mapRef = useRef<MapView>(null);
+  const mapRef = useRef<any>(null);
 
   const dispatch=useDispatch()
 const [fullAddress,setFullAddress]=useState<any>();
