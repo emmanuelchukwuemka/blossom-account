@@ -1,5 +1,6 @@
-import { Slot, Stack } from 'expo-router';
+import { Slot } from 'expo-router';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { store } from "../Redux/store";
 import { Provider } from "react-redux";
@@ -22,7 +23,12 @@ import SearchTab from './(tabs)/search';
 import CartTab from './(tabs)/cart';
 import AccountTab from './(tabs)/account';
 
+// Import additional screens
+import LoginScreen from './login';
+import AccountSettingsScreen from './account-settings';
+
 const Tab = createBottomTabNavigator();
+const MainStack = createNativeStackNavigator();
 
 let persistor = persistStore(store)
 
@@ -42,55 +48,73 @@ export default function RootLayout() {
           <Provider store={store}>
             <PersistGate loading={null} persistor={persistor}>
               <SafeAreaView style={{ flex: 1 }}>
-                  <Tab.Navigator
-                    id="MainTabNavigator"
-                    screenOptions={({ route }) => ({
-                      tabBarIcon: ({ focused, color, size }) => {
-                        let iconName = 'home';
+                <MainStack.Navigator id="RootStack" screenOptions={{ headerShown: false }}>
+                  <MainStack.Screen name="MainTabs">
+                    {() => (
+                      <Tab.Navigator
+                        id="MainTabNavigator"
+                        screenOptions={({ route }) => ({
+                          tabBarIcon: ({ focused, color, size }) => {
+                            let iconName = 'home';
 
-                        if (route.name === 'Home') {
-                          iconName = focused ? 'home' : 'home-outline';
-                        } else if (route.name === 'Search') {
-                          iconName = focused ? 'search' : 'search-outline';
-                        } else if (route.name === 'Cart') {
-                          iconName = focused ? 'cart' : 'cart-outline';
-                        } else if (route.name === 'Account') {
-                          iconName = focused ? 'person' : 'person-outline';
-                        }
+                            if (route.name === 'Home') {
+                              iconName = focused ? 'home' : 'home-outline';
+                            } else if (route.name === 'Search') {
+                              iconName = focused ? 'search' : 'search-outline';
+                            } else if (route.name === 'Cart') {
+                              iconName = focused ? 'cart' : 'cart-outline';
+                            } else if (route.name === 'Account') {
+                              iconName = focused ? 'person' : 'person-outline';
+                            }
 
-                        return <Ionicons name={iconName as any} size={size} color={color} />;
-                      },
-                      tabBarActiveTintColor: '#007AFF',
-                      tabBarInactiveTintColor: 'gray',
-                      tabBarStyle: {
-                        backgroundColor: '#fff',
-                        borderTopColor: '#e0e0e0',
-                        borderTopWidth: 1,
-                      },
-                      headerShown: false,
-                    })}
-                  >
-                    <Tab.Screen 
-                      name="Home" 
-                      component={HomeTab}
-                      options={{ title: 'Home' }}
-                    />
-                    <Tab.Screen 
-                      name="Search" 
-                      component={SearchTab}
-                      options={{ title: 'Search' }}
-                    />
-                    <Tab.Screen 
-                      name="Cart" 
-                      component={CartTab}
-                      options={{ title: 'Cart' }}
-                    />
-                    <Tab.Screen 
-                      name="Account" 
-                      component={AccountTab}
-                      options={{ title: 'Account' }}
-                    />
-                  </Tab.Navigator>
+                            return <Ionicons name={iconName as any} size={size} color={color} />;
+                          },
+                          tabBarActiveTintColor: '#007AFF',
+                          tabBarInactiveTintColor: 'gray',
+                          tabBarStyle: {
+                            backgroundColor: '#fff',
+                            borderTopColor: '#e0e0e0',
+                            borderTopWidth: 1,
+                          },
+                          headerShown: false,
+                        })}
+                      >
+                        <Tab.Screen 
+                          name="Home" 
+                          component={HomeTab}
+                          options={{ title: 'Home' }}
+                        />
+                        <Tab.Screen 
+                          name="Search" 
+                          component={SearchTab}
+                          options={{ title: 'Search' }}
+                        />
+                        <Tab.Screen 
+                          name="Cart" 
+                          component={CartTab}
+                          options={{ title: 'Cart' }}
+                        />
+                        <Tab.Screen 
+                          name="Account" 
+                          component={AccountTab}
+                          options={{ title: 'Account' }}
+                        />
+                      </Tab.Navigator>
+                    )}
+                  </MainStack.Screen>
+                  
+                  <MainStack.Screen 
+                    name="Login" 
+                    component={LoginScreen}
+                    options={{ title: 'Login' }}
+                  />
+                  
+                  <MainStack.Screen 
+                    name="AccountSettings" 
+                    component={AccountSettingsScreen}
+                    options={{ title: 'Account Settings' }}
+                  />
+                </MainStack.Navigator>
                 </SafeAreaView>
               {/* global listeners  */}
               <IncomingCall />

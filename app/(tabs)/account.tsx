@@ -2,11 +2,11 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../Redux/store';
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 
 export default function AccountTab() {
   const user = useSelector((state: RootState) => state.userSlice);
-  const router = useRouter();
+  const navigation = useNavigation();
 
   return (
     <ScrollView style={styles.container}>
@@ -46,14 +46,14 @@ export default function AccountTab() {
         
         <TouchableOpacity 
           style={styles.actionButton}
-          onPress={() => router.push('/account-settings')}
+          onPress={() => navigation.navigate('AccountSettings' as never)}
         >
           <Text style={styles.actionButtonText}>Settings</Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
           style={[styles.actionButton, styles.loginButton]}
-          onPress={() => router.push('/login')}
+          onPress={() => navigation.navigate('Login' as never)}
         >
           <Text style={styles.actionButtonText}>Go to Login</Text>
         </TouchableOpacity>
