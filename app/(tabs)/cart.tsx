@@ -2,10 +2,11 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../Redux/store';
+import cartTotal from '../cart/cartTotal';
 
 export default function CartTab() {
-  const cartItems = useSelector((state: RootState) => state.cart.items);
-  const cartTotal = useSelector((state: RootState) => state.cart.total);
+  const cartItems = useSelector((state: RootState) => state.cart?.mainCart || []);
+  const totalAmount = cartTotal(cartItems);
 
   const renderCartItem = ({ item }) => (
     <View style={styles.cartItem}>
@@ -18,7 +19,7 @@ export default function CartTab() {
     <View style={styles.container}>
       <Text style={styles.title}>Shopping Cart</Text>
       
-      {cartItems.length > 0 ? (
+      {cartItems && cartItems.length > 0 ? (
         <>
           <FlatList
             data={cartItems}
@@ -28,7 +29,7 @@ export default function CartTab() {
           />
           
           <View style={styles.totalContainer}>
-            <Text style={styles.totalText}>Total: ${cartTotal.toFixed(2)}</Text>
+            <Text style={styles.totalText}>Total: ${totalAmount.toFixed(2)}</Text>
             <TouchableOpacity style={styles.checkoutButton}>
               <Text style={styles.checkoutButtonText}>Checkout</Text>
             </TouchableOpacity>

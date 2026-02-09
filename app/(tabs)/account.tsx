@@ -2,9 +2,11 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../Redux/store';
+import { useRouter } from 'expo-router';
 
 export default function AccountTab() {
-  const user = useSelector((state: RootState) => state.user);
+  const user = useSelector((state: RootState) => state.userSlice);
+  const router = useRouter();
 
   return (
     <ScrollView style={styles.container}>
@@ -17,13 +19,13 @@ export default function AccountTab() {
         <Text style={styles.sectionTitle}>Profile Information</Text>
         <View style={styles.profileCard}>
           <Text style={styles.profileLabel}>Name:</Text>
-          <Text style={styles.profileValue}>{user.name || 'Not set'}</Text>
+          <Text style={styles.profileValue}>{user?.data?.name || 'Not set'}</Text>
           
           <Text style={styles.profileLabel}>Email:</Text>
-          <Text style={styles.profileValue}>{user.email || 'Not set'}</Text>
+          <Text style={styles.profileValue}>{user?.data?.email || 'Not set'}</Text>
           
           <Text style={styles.profileLabel}>Phone:</Text>
-          <Text style={styles.profileValue}>{user.phone || 'Not set'}</Text>
+          <Text style={styles.profileValue}>{user?.data?.phone || 'Not set'}</Text>
         </View>
       </View>
       
@@ -42,8 +44,18 @@ export default function AccountTab() {
           <Text style={styles.actionButtonText}>Payment Methods</Text>
         </TouchableOpacity>
         
-        <TouchableOpacity style={styles.actionButton}>
+        <TouchableOpacity 
+          style={styles.actionButton}
+          onPress={() => router.push('/account-settings')}
+        >
           <Text style={styles.actionButtonText}>Settings</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity 
+          style={[styles.actionButton, styles.loginButton]}
+          onPress={() => router.push('/login')}
+        >
+          <Text style={styles.actionButtonText}>Go to Login</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -108,6 +120,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 10,
     alignItems: 'center',
+  },
+  loginButton: {
+    backgroundColor: '#FF3B30',
   },
   actionButtonText: {
     color: 'white',

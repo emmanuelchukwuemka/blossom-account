@@ -2,19 +2,16 @@ import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { useSelector } from "react-redux";
 import { RootState } from "../Redux/store";
-import { useNavigation } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-
-type HomeScreenNavigationProp = NativeStackNavigationProp<any>;
+import { useRouter } from "expo-router";
 
 const HomeScreen = () => {
-    const navigation = useNavigation<HomeScreenNavigationProp>();
+    const router = useRouter();
     const isLoggedIn = useSelector((state: RootState) => state.userSlice.isLoggedIn);
     const userData = useSelector((state: RootState) => state.userSlice.data);
 
     if (!isLoggedIn) {
         // Redirect to login if not authenticated
-        navigation.replace("Login");
+        router.replace("/login");
         return null;
     }
 
@@ -27,7 +24,7 @@ const HomeScreen = () => {
             
             <TouchableOpacity 
                 style={styles.button}
-                onPress={() => navigation.navigate("AccountSettings" as never)}
+                onPress={() => router.push("/account-settings")}
             >
                 <Text style={styles.buttonText}>Account Settings</Text>
             </TouchableOpacity>
