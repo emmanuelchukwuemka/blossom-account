@@ -27,6 +27,14 @@ import AccountTab from './(tabs)/account';
 import LoginScreen from './login';
 import AccountSettingsScreen from './account-settings';
 
+// Import account settings screens
+import SecurityScreen from './Account/AccountSettings/Security';
+import PrivacyScreen from './Account/AccountSettings/Privacy';
+import NotificationsScreen from './Account/AccountSettings/Notifications';
+import ThemeScreen from './Account/AccountSettings/Theme';
+import LanguageScreen from './Account/AccountSettings/Language';
+import ProfileScreen from './Account/AccountSettings/ManageProfile';
+
 const Tab = createBottomTabNavigator();
 const MainStack = createNativeStackNavigator();
 
@@ -113,6 +121,38 @@ export default function RootLayout() {
                     name="AccountSettings" 
                     component={AccountSettingsScreen}
                     options={{ title: 'Account Settings' }}
+                  />
+                  
+                  {/* Account Settings Screens */}
+                  <MainStack.Screen 
+                    name="Profile" 
+                    component={ProfileScreen}
+                    options={{ title: 'Profile' }}
+                  />
+                  <MainStack.Screen 
+                    name="Security" 
+                    component={SecurityScreen}
+                    options={{ title: 'Security' }}
+                  />
+                  <MainStack.Screen 
+                    name="Privacy" 
+                    component={PrivacyScreen}
+                    options={{ title: 'Privacy' }}
+                  />
+                  <MainStack.Screen 
+                    name="Notifications" 
+                    component={NotificationsScreen}
+                    options={{ title: 'Notifications' }}
+                  />
+                  <MainStack.Screen 
+                    name="Theme" 
+                    component={ThemeScreen}
+                    options={{ title: 'Theme' }}
+                  />
+                  <MainStack.Screen 
+                    name="Language" 
+                    component={LanguageScreen}
+                    options={{ title: 'Language' }}
                   />
                 </MainStack.Navigator>
                 </SafeAreaView>
