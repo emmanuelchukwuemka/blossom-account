@@ -1,12 +1,20 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { logger, LogCategories } from '../../utils/logger';
 
 type HomeTabNavigationProp = NativeStackNavigationProp<any>;
 
+// Log when HomeTab is mounted
+logger.info(LogCategories.APP, 'HomeTab mounted');
+
 export default function HomeTab() {
   const navigation = useNavigation<HomeTabNavigationProp>();
+
+  useEffect(() => {
+    logger.debug(LogCategories.UI, 'HomeTab rendered');
+  }, []);
 
   return (
     <View style={styles.container}>

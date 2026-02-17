@@ -1,5 +1,6 @@
 // apiRequests.js in the order   //ENDPOINT, !BODY, TOKEN, LOADING, TOAST codenamed EN-BO-TO-LO-TO /lol/
 import Toast from 'react-native-toast-message';
+import { logger, LogCategories } from '../../utils/logger';
 
 export const BASE_URL = 'https://bloomzon-server.vercel.app/api/v1/';
 
@@ -29,6 +30,7 @@ export const postData = async (
   setLoading?: (isLoading: boolean) => void,
   showSuccess: boolean = true
 ) => {
+  logger.info(LogCategories.API, `POST request to: ${endpoint}`, { body });
   if (setLoading) setLoading(true);
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -43,9 +45,11 @@ export const postData = async (
       throw new Error('Failed to create data.');
     }
     const data = await response.json();
+    logger.info(LogCategories.API, `POST success: ${endpoint}`, data);
     if (showSuccess) showToastSuccess(data.message || 'Data created successfully');
     return data;
   } catch (error: any) {
+    logger.error(LogCategories.API, `POST error: ${endpoint}`, error);
     showToastError(error.message || 'An error occurred while creating data.');
     console.error('POST request error:', error);
   } finally {
@@ -60,6 +64,7 @@ export const getData = async (
   setLoading?: (isLoading: boolean) => void,
   showSuccess: boolean = true
 ) => {
+  logger.info(LogCategories.API, `GET request to: ${endpoint}`);
   if (setLoading) setLoading(true);
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -72,9 +77,11 @@ export const getData = async (
       throw new Error('Failed to fetch data.');
     }
     const data = await response.json();
+    logger.info(LogCategories.API, `GET success: ${endpoint}`, data);
     if (showSuccess) showToastSuccess(data.message || 'Data fetched successfully');
     return data;
   } catch (error: any) {
+    logger.error(LogCategories.API, `GET error: ${endpoint}`, error);
     showToastError(error.message || 'An error occurred while fetching data.');
     console.error('GET request error:', error);
   } finally {
@@ -90,6 +97,7 @@ export const patchData = async (
   setLoading?: (isLoading: boolean) => void,
   showSuccess: boolean = true
 ) => {
+  logger.info(LogCategories.API, `PATCH request to: ${endpoint}`, { body });
   if (setLoading) setLoading(true);
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -104,9 +112,11 @@ export const patchData = async (
       throw new Error('Failed to update data.');
     }
     const data = await response.json();
+    logger.info(LogCategories.API, `PATCH success: ${endpoint}`, data);
     if (showSuccess) showToastSuccess(data.message || 'Data updated successfully');
     return data;
   } catch (error: any) {
+    logger.error(LogCategories.API, `PATCH error: ${endpoint}`, error);
     showToastError(error.message || 'An error occurred while updating data.');
     console.error('PATCH request error:', error);
   } finally {
@@ -122,6 +132,7 @@ export const putData = async (
   setLoading?: (isLoading: boolean) => void,
   showSuccess: boolean = true
 ) => {
+  logger.info(LogCategories.API, `PUT request to: ${endpoint}`, { body });
   if (setLoading) setLoading(true);
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -136,9 +147,11 @@ export const putData = async (
       throw new Error('Failed to replace data.');
     }
     const data = await response.json();
+    logger.info(LogCategories.API, `PUT success: ${endpoint}`, data);
     if (showSuccess) showToastSuccess(data.message || 'Data replaced successfully');
     return data;
   } catch (error: any) {
+    logger.error(LogCategories.API, `PUT error: ${endpoint}`, error);
     showToastError(error.message || 'An error occurred while replacing data.');
     console.error('PUT request error:', error);
   } finally {
@@ -153,6 +166,7 @@ export const deleteData = async (
   setLoading?: (isLoading: boolean) => void,
   showSuccess: boolean = true
 ) => {
+  logger.info(LogCategories.API, `DELETE request to: ${endpoint}`);
   if (setLoading) setLoading(true);
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -164,9 +178,11 @@ export const deleteData = async (
     if (!response.ok) {
       throw new Error('Failed to delete data.');
     }
+    logger.info(LogCategories.API, `DELETE success: ${endpoint}`);
     if (showSuccess) showToastSuccess('Data deleted successfully');
     return 'Data deleted successfully';
   } catch (error: any) {
+    logger.error(LogCategories.API, `DELETE error: ${endpoint}`, error);
     showToastError(error.message || 'An error occurred while deleting data.');
     console.error('DELETE request error:', error);
   } finally {

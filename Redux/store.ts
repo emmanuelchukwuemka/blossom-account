@@ -2,6 +2,7 @@ import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { persistReducer } from "redux-persist";
 import { Platform } from "react-native";
+import { logger, LogCategories } from "../utils/logger";
 
 // Import web storage for web platforms
 let storage;
@@ -75,6 +76,25 @@ const rootReducer = combineReducers({
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
+/* ---------------- REDUX LOGGER MIDDLEWARE ---------------- */
+
+// Custom middleware to log Redux actions
+const reduxLogger = (store: any) => (next: any) => (action: any) => {
+  const prevState = store.getState();
+  const result = next(action);
+  const nextState = store.getState();
+  
+  if (action.type && !action.type.startsWith('persist/')) {
+    logger.debug(LogCategories.REDUX, `Action: ${action.type}`, {
+      payload: action.payload,
+      prevState: prevState,
+      nextState: nextState
+    });
+  }
+  
+  return result;
+};
+
 /* ---------------- STORE ---------------- */
 
 export const store = configureStore({
@@ -88,7 +108,14 @@ export const store = configureStore({
     ).concat(
       // ✅ ADD RTK QUERY MIDDLEWARE
       cartApi.middleware,
+      // ✅ ADD REDUX LOGGER MIDDLEWARE
+      reduxLogger,
     ),
+});
+
+// Log store initialization
+logger.info(LogCategories.REDUX, 'Redux store initialized successfully', {
+  stateKeys: Object.keys(store.getState())
 });
 
 /* ---------------- TYPES ---------------- */

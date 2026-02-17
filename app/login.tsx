@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Image } from "react-native";
 import { useDispatch } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
@@ -8,6 +8,10 @@ import Spinner from "react-native-loading-spinner-overlay";
 import Toast from "react-native-toast-message";
 import TextInputItem from "../components/TextInput";
 import { Button } from "@rneui/base";
+import { logger, LogCategories } from "../utils/logger";
+
+// Log when LoginScreen is mounted
+logger.info(LogCategories.AUTH, 'LoginScreen mounted');
 
 export default function LoginScreen() {
     const dispatch = useDispatch();
@@ -16,24 +20,33 @@ export default function LoginScreen() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
+    useEffect(() => {
+        logger.debug(LogCategories.AUTH, 'LoginScreen rendered', { email: !!email, password: !!password });
+    }, [email, password]);
+
     const handleLoginUser = async () => {
+        logger.info(LogCategories.AUTH, 'Login attempt started', { email });
         const newData = {
             email,
             password
         };
         
         try {
+            logger.debug(LogCategories.AUTH, 'Calling login API', { endpoint: 'auth/login' });
             const response = await postData('auth/login', newData, "", setLoading);
             if (response) {
+                logger.info(LogCategories.AUTH, 'Login successful', { userId: response.data.id });
                 dispatch(setUserToken(response.data.token));
                 dispatch(setUserData(response.data));
                 dispatch(setUserId(response.data.id));
                 dispatch(setUserLoggedIn(true));
                 
-                // Navigate to main app
-                navigation.replace("Home");
+            // Navigate to main app
+                logger.info(LogCategories.NAVIGATION, 'Navigating to Home');
+                (navigation as any).replace("Home");
             }
-        } catch (error) {
+        } catch (error: any) {
+            logger.error(LogCategories.AUTH, 'Login failed', error);
             console.error('Login error:', error);
         }
     };

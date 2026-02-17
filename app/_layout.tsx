@@ -13,9 +13,10 @@ import SheetIos from 'bloomzonlive/app_modules/blozomSearch/CountryProductsView/
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import SelectedProductListener from 'bloomzonlive/app_modules/gift_registery/components/SelectedProductListener';
 import VoiceSearchListener from 'bloomzonlive/app_modules/SearchBar-Audio-Image/VoiceSearch';
-import { BackHandler } from 'react-native';
+import { BackHandler, Platform } from 'react-native';
 import { useSelector } from "react-redux";
 import { RootState } from "../Redux/store";
+import { logger, LogCategories, setupGlobalErrorHandlers } from '../utils/logger';
 
 // Import tab screens
 import HomeTab from './(tabs)/home';
@@ -48,7 +49,19 @@ if (!(BackHandler as any).removeEventListener) {//some libraries like react-nati
   };
 }
 
+// Initialize logging when the app starts
+logger.info(LogCategories.APP, 'Bloomzon App initializing...', {
+  platform: Platform.OS,
+  timestamp: new Date().toISOString(),
+});
+
+// Setup global error handlers
+setupGlobalErrorHandlers();
+
+logger.info(LogCategories.APP, 'App components mounted successfully');
+
 export default function RootLayout() {
+  logger.debug(LogCategories.NAVIGATION, 'RootLayout rendered');
   
   return (
     <SafeAreaProvider>

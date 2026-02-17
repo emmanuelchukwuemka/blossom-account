@@ -1,12 +1,23 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../Redux/store';
 import cartTotal from '../cart/cartTotal';
+import { logger, LogCategories } from '../../utils/logger';
+
+// Log when CartTab is mounted
+logger.info(LogCategories.CART, 'CartTab mounted');
 
 export default function CartTab() {
   const cartItems = useSelector((state: RootState) => state.cart?.mainCart || []);
   const totalAmount = cartTotal(cartItems);
+
+  useEffect(() => {
+    logger.debug(LogCategories.CART, 'Cart state updated', { 
+      itemCount: cartItems?.length || 0, 
+      totalAmount 
+    });
+  }, [cartItems, totalAmount]);
 
   const renderCartItem = ({ item }) => (
     <View style={styles.cartItem}>
